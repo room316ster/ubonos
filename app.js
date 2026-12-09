@@ -295,6 +295,37 @@
     }, 2400);
   }
 
+  function copyTextSafe(text, toastMsg) {
+    var val = String(text || "");
+    if (!val) { return; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(val).then(function () {
+        showToast(toastMsg);
+      }).catch(function () {
+        fallbackCopy(val, toastMsg);
+      });
+      return;
+    }
+    fallbackCopy(val, toastMsg);
+  }
+
+  function fallbackCopy(val, toastMsg) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = val;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(toastMsg);
+    } catch (err) {
+      showToast(val);
+    }
+  }
+
   function applyLanguage(lang) {
     currentLang = lang === "en" ? "en" : "th";
     document.documentElement.lang = currentLang;
@@ -315,6 +346,7 @@
     } catch (err) {
       /* ignore storage errors */
     }
+    updateSocialShareHrefs();
   }
 
   function wireGitHubLinks() {
@@ -498,7 +530,38 @@
     });
   }
 
+  function getShareContext() {
+    var proto = window.location.protocol || "";
+    var pageUrl = (proto === "http:" || proto === "https:")
+      ? (window.location.origin + window.location.pathname)
+      : "https://ubon-os.github.io/ubon-os/";
+    var shareText = currentLang === "th"
+      ? "UBON OS Pro 1.1 (Andaman) — Linux เดสก์ท็อปบน Debian 12 ที่คุ้นเคยแบบ Windows สำหรับผู้ใช้ไทย"
+      : "UBON OS Pro 1.1 (Andaman) — Thai-Ready Debian 12 Desktop familiar like Windows";
+    return { pageUrl: pageUrl, shareText: shareText };
+  }
+
+  function updateSocialShareHrefs() {
+    var ctx = getShareContext();
+    var encUrl = encodeURIComponent(ctx.pageUrl);
+    var encTxt = encodeURIComponent(ctx.shareText);
+    var anchors = document.querySelectorAll("a[data-share]");
+    for (var i = 0; i < anchors.length; i++) {
+      var kind = anchors[i].getAttribute("data-share");
+      if (kind === "facebook") {
+        anchors[i].href = "https://www.facebook.com/sharer/sharer.php?u=" + encUrl;
+      } else if (kind === "line") {
+        anchors[i].href = "https://social-plugins.line.me/lineit/share?url=" + encUrl + "&text=" + encTxt;
+      } else if (kind === "x") {
+        anchors[i].href = "https://twitter.com/intent/tweet?url=" + encUrl + "&text=" + encTxt;
+      } else if (kind === "telegram") {
+        anchors[i].href = "https://t.me/share/url?url=" + encUrl + "&text=" + encTxt;
+      }
+    }
+  }
+
   function initSocialShare() {
+    updateSocialShareHrefs();
     var shareBtns = document.querySelectorAll("[data-share]");
     if (!shareBtns.length) {
       return;
@@ -508,41 +571,26 @@
       if (shareBtns[n].getAttribute("data-share") === "native" && hasNative) {
         shareBtns[n].classList.remove("hidden");
       }
-      shareBtns[n].addEventListener("click", function () {
-        var kind = this.getAttribute("data-share");
-        var pageUrl = window.location.protocol.indexOf("http") === 0
-          ? (window.location.origin + window.location.pathname)
-          : window.location.href;
-        var shareText = currentLang === "th"
-          ? "UBON OS Pro 1.1 (Andaman) — Linux เดสก์ท็อปบน Debian 12 ที่คุ้นเคยแบบ Windows สำหรับผู้ใช้ไทย"
-          : "UBON OS Pro 1.1 (Andaman) — Thai-Ready Debian 12 Desktop familiar like Windows";
-        var encUrl = encodeURIComponent(pageUrl);
-        var encTxt = encodeURIComponent(shareText);
-
-        if (kind === "facebook") {
-          window.open("https://www.facebook.com/sharer/sharer.php?u=" + encUrl, "_blank", "noopener,noreferrer");
-        } else if (kind === "line") {
-          window.open("https://social-plugins.line.me/lineit/share?url=" + encUrl + "&text=" + encTxt, "_blank", "noopener,noreferrer");
-        } else if (kind === "x") {
-          window.open("https://twitter.com/intent/tweet?url=" + encUrl + "&text=" + encTxt, "_blank", "noopener,noreferrer");
-        } else if (kind === "telegram") {
-          window.open("https://t.me/share/url?url=" + encUrl + "&text=" + encTxt, "_blank", "noopener,noreferrer");
-        } else if (kind === "copy") {
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(pageUrl).then(function () {
-              showToast(currentLang === "th" ? "คัดลอกลิงก์หน้าเว็บเรียบร้อยแล้ว" : "Website link copied");
+      if (shareBtns[n].tagName === "BUTTON") {
+        shareBtns[n].addEventListener("click", function () {
+          var kind = this.getAttribute("data-share");
+          var ctx = getShareContext();
+          if (kind === "copy") {
+            copyTextSafe(
+              ctx.pageUrl,
+              currentLang === "th" ? "คัดลอกลิงก์หน้าเว็บเรียบร้อยแล้ว" : "Website link copied"
+            );
+          } else if (kind === "native" && hasNative) {
+            navigator.share({
+              title: "UBON OS Pro 1.1 (Andaman)",
+              text: ctx.shareText,
+              url: ctx.pageUrl
+            }).catch(function () {
+              /* user cancelled native share */
             });
           }
-        } else if (kind === "native" && hasNative) {
-          navigator.share({
-            title: "UBON OS Pro 1.1 (Andaman)",
-            text: shareText,
-            url: pageUrl
-          }).catch(function () {
-            /* user cancelled native share */
-          });
-        }
-      });
+        });
+      }
     }
   }
 
@@ -575,10 +623,11 @@
       copyBtns[c].addEventListener("click", function () {
         var targetId = this.getAttribute("data-copy-target");
         var codeEl = targetId ? document.getElementById(targetId) : null;
-        if (!codeEl || !navigator.clipboard) { return; }
-        navigator.clipboard.writeText(codeEl.textContent || "").then(function () {
-          showToast(currentLang === "th" ? "คัดลอกเรียบร้อยแล้ว" : "Copied to clipboard");
-        });
+        if (!codeEl) { return; }
+        copyTextSafe(
+          codeEl.textContent || "",
+          currentLang === "th" ? "คัดลอกเรียบร้อยแล้ว" : "Copied to clipboard"
+        );
       });
     }
   });
