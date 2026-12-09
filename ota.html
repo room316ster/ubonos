@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UBON OS Pro 1.1 — OTA APT Repository Guide</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/ubon-logo.svg">
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0B1221; color: #F8FAFC; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.65; }
+    code, pre { background: #111A2E; padding: 12px 14px; border-radius: 10px; display: block; overflow-x: auto; color: #06B6D4; border: 1px solid rgba(148,163,184,0.2); }
+    a { color: #38BDF8; }
+    .card { background: rgba(17, 26, 46, 0.78); border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 20px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <p><a href="./index.html">&larr; กลับหน้าหลัก UBON OS Pro 1.1</a></p>
+  <h1>UBON OS Pro — Official OTA APT Repository</h1>
+  <div class="card">
+    <p>เปิดใช้การอัปเดตอัตโนมัติ (OTA) เพื่ออัปเกรดแพ็กเกจ <code>/opt/ubon-os</code> และธีมบนเครื่องที่ติดตั้ง UBON OS แล้ว</p>
+    <ol>
+      <li>ใน GitHub Settings &rarr; Secrets and variables &rarr; Actions เพิ่ม <code>UBON_APT_GPG_PRIVATE_KEY</code> และ <code>UBON_APT_GPG_KEY_ID</code></li>
+      <li>รัน Workflow <strong>Publish UBON OS APT Repository (GitHub Pages OTA)</strong> หรือ Push Tag <code>v1.1.0</code></li>
+      <li>บนเครื่อง UBON OS เปิด <strong>UBON Update Manager</strong> &rarr; แท็บ <em>UBON OS OTA Auto-Upgrade</em> และใส่ URL ของ GitHub Pages</li>
+    </ol>
+  </div>
+</body>
+</html>

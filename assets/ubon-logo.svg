@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="ubonHex" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111A2E"/>
+      <stop offset="100%" stop-color="#0B1221"/>
+    </linearGradient>
+    <linearGradient id="ubonArc" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <polygon points="256,28 456,142 456,370 256,484 56,370 56,142"
+           fill="url(#ubonHex)" stroke="url(#ubonArc)" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M 164 168 L 164 276 C 164 334 202 368 256 368 C 310 368 348 334 348 276 L 348 168"
+        fill="none" stroke="#F8FAFC" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="256" cy="212" r="26" fill="url(#ubonArc)"/>
+</svg>

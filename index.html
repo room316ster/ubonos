@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UBON OS Pro 1.1 (Andaman) — ระบบปฏิบัติการเดสก์ท็อปไทย คุ้นเคยเหมือน Windows 11</title>
+  <meta name="description" content="UBON OS Pro 1.1 (Andaman) ระบบปฏิบัติการโอเพนซอร์สบน Debian 12 ที่ออกแบบให้คุ้นเคยเหมือน Windows 11 พร้อมปุ่มตัวหนอน (~) สลับไทย-อังกฤษ, Dual App Store, รัน .exe/.deb และระบบ OTA อัปเดตอัตโนมัติ">
+  <meta property="og:title" content="UBON OS Pro 1.1 (Andaman) — Desktop OS เพื่อคนไทยและองค์กร">
+  <meta property="og:description" content="เร็ว เบา กิน RAM น้อย รองรับฮาร์ดแวร์ครอบคลุม เปลี่ยนภาษาด้วยปุ่ม ~ เหมือน Windows พร้อม 22 แอปโปรและระบบความปลอดภัยองค์กร">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/ubon-wallpaper-dark.png">
+  <meta name="theme-color" content="#0B1221">
+  <link rel="icon" type="image/svg+xml" href="./assets/ubon-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-mesh" aria-hidden="true"></div>
+
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="UBON OS Pro Home">
+        <img src="./assets/ubon-logo.svg" alt="UBON OS Logo" width="34" height="34">
+        <div class="brand-text">
+          <span class="brand-title">UBON OS Pro</span>
+          <span class="brand-sub">v1.1 Andaman</span>
+        </div>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#preview" data-i18n="nav_preview">ทดลองเดสก์ท็อป</a>
+        <a href="#features" data-i18n="nav_features">จุดเด่น 6 ด้าน</a>
+        <a href="#editions" data-i18n="nav_editions">5 รุ่นใช้งาน</a>
+        <a href="#compare" data-i18n="nav_compare">เทียบความแตกต่าง</a>
+        <a href="#download" data-i18n="nav_download">ดาวน์โหลด &amp; ติดตั้ง</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="lang-toggle-btn" type="button" title="Switch Thai / English">TH / EN</button>
+        <a class="btn btn-ghost btn-sm" id="nav-github-link" href="#download" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav_cta">ดาวน์โหลดฟรี</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="release-pill">
+            <span class="pulse-dot"></span>
+            <span data-i18n="hero_pill">UBON OS Pro 1.1 "Andaman" • Debian 12 Stable • Open Source ฟรี 100%</span>
+          </div>
+          <h1>
+            <span data-i18n="hero_h1_top">ระบบปฏิบัติการสำหรับคนไทย</span>
+            <span class="gradient-text" data-i18n="hero_h1_accent">คุ้นเคยเหมือน Windows 11 แต่เบาและเสถียรกว่า</span>
+          </h1>
+          <p class="hero-desc" data-i18n="hero_desc">
+            พัฒนาบนพื้นฐาน Debian 12 Stable พร้อมปุ่มตัวหนอน (~) เปลี่ยนภาษาไทย-อังกฤษทันที, ศูนย์แอป Dual App Store (กิน RAM พื้นหลัง 0 MB), ดับเบิลคลิกติดตั้งไฟล์ .deb, รันโปรแกรม Windows (.exe/.msi) ใน Sandbox และอัปเกรดอัตโนมัติผ่าน OTA
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="#download" data-i18n="hero_cta_primary">ดาวน์โหลด ISO ฟรี (v1.1)</a>
+            <a class="btn btn-outline btn-lg" href="#preview" data-i18n="hero_cta_secondary">ทดลองหน้าจอเดสก์ท็อปแบบโต้ตอบ</a>
+          </div>
+          <div class="metrics-strip">
+            <div class="metric-badge">
+              <strong>~450 MB</strong>
+              <span data-i18n="metric_ram">Idle RAM หลังบูต</span>
+            </div>
+            <div class="metric-badge">
+              <strong>22 แอป</strong>
+              <span data-i18n="metric_apps">UBON Pro Tools ในตัว</span>
+            </div>
+            <div class="metric-badge">
+              <strong>4 สไตล์</strong>
+              <span data-i18n="metric_layouts">Win11 / ChromeOS / macOS</span>
+            </div>
+            <div class="metric-badge">
+              <strong>100% ฟรี</strong>
+              <span data-i18n="metric_ota">ไร้ค่า License + OTA อัตโนมัติ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card glass">
+            <img class="hero-wallpaper" src="./assets/ubon-wallpaper-dark.png" alt="UBON OS Pro 1.1 Desktop Wallpaper">
+            <div class="hero-overlay-card glass">
+              <img src="./assets/ubon-logo-128.png" alt="UBON OS Emblem" width="52" height="52">
+              <div>
+                <div class="overlay-title">UBON OS Pro 1.1 "Andaman"</div>
+                <div class="overlay-sub" data-i18n="hero_card_sub">XFCE 4.18 Fluent UX • Kernel LTS + Universal Firmware</div>
+              </div>
+              <span class="chip-gold">READY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Desktop Preview -->
+    <section class="section" id="preview">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="preview_eyebrow">INTERACTIVE DESKTOP SANDBOX</span>
+          <h2 data-i18n="preview_title">ลองสลับหน้าตาเดสก์ท็อปและวอลเปเปอร์ได้ทันที</h2>
+          <p data-i18n="preview_sub">คลิกปุ่ม Start, สลับเลย์เอาต์ 4 สไตล์, เปลี่ยนปุ่มภาษา TH/EN มุมขวาล่าง หรือเปิด Quick Settings (Win+A) เพื่อจำลองการใช้งานจริง</p>
+        </div>
+
+        <div class="preview-controls glass">
+          <div class="control-group">
+            <span class="control-label" data-i18n="preview_layout_lbl">สไตล์แถบงาน (Layout):</span>
+            <div class="pill-buttons" id="layout-buttons">
+              <button class="pill-btn active" type="button" data-layout="win11">Windows 11</button>
+              <button class="pill-btn" type="button" data-layout="chromeos">ChromeOS Shelf</button>
+              <button class="pill-btn" type="button" data-layout="macos">macOS Pro</button>
+              <button class="pill-btn" type="button" data-layout="classic">Windows Classic</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label" data-i18n="preview_wall_lbl">วอลเปเปอร์:</span>
+            <div class="swatch-row" id="wallpaper-swatches">
+              <button class="swatch active" type="button" data-wall="./assets/ubon-wallpaper-dark.png" title="UBON Dark" style="background:#0B1221"></button>
+              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-mekong-dawn.png" title="Mekong Dawn" style="background:#06B6D4"></button>
+              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-lotus-gold.png" title="Lotus Gold" style="background:#F59E0B"></button>
+              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-cyber-grid.png" title="Cyber Grid" style="background:#2563EB"></button>
+              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-minimal-slate.png" title="Minimal Slate" style="background:#334155"></button>
+              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-light.png" title="UBON Light" style="background:#E2E8F0"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="desktop-frame layout-win11" id="desktop-frame">
+          <img class="desktop-bg" id="desktop-bg-img" src="./assets/ubon-wallpaper-dark.png" alt="UBON OS Interactive Preview">
+
+          <div class="desktop-shortcuts">
+            <div class="desk-icon"><span>📁</span><small>Home</small></div>
+            <div class="desk-icon"><span>🛍️</span><small>Software Hub</small></div>
+            <div class="desk-icon"><span>🧹</span><small>Disk Cleanup</small></div>
+          </div>
+
+          <div class="sample-window glass" id="sample-window">
+            <div class="win-titlebar">
+              <span class="win-title">UBON Control Center — Pro Dashboard</span>
+              <div class="win-controls">
+                <span class="wc min">─</span>
+                <span class="wc max">□</span>
+                <span class="wc close">×</span>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="win-stat"><strong>OS</strong><span>UBON OS Pro 1.1 (Andaman)</span></div>
+              <div class="win-stat"><strong>Theme</strong><span>UBON-Dark Fluent (10px Rounded)</span></div>
+              <div class="win-stat"><strong>Language Key</strong><span>~ (Grave) / Alt+Shift / Win+Space</span></div>
+              <div class="win-stat"><strong>System Health</strong><span>TRIM • Thermald • EarlyOOM • UFW Active</span></div>
+            </div>
+          </div>
+
+          <!-- Start Menu Popup -->
+          <div class="start-popup glass hidden" id="start-popup">
+            <div class="start-search">🔍 <span data-i18n="start_search_ph">ค้นหาแอป, ไฟล์, คำนวณเลข, แปลง พ.ศ. (Alt+Space)</span></div>
+            <div class="start-grid">
+              <div class="start-app"><span>⚙️</span><small>Control Center</small></div>
+              <div class="start-app"><span>🛍️</span><small>Software Hub</small></div>
+              <div class="start-app"><span>📦</span><small>Add/Remove</small></div>
+              <div class="start-app"><span>🪟</span><small>EXE Manager</small></div>
+              <div class="start-app"><span>📱</span><small>UBON Connect</small></div>
+              <div class="start-app"><span>🧹</span><small>Disk Cleanup</small></div>
+              <div class="start-app"><span>💾</span><small>Disks</small></div>
+              <div class="start-app"><span>📷</span><small>Camera</small></div>
+              <div class="start-app"><span>🛡️</span><small>Security</small></div>
+              <div class="start-app"><span>🌐</span><small>Web Apps PWA</small></div>
+              <div class="start-app"><span>🔄</span><small>OTA Update</small></div>
+              <div class="start-app"><span>🏢</span><small>Enterprise</small></div>
+            </div>
+          </div>
+
+          <!-- Quick Settings Popup -->
+          <div class="qs-popup glass hidden" id="qs-popup">
+            <div class="qs-header">
+              <strong>Quick Settings (Win+A)</strong>
+              <span data-i18n="qs_sub">ตั้งค่าด่วน</span>
+            </div>
+            <div class="qs-toggles">
+              <button class="qs-tile active" type="button">📶 Wi-Fi: Connected</button>
+              <button class="qs-tile active" type="button">🔵 Bluetooth: On</button>
+              <button class="qs-tile" type="button">🌙 Night Light</button>
+              <button class="qs-tile active" type="button">🔋 Balanced (TLP)</button>
+            </div>
+            <div class="qs-slider">
+              <label for="qs-vol">🔊 Volume</label>
+              <input id="qs-vol" type="range" min="0" max="100" value="75">
+            </div>
+            <div class="qs-slider">
+              <label for="qs-bright">☀️ Brightness</label>
+              <input id="qs-bright" type="range" min="15" max="100" value="90">
+            </div>
+          </div>
+
+          <!-- Taskbar / Panel -->
+          <div class="mock-taskbar">
+            <div class="tb-left-spacer"></div>
+            <div class="tb-center">
+              <button class="tb-btn start-btn" id="mock-start-btn" type="button" title="UBON Start Menu">
+                <img src="./assets/ubon-start-menu.png" alt="Start" width="22" height="22">
+              </button>
+              <button class="tb-btn" type="button" title="Quick Search (Alt+Space)">🔍</button>
+              <button class="tb-btn" type="button" title="File Explorer (Win+E)">📁</button>
+              <button class="tb-btn" type="button" title="Browser">🌐</button>
+              <button class="tb-btn" type="button" title="Software Hub">🛍️</button>
+              <button class="tb-btn active-win" type="button" title="Control Center">⚙️</button>
+            </div>
+            <div class="tb-right">
+              <button class="tb-pill" id="mock-qs-btn" type="button" title="Quick Settings (Win+A)">📶 🔊 🔋</button>
+              <button class="tb-pill lang-indicator" id="mock-lang-btn" type="button" title="Single EN/TH Indicator (~)">TH</button>
+              <div class="tb-clock" id="mock-clock">14:48<br><small>09/12/2026</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-Card Bento Highlights -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="feat_eyebrow">WHY UBON OS PRO 1.1</span>
+          <h2 data-i18n="feat_title">6 จุดเด่นที่ออกแบบมาเพื่อการใช้งานจริงทุกวัน</h2>
+          <p data-i18n="feat_sub">ผสานความลื่นไหลของ Debian 12 เข้ากับความสะดวกแบบ Windows 11, ChromeOS และเครื่องมือระดับองค์กร</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card glass">
+            <div class="bento-icon">🪟</div>
+            <h3 data-i18n="f1_title">Windows 11 Fluent UX &amp; ปุ่มตัวหนอน (~)</h3>
+            <p data-i18n="f1_desc">ทาสก์บาร์กึ่งกลาง 48px, มุมหน้าต่างโค้งมน, Quick Settings (Win+A), Clipboard History (Win+V), ตัวแสดงภาษา EN/TH เดี่ยวไม่ซ้ำซ้อน และเปลี่ยนภาษาด้วยปุ่มตัวหนอน (~) ทันที</p>
+          </article>
+
+          <article class="bento-card glass">
+            <div class="bento-icon">🛍️</div>
+            <h3 data-i18n="f2_title">Dual App Store &amp; ติดตั้ง .deb คลิกเดียว</h3>
+            <p data-i18n="f2_desc">ค้นหาและติดตั้งแอปเหมือนมือถือผ่าน Software Hub 2.0 (Flathub + APT) และ GNOME Software (กิน RAM พื้นหลัง 0 MB) พร้อม Add/Remove Programs และดับเบิลคลิกติดตั้ง .deb</p>
+          </article>
+
+          <article class="bento-card glass">
+            <div class="bento-icon">⚙️</div>
+            <h3 data-i18n="f3_title">รัน .exe/.msi &amp; ย้ายฟอนต์จาก Windows</h3>
+            <p data-i18n="f3_desc">รันโปรแกรม Windows ใน Sandbox แยก Prefix อย่างปลอดภัยผ่าน UBON EXE Manager พร้อม Migration Assistant นำเข้าฟอนต์ไทยมาตรฐาน (Tahoma, Sarabun, Angsana) และ Bookmarks</p>
+          </article>
+
+          <article class="bento-card glass">
+            <div class="bento-icon">📱</div>
+            <h3 data-i18n="f4_title">UBON Connect &amp; ChromeOS Fusion</h3>
+            <p data-i18n="f4_desc">สแกน QR ส่งไฟล์ข้าม Windows/Mac/Android/iPhone ได้ทันที, สร้าง Web App / PWA, โหมด Guest ล้างข้อมูลอัตโนมัติหลังปิด และ Safe Powerwash รีเซ็ตระบบโดยไม่ลบไฟล์งาน</p>
+          </article>
+
+          <article class="bento-card glass">
+            <div class="bento-icon">⚡</div>
+            <h3 data-i18n="f5_title">เบา เร็ว พร้อมชุดดูแลฮาร์ดแวร์ครบ</h3>
+            <p data-i18n="f5_desc">ติดตั้งครบทั้ง ZRAM, EarlyOOM, TLP, Thermald, SSD TRIM, NTP Auto Clock, Disk Cleanup ล้างไฟล์ขยะคลิกเดียว, Disks (SMART/Format USB), Camera และเมนูป้องกันจอดำ Safe Graphics</p>
+          </article>
+
+          <article class="bento-card glass">
+            <div class="bento-icon">🛡️</div>
+            <h3 data-i18n="f6_title">ปลอดภัยระดับองค์กร &amp; OTA อัตโนมัติ</h3>
+            <p data-i18n="f6_desc">ป้องกันสิทธิ์ด้วย Polkit Allowlist, Firewall UFW, ClamAV, Timeshift Backup, Enterprise Active Directory / CIS Level 1 / SIEM และอัปเดตเวอร์ชันใหม่ผ่าน GitHub Pages OTA Repo</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Dive Tabs -->
+    <section class="section" id="deepdive">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="dd_eyebrow">INSIDE THE OS</span>
+          <h2 data-i18n="dd_title">เจาะลึกความสามารถเด่นใน UBON OS Pro 1.1</h2>
+        </div>
+
+        <div class="tabs-bar" id="deepdive-tabs">
+          <button class="tab-btn active" type="button" data-tab="installer" data-i18n="dd_tab1">ติดตั้งง่าย &amp; รองรับทุกเครื่อง</button>
+          <button class="tab-btn" type="button" data-tab="compat" data-i18n="dd_tab2">เข้ากันได้กับ Windows &amp; คีย์ลัดไทย</button>
+          <button class="tab-btn" type="button" data-tab="security" data-i18n="dd_tab3">ความปลอดภัย &amp; องค์กร</button>
+          <button class="tab-btn" type="button" data-tab="tools" data-i18n="dd_tab4">22 แอปโปร &amp; ดูแลเครื่อง</button>
+        </div>
+
+        <div class="tab-panel glass active" data-panel="installer">
+          <div class="panel-grid">
+            <img src="./assets/slide-1-welcome.png" alt="UBON OS Installer Welcome Slide">
+            <div>
+              <h3 data-i18n="dd1_title">บูตและติดตั้งง่ายบน PC &amp; โน้ตบุ๊กหลากหลายรุ่น</h3>
+              <ul class="check-list">
+                <li data-i18n="dd1_li1">รวมเฟิร์มแวร์ Intel/AMD Microcode, Wi-Fi (Intel/Realtek/Broadcom/Atheros) และ NVMe/RAID</li>
+                <li data-i18n="dd1_li2">มีเมนู GRUB Safe Graphics (nomodeset) สำหรับการ์ดจอ NVIDIA/รุ่นใหม่ และ Copy-to-RAM (toram)</li>
+                <li data-i18n="dd1_li3">แจ้งเตือน Intel VMD/RST และ RAM อัตโนมัติในหน้าจอก่อนติดตั้ง Calamares</li>
+                <li data-i18n="dd1_li4">ติดตั้งตัวบูต UEFI Signed + Fallback EFI และ Legacy BIOS อัตโนมัติ ลดปัญหาจอดำหลัง Restart</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel glass" data-panel="compat">
+          <div class="panel-grid">
+            <img src="./assets/slide-2-windows-compat.png" alt="UBON OS Windows Compatibility Slide">
+            <div>
+              <h3 data-i18n="dd2_title">ย้ายมาจาก Windows แล้วทำงานต่อได้ทันที</h3>
+              <ul class="check-list">
+                <li data-i18n="dd2_li1">กดปุ่ม ~ (Grave) สลับภาษา ไทย-อังกฤษ ระดับ XKB แท้ 100%</li>
+                <li data-i18n="dd2_li2">คีย์ลัดเหมือน Windows: Win+E (ไฟล์), Win+I (ตั้งค่า), Win+A (Quick Settings), Win+V (คลิปบอร์ด), Win+Shift+S (แคปจอ), Ctrl+Shift+Esc (System Monitor)</li>
+                <li data-i18n="dd2_li3">คีย์ลัดเฉพาะคนไทย: Super+Shift+T (อ่านข้อความไทยจากหน้าจอด้วย OCR) และ Alt+Space (คำนวณเลข/แปลง พ.ศ./คิด VAT 7%)</li>
+                <li data-i18n="dd2_li4">รองรับไฟล์เอกสาร Word/Excel/PowerPoint ด้วยฟอนต์ไทยครบ + LibreOffice + Google Web Apps</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel glass" data-panel="security">
+          <div class="panel-grid">
+            <img src="./assets/slide-3-pro-security.png" alt="UBON OS Pro Security Slide">
+            <div>
+              <h3 data-i18n="dd3_title">ออกแบบตามหลัก Security-by-Default &amp; OTA Pipeline</h3>
+              <ul class="check-list">
+                <li data-i18n="dd3_li1">ทุกคำสั่งสิทธิ์ Admin ผ่าน Polkit Allowlist (ubon-helper) พร้อม Audit Log JSON ตรวจสอบย้อนหลังได้</li>
+                <li data-i18n="dd3_li2">พร้อมระบบ Enterprise: เข้าร่วม Active Directory / LDAP, ตั้งค่า CIS Level 1 Hardening, ล็อกพอร์ต USB และส่ง SIEM Syslog</li>
+                <li data-i18n="dd3_li3">สร้างจุดคืนค่า Timeshift ก่อนอัปเดตสำคัญ และมี Safe Powerwash ล้างการตั้งค่าเมื่อต้องการเริ่มต้นใหม่</li>
+                <li data-i18n="dd3_li4">อัปเกรดชุดแอป /opt/ubon-os อัตโนมัติผ่าน Signed GitHub Pages APT Repo และ unattended-upgrades</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel glass" data-panel="tools">
+          <div class="panel-grid">
+            <img src="./assets/ubon-wallpaper-mekong-dawn.png" alt="UBON OS Pro Tools Suite">
+            <div>
+              <h3 data-i18n="dd4_title">ครบเครื่องทั้งงานเอกสาร มัลติมีเดีย และงานช่าง</h3>
+              <ul class="check-list">
+                <li data-i18n="dd4_li1">ชุดดูแลระบบ: UBON Disk Cleanup (ล้างขยะคลิกเดียว), Disks (จัดการพาร์ติชัน/USB), Startup Apps, Driver Manager และ Repair Center</li>
+                <li data-i18n="dd4_li2">ชุดงานประจำวัน: Software Hub 2.0, Add/Remove Programs, Camera (guvcview), Calculator, PDF Viewer, Screenshot OCR</li>
+                <li data-i18n="dd4_li3">เปิดไฟล์ RAR/ZIP/7z/HEIC/WebP/AppImage/DEB ได้ทันทีจากตัวจัดการไฟล์ Thunar</li>
+                <li data-i18n="dd4_li4">มี USB Writer ในตัวสำหรับเขียนไฟล์ .iso ลงแฟลชไดรฟ์อย่างปลอดภัย</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Editions -->
+    <section class="section" id="editions">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="ed_eyebrow">5 TAILORED EDITIONS</span>
+          <h2 data-i18n="ed_title">เลือก Build ได้ 5 รุ่นตามลักษณะการใช้งาน</h2>
+          <p data-i18n="ed_sub">ทุก Edition ใช้แกนกลางเดียวกัน แต่ปรับแพ็กเกจให้เหมาะกับกลุ่มผู้ใช้</p>
+        </div>
+
+        <div class="editions-grid" id="editions-grid">
+          <div class="edition-card glass" data-edition="home">
+            <div class="ed-tag">HOME</div>
+            <h3>UBON OS Home</h3>
+            <p data-i18n="ed_home_desc">สำหรับผู้ใช้ทั่วไป นักเรียน และเครื่องสเปกประหยัด เล่นเว็บ เอกสาร ดูหนัง ฟังเพลง ลื่นไหลแม้ RAM 2-4 GB</p>
+            <code>.\UBON-OS\scripts\build-ubon.ps1 -Edition home</code>
+          </div>
+          <div class="edition-card glass featured" data-edition="pro">
+            <div class="ed-tag gold">RECOMMENDED</div>
+            <h3>UBON OS Pro</h3>
+            <p data-i18n="ed_pro_desc">รุ่นยอดนิยม ครบทั้งเครื่องมือทำงาน, Windows .exe Sandbox, UBON Connect, Software Hub และงานซ่อมบำรุง</p>
+            <code>.\UBON-OS\scripts\build-ubon.ps1 -Edition pro</code>
+          </div>
+          <div class="edition-card glass" data-edition="technician">
+            <div class="ed-tag">TECHNICIAN</div>
+            <h3>UBON OS Technician</h3>
+            <p data-i18n="ed_tech_desc">สำหรับช่างคอมและฝ่าย IT Support พร้อมเครื่องมือกู้ข้อมูล วิเคราะห์ดิสก์ เขียน USB และซ่อมระบบบูต</p>
+            <code>.\UBON-OS\scripts\build-ubon.ps1 -Edition technician</code>
+          </div>
+          <div class="edition-card glass" data-edition="enterprise">
+            <div class="ed-tag cyan">ENTERPRISE</div>
+            <h3>UBON OS Enterprise</h3>
+            <p data-i18n="ed_ent_desc">สำหรับองค์กรและหน่วยงานรัฐ เพิ่มโมดูล Active Directory, CIS Level 1 Hardening, USB Policy, SIEM และ OTA</p>
+            <code>.\UBON-OS\scripts\build-ubon.ps1 -Edition enterprise</code>
+          </div>
+          <div class="edition-card glass" data-edition="ai">
+            <div class="ed-tag">AI WORKSTATION</div>
+            <h3>UBON OS AI</h3>
+            <p data-i18n="ed_ai_desc">สำหรับนักพัฒนาและสาย AI มาพร้อมเครื่องมือ Dev, Virtualization/Containers และ UBON AI Assistant</p>
+            <code>.\UBON-OS\scripts\build-ubon.ps1 -Edition ai</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="cmp_eyebrow">SIDE-BY-SIDE COMPARISON</span>
+          <h2 data-i18n="cmp_title">เทียบ UBON OS Pro 1.1 กับระบบปฏิบัติการอื่น</h2>
+        </div>
+
+        <div class="table-wrap glass">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="cmp_col_feat">คุณสมบัติ</th>
+                <th class="highlight-col">UBON OS Pro 1.1</th>
+                <th data-i18n="cmp_col_linux">Linux ทั่วไป</th>
+                <th>Windows 11</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp_r1">เปลี่ยนภาษาด้วยปุ่ม ~ (ตัวหนอน) ทันที</td>
+                <td class="highlight-col">✅ Built-in (XKB)</td>
+                <td>⚠️ ต้องตั้งค่าเอง</td>
+                <td>✅ มีในตัว</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r2">การใช้ RAM ขณะเปิดเครื่องรอทำงาน (Idle)</td>
+                <td class="highlight-col">✅ ~450–650 MB</td>
+                <td>✅ 500–1,200 MB</td>
+                <td>❌ 2.5–4.0+ GB</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r3">ค่า License / ลิขสิทธิ์ต่อเครื่อง</td>
+                <td class="highlight-col">✅ ฟรี 100% Open Source</td>
+                <td>✅ ฟรี Open Source</td>
+                <td>❌ มีค่าลิขสิทธิ์</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r4">Add/Remove + Dual Store (0 MB Idle RAM)</td>
+                <td class="highlight-col">✅ Software Hub 2.0 + GNOME Store</td>
+                <td>⚠️ แล้วแต่ Distro</td>
+                <td>✅ Microsoft Store</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r5">คีย์ลัด OCR ไทย, คิด VAT 7%, แปลง พ.ศ.</td>
+                <td class="highlight-col">✅ Super+Shift+T / Alt+Space</td>
+                <td>❌ ไม่มี</td>
+                <td>❌ ไม่มีในตัว</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r6">ระบบป้องกันความปลอดภัย &amp; องค์กร</td>
+                <td class="highlight-col">✅ UFW + Timeshift + AD/CIS/OTA</td>
+                <td>⚠️ ต้องปรับแต่งเอง</td>
+                <td>✅ Defender + AD</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download & Install Guide -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="dl_eyebrow">DOWNLOAD &amp; DEPLOY</span>
+          <h2 data-i18n="dl_title">ดาวน์โหลด ISO และสร้าง USB ติดตั้งใน 3 ขั้นตอน</h2>
+          <p data-i18n="dl_sub">พร้อมใช้งานทั้งการดาวน์โหลดไฟล์ .iso จาก GitHub Releases และคำสั่ง Build ISO ด้วยตนเองจากโค้ดต้นฉบับ</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card glass">
+            <div class="ed-tag gold">LATEST RELEASE v1.1</div>
+            <h3>UBON OS Pro / Enterprise 1.1 (amd64)</h3>
+            <p data-i18n="dl_card_desc">ไฟล์ Hybrid ISO รองรับทั้ง UEFI (64-bit / 32-bit IA32) และ Legacy BIOS พร้อม Live USB Mode ทดลองใช้งานก่อนติดตั้ง</p>
+            <div class="dl-meta">
+              <span>• Base: Debian 12 (Bookworm)</span>
+              <span>• Desktop: XFCE 4.18 Fluent</span>
+              <span>• Developer: นายวีระยุทธ ประชุมรักษ์</span>
+            </div>
+            <div class="dl-buttons">
+              <a class="btn btn-primary" id="dl-releases-btn" href="./ota.html" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_release">ไปยังหน้าดาวน์โหลด GitHub Releases</a>
+              <a class="btn btn-outline" href="./ota.html" data-i18n="dl_btn_ota">ดูคู่มือ OTA APT Repository</a>
+            </div>
+          </div>
+
+          <div class="dl-card glass">
+            <div class="ed-tag cyan">REQUIREMENTS &amp; 3-STEP INSTALL</div>
+            <h3 data-i18n="req_title">สเปกแนะนำ &amp; วิธีติดตั้ง</h3>
+            <ul class="check-list compact">
+              <li data-i18n="req_1"><strong>CPU:</strong> 64-bit x86_64 Dual-Core ขึ้นไป (รองรับ Intel &amp; AMD)</li>
+              <li data-i18n="req_2"><strong>RAM:</strong> ขั้นต่ำ 2 GB (แนะนำ 4 GB ขึ้นไป) | <strong>พื้นที่:</strong> 20 GB+</li>
+              <li data-i18n="req_3"><strong>ขั้นตอน 1:</strong> เขียนไฟล์ ISO ลงแฟลชไดรฟ์ 8 GB+ (Rufus / BalenaEtcher / UBON USB Writer)</li>
+              <li data-i18n="req_4"><strong>ขั้นตอน 2:</strong> บูตจาก USB (หากจอดำเลือก <em>Safe Graphics</em>) และเปิด <strong>Install UBON OS Pro</strong></li>
+              <li data-i18n="req_5"><strong>ขั้นตอน 3:</strong> เลือกภาษา ดิสก์ปลายทาง ตั้งชื่อผู้ใช้ แล้วกด Restart ใช้งานได้เลย</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="cli-card glass">
+          <div class="cli-head">
+            <strong data-i18n="cli_title">คำสั่ง Build ISO บน Windows (WSL2) หรือเปิดใช้งาน OTA บนเครื่อง UBON OS</strong>
+            <button class="btn btn-sm btn-outline copy-btn" type="button" data-copy-target="build-cmd-code" data-i18n="copy_btn">คัดลอกคำสั่ง</button>
+          </div>
+          <pre id="build-cmd-code">.\UBON-OS\scripts\build-ubon.ps1 -Edition enterprise</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">FAQ</span>
+          <h2 data-i18n="faq_title">คำถามที่พบบ่อย</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <div class="faq-item glass">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq1_q">UBON OS Pro 1.1 ฟรีจริงหรือไม่ มีวันหมดอายุหรือเปล่า?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-a" data-i18n="faq1_a">ฟรี 100% ตลอดชีพบนพื้นฐาน Debian Open Source และ License MIT สามารถนำไปใช้งานส่วนตัว สำนักงาน โรงเรียน หรือองค์กรได้โดยไม่ต้องซื้อ Product Key</div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq2_q">ไม่เคยใช้ Linux มาก่อน จะพิมพ์ภาษาไทยด้วยปุ่มตัวหนอน (~) และลงโปรแกรมได้ไหม?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-a" data-i18n="faq2_a">ได้ทันทีครับ ระบบตั้งค่าปุ่มตัวหนอน (~) สลับไทย-อังกฤษระดับ XKB ไว้ให้แล้ว มี Software Hub ให้ค้นหาแอปแบบ Play Store และดับเบิลคลิกติดตั้งไฟล์ .deb หรือรัน .exe ใน Sandbox ได้เลย</div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq3_q">คอมพิวเตอร์สเปกเก่าหรือโน้ตบุ๊กรุ่นใหม่ใช้งานได้หรือไม่?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-a" data-i18n="faq3_a">ใช้งานได้ทั้งคู่ครับ สำหรับเครื่องเก่าใช้ RAM เพียง ~450 MB มี ZRAM + EarlyOOM ช่วยกันค้าง ส่วนเครื่องใหม่มี Firmware Wi-Fi/Sound/Microcode ครบ พร้อมเมนู Safe Graphics และแจ้งเตือน Intel VMD/RST ก่อนติดตั้ง</div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq4_q">ถ้าติดตั้ง UBON OS ไปแล้ว จะได้รับฟีเจอร์ใหม่ในอนาคตอย่างไร?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-a" data-i18n="faq4_a">สามารถอัปเดตได้ทันทีผ่าน UBON Update Manager โดยเชื่อมต่อกับ GitHub Pages OTA APT Repository เพื่ออัปเดตชุด /opt/ubon-os และความปลอดภัยโดยไม่ต้องลง OS ใหม่ทั้งหมด</div>
+          </div>
+
+          <div class="faq-item glass">
+            <button class="faq-q" type="button" aria-expanded="false">
+              <span data-i18n="faq5_q">หน้าเว็บนี้ Deploy ขึ้น GitHub Pages อย่างไรให้ทำงานอัตโนมัติ?</span>
+              <span class="faq-arrow">+</span>
+            </button>
+            <div class="faq-a" data-i18n="faq5_a">เพียงนำโค้ดขึ้น GitHub Repository แล้วเปิด Settings → Pages → Source: GitHub Actions ระบบ Workflow (.github/workflows/deploy-website.yml) จะอัปโหลดหน้าเว็บขึ้นออนไลน์ให้อัตโนมัติทุกครั้งที่ Push</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="./assets/ubon-logo.svg" alt="UBON OS" width="28" height="28">
+          <strong>UBON OS Pro 1.1 (Andaman)</strong>
+        </div>
+        <p class="footer-copy" data-i18n="footer_dev">พัฒนาโดย นายวีระยุทธ ประชุมรักษ์ (Weerayut Prachumrak — UBON OS Project)</p>
+        <p class="footer-sub" data-i18n="footer_license">Open Source Desktop OS • Debian 12 Bookworm Base • MIT &amp; GPL Compatible</p>
+      </div>
+      <div class="footer-links">
+        <a id="footer-github-link" href="#download" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a id="footer-releases-link" href="#download" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+        <a href="./ota.html">OTA APT Repo</a>
+        <a href="#top" data-i18n="footer_top">กลับขึ้นด้านบน ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

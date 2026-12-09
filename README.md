@@ -1,0 +1,23 @@
+# UBON OS Pro 1.1 (Andaman) — Official Promotional Website
+
+Static promotional landing page for **UBON OS Pro 1.1 (`Andaman`)**, designed for instant deployment on **GitHub Pages** and local preview.
+
+## Quick Local Preview
+Open `index.html` directly in your browser, or start a local static web server inside `UBON-OS/website/`:
+
+```powershell
+python -m http.server 8080 --directory UBON-OS/website
+```
+
+Then open `http://localhost:8080`.
+
+## Automatic Deployment on GitHub Pages
+1. Push the `UBON-OS/` repository to GitHub (branch `main`).
+   - Note: If you upload the `UBON-OS/` folder as the root of a GitHub repository, `.github/workflows/deploy-website.yml` automatically detects `website/`.
+   - If you push the parent folder containing `UBON-OS/`, copy `UBON-OS/.github/workflows/deploy-website.yml` into the repository root `.github/workflows/` so GitHub Actions detects it.
+2. Open your repository on GitHub -> **Settings** -> **Pages**.
+3. Under **Build and deployment -> Source**, select **GitHub Actions**.
+4. Wait ~30 seconds (or trigger **Deploy UBON OS Website (GitHub Pages)** manually in the **Actions** tab). Your live site URL will appear in **Settings -> Pages** (`https://<username>.github.io/<repo>/`).
+
+## Harmony With OTA APT Repository
+`packages/build-apt-repo.sh` automatically copies `website/` into the generated APT repository root and writes the APT setup page to `ota.html` so publishing OTA updates never overwrites the promotional landing page (`index.html`).
