@@ -94,7 +94,10 @@
       dl_title: "ดาวน์โหลด ISO และทดลองติดตั้งใน 3 ขั้นตอน",
       dl_sub: "สามารถทดลองบูตแบบ Live USB เพื่อดูหน้าตาและการรองรับฮาร์ดแวร์ก่อนติดตั้งลงเครื่องจริงได้",
       dl_card_desc: "ไฟล์ Hybrid ISO รองรับเครื่อง 64-bit ทั้งโหมด UEFI และ Legacy BIOS มาพร้อมโหมด Live USB ทดลองใช้งานก่อนติดตั้ง",
-      dl_btn_release: "หน้าดาวน์โหลด GitHub Releases",
+      dl_count_lbl: "ดาวน์โหลดแล้ว:",
+      dl_count_unit: "ครั้ง",
+      dl_btn_release: "ดาวน์โหลด ISO (Google Drive)",
+      dl_btn_mirror: "ลิงก์สำรอง (Mirror)",
       dl_btn_ota: "คู่มือ OTA APT Repo",
       req_title: "สเปกแนะนำ & ขั้นตอนติดตั้ง",
       cli_title: "สำหรับนักพัฒนาที่ต้องการ Build ไฟล์ ISO เองจากซอร์สโค้ด (Windows WSL2)",
@@ -135,7 +138,28 @@
       faq5_a: "นำโค้ดขึ้น GitHub แล้วเปิด Settings -> Pages -> Source: GitHub Actions จากนั้น Workflow (.github/workflows/deploy-website.yml) จะอัปโหลดโฟลเดอร์ website ขึ้นออนไลน์ให้อัตโนมัติ",
       footer_dev: "พัฒนาโดย นายวีระยุทธ ประชุมรักษ์ (Weerayut Prachumrak — UBON OS Project)",
       footer_license: "Open Source Desktop OS • Debian 12 Bookworm Base",
-      footer_top: "กลับขึ้นด้านบน ↑"
+      footer_top: "กลับขึ้นด้านบน ↑",
+      footer_admin: "🔐 Admin",
+      adm_title: "ผู้ดูแลระบบ: จัดการลิงก์ดาวน์โหลด & ตัวนับ",
+      adm_login_note: "หน้าเว็บนี้รันบน GitHub Pages เพื่อความปลอดภัยจึงไม่ฝังรหัสผ่านตายตัวไว้ในโค้ด — ให้ล็อกอินด้วย GitHub Personal Access Token (Fine-Grained: Contents Read/Write) เพื่ออัปเดตไฟล์ config.json ให้ผู้เยี่ยมชมทุกคนเห็นตรงกัน หรือเลือกโหมดทดสอบบนเครื่องนี้",
+      adm_repo_lbl: "GitHub Repo (owner/repo)",
+      adm_path_lbl: "พาธไฟล์ config.json ใน Repo",
+      adm_token_lbl: "GitHub Fine-Grained Token (เก็บในหน่วยความจำเท่านั้น)",
+      adm_btn_login: "เข้าสู่ระบบด้วย GitHub Token",
+      adm_btn_local_mode: "แก้ไขแบบพรีวิวเฉพาะเครื่องนี้",
+      adm_btn_logout: "ออกจากระบบ",
+      adm_iso_url_lbl: "ลิงก์ดาวน์โหลดหลัก (Primary ISO / Release URL)",
+      adm_mirror_url_lbl: "ลิงก์สำรอง Mirror (Google Drive / MediaFire / ว่างถ้าไม่มี)",
+      adm_iso_name_lbl: "ชื่อไฟล์ ISO",
+      adm_iso_ver_lbl: "เวอร์ชันที่แสดง",
+      adm_iso_size_lbl: "ขนาดไฟล์",
+      adm_base_count_lbl: "ยอดตั้งต้น / ชดเชยตัวนับ (+Offset)",
+      adm_sha_lbl: "SHA256 Checksum (ถ้ามี)",
+      adm_ns_lbl: "Counter Namespace",
+      adm_btn_save_gh: "บันทึกขึ้น GitHub (Global)",
+      adm_btn_save_local: "บันทึกพรีวิวบนเครื่องนี้",
+      adm_btn_export: "ดาวน์โหลด config.json",
+      adm_btn_clear: "ล้างพรีวิว"
     },
     en: {
       nav_preview: "Preview",
@@ -229,7 +253,10 @@
       dl_title: "Download ISO & Try Live USB in 3 Steps",
       dl_sub: "Boot into Live USB mode to test Wi-Fi, sound, and display before installing to disk.",
       dl_card_desc: "64-bit Hybrid ISO supporting UEFI and Legacy BIOS with try-before-install Live mode.",
-      dl_btn_release: "Open GitHub Releases",
+      dl_count_lbl: "Downloads:",
+      dl_count_unit: "times",
+      dl_btn_release: "Download ISO (Google Drive)",
+      dl_btn_mirror: "Mirror Download",
       dl_btn_ota: "View OTA APT Repo Guide",
       req_title: "Recommended Specs & Install Steps",
       cli_title: "Optional: Build Custom ISO From Source (Windows WSL2)",
@@ -270,7 +297,28 @@
       faq5_a: "Push the repository to GitHub and select Settings -> Pages -> Source: GitHub Actions. The included workflow publishes the website/ folder automatically.",
       footer_dev: "Developed by Weerayut Prachumrak (UBON OS Project)",
       footer_license: "Open Source Desktop OS • Debian 12 Bookworm Base",
-      footer_top: "Back to Top ↑"
+      footer_top: "Back to Top ↑",
+      footer_admin: "🔐 Admin",
+      adm_title: "Admin: Manage Download Links & Counter",
+      adm_login_note: "Since this is a static GitHub Pages site, no password is embedded in source code. Sign in with a GitHub Fine-Grained Token (Contents: Read/Write) to update config.json globally, or use Local Preview mode.",
+      adm_repo_lbl: "GitHub Repo (owner/repo)",
+      adm_path_lbl: "Path to config.json in Repo",
+      adm_token_lbl: "GitHub Fine-Grained Token (memory-only)",
+      adm_btn_login: "Sign in with GitHub Token",
+      adm_btn_local_mode: "Edit in Local Preview Mode",
+      adm_btn_logout: "Log out",
+      adm_iso_url_lbl: "Primary Download URL (ISO / Releases)",
+      adm_mirror_url_lbl: "Mirror Download URL (optional)",
+      adm_iso_name_lbl: "ISO Filename",
+      adm_iso_ver_lbl: "Displayed Version",
+      adm_iso_size_lbl: "File Size",
+      adm_base_count_lbl: "Base Download Count (+Offset)",
+      adm_sha_lbl: "SHA256 Checksum (optional)",
+      adm_ns_lbl: "Counter Namespace",
+      adm_btn_save_gh: "Publish to GitHub (Global)",
+      adm_btn_save_local: "Save Local Preview",
+      adm_btn_export: "Download config.json",
+      adm_btn_clear: "Reset Local Preview"
     }
   };
 
@@ -364,10 +412,8 @@
       var el = document.getElementById(id);
       if (el) { el.href = repoUrl; }
     });
-    ["dl-releases-btn", "footer-releases-link"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) { el.href = releasesUrl; }
-    });
+    var footerReleases = document.getElementById("footer-releases-link");
+    if (footerReleases) { footerReleases.href = releasesUrl; }
   }
 
   function initDesktopPreview() {
@@ -594,13 +640,474 @@
     }
   }
 
+  var CONFIG_LOCAL_KEY = "ubon_admin_preview_config_v1";
+  var COUNT_LOCAL_KEY = "ubon_dl_clicks_local_v1";
+  var DEFAULT_DOWNLOAD_CONFIG = {
+    iso_download_url: "https://drive.google.com/drive/folders/1zy2g4wcIlfMNQ9qYCQ93nKBz26yNCBeC?usp=sharing",
+    mirror_url: "",
+    iso_filename: "UBON-OS-enterprise-1.1-amd64.iso",
+    iso_version: "1.1 (Southern Isaan)",
+    iso_size: "2.70 GB",
+    sha256: "",
+    base_download_count: 0,
+    counter_namespace: "ubon-os-southern-isaan",
+    counter_key: "iso-downloads-v11",
+    updated_at: "2026-12-09"
+  };
+  var activeDownloadConfig = Object.assign({}, DEFAULT_DOWNLOAD_CONFIG);
+  var remoteCounterCount = 0;
+
+  function isSafeHttpUrl(url) {
+    if (!url || typeof url !== "string") { return false; }
+    try {
+      var u = new URL(url.trim(), window.location.href);
+      return u.protocol === "https:" || u.protocol === "http:";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function sanitizeSlug(val, fallback) {
+    var s = String(val || "").toLowerCase().replace(/[^a-z0-9._-]/g, "");
+    return s || fallback;
+  }
+
+  function formatNumber(n) {
+    var num = Math.max(0, Math.floor(Number(n) || 0));
+    try {
+      return num.toLocaleString("en-US");
+    } catch (err) {
+      return String(num);
+    }
+  }
+
+  function renderDownloadCount(rawCount) {
+    remoteCounterCount = Math.max(0, Math.floor(Number(rawCount) || 0));
+    var base = Math.max(0, Math.floor(Number(activeDownloadConfig.base_download_count) || 0));
+    var el = document.getElementById("dl-count-num");
+    if (el) {
+      el.textContent = formatNumber(base + remoteCounterCount);
+    }
+  }
+
+  function applyDownloadConfig(cfg) {
+    activeDownloadConfig = Object.assign({}, DEFAULT_DOWNLOAD_CONFIG, cfg || {});
+    var primaryBtn = document.getElementById("dl-releases-btn");
+    var mirrorBtn = document.getElementById("dl-mirror-btn");
+    var verTag = document.getElementById("dl-version-tag");
+    var fileInfo = document.getElementById("dl-file-info");
+
+    if (primaryBtn && isSafeHttpUrl(activeDownloadConfig.iso_download_url)) {
+      primaryBtn.href = activeDownloadConfig.iso_download_url.trim();
+    }
+    if (mirrorBtn) {
+      if (isSafeHttpUrl(activeDownloadConfig.mirror_url)) {
+        mirrorBtn.href = activeDownloadConfig.mirror_url.trim();
+        mirrorBtn.classList.remove("hidden");
+      } else {
+        mirrorBtn.classList.add("hidden");
+      }
+    }
+    if (verTag && activeDownloadConfig.iso_version) {
+      verTag.textContent = "RELEASE v" + activeDownloadConfig.iso_version;
+    }
+    if (fileInfo) {
+      var parts = [];
+      if (activeDownloadConfig.iso_filename) { parts.push("ISO: " + activeDownloadConfig.iso_filename); }
+      if (activeDownloadConfig.iso_size) { parts.push("Size: " + activeDownloadConfig.iso_size); }
+      if (activeDownloadConfig.sha256) {
+        parts.push("SHA256: " + String(activeDownloadConfig.sha256).slice(0, 16) + "...");
+      }
+      if (parts.length > 0) {
+        fileInfo.textContent = parts.join("  |  ");
+        fileInfo.classList.remove("hidden");
+      } else {
+        fileInfo.classList.add("hidden");
+      }
+    }
+    renderDownloadCount(remoteCounterCount);
+  }
+
+  function initDownloadCounter() {
+    var localClicks = 0;
+    try {
+      localClicks = Math.max(0, parseInt(window.localStorage.getItem(COUNT_LOCAL_KEY) || "0", 10) || 0);
+    } catch (err) {
+      localClicks = 0;
+    }
+    renderDownloadCount(localClicks);
+
+    var ns = sanitizeSlug(activeDownloadConfig.counter_namespace, "ubon-os-southern-isaan");
+    var key = sanitizeSlug(activeDownloadConfig.counter_key, "iso-downloads-v11");
+    var apiBase = "https://api.counterapi.dev/v1/" + encodeURIComponent(ns) + "/" + encodeURIComponent(key);
+
+    if (typeof window.fetch === "function" && window.location.protocol !== "file:") {
+      window.fetch(apiBase + "/", { method: "GET" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && typeof data.count === "number") {
+            renderDownloadCount(Math.max(data.count, localClicks));
+          }
+        })
+        .catch(function () {
+          /* offline or blocked tracker: keep localClicks fallback */
+        });
+    }
+
+    var trackLinks = document.querySelectorAll("[data-track-download]");
+    for (var i = 0; i < trackLinks.length; i++) {
+      trackLinks[i].addEventListener("click", function () {
+        var nextLocal = remoteCounterCount + 1;
+        renderDownloadCount(nextLocal);
+        try {
+          window.localStorage.setItem(COUNT_LOCAL_KEY, String(nextLocal));
+        } catch (err) {
+          /* ignore storage error */
+        }
+        var curNs = sanitizeSlug(activeDownloadConfig.counter_namespace, "ubon-os-southern-isaan");
+        var curKey = sanitizeSlug(activeDownloadConfig.counter_key, "iso-downloads-v11");
+        var upUrl = "https://api.counterapi.dev/v1/" + encodeURIComponent(curNs) + "/" + encodeURIComponent(curKey) + "/up";
+        if (typeof window.fetch === "function") {
+          window.fetch(upUrl, { method: "GET", keepalive: true })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (data && typeof data.count === "number") {
+                renderDownloadCount(data.count);
+              }
+            })
+            .catch(function () {
+              /* optimistic count already updated */
+            });
+        }
+      });
+    }
+  }
+
+  function loadDownloadConfig() {
+    var localPreview = null;
+    try {
+      var raw = window.localStorage.getItem(CONFIG_LOCAL_KEY);
+      if (raw) { localPreview = JSON.parse(raw); }
+    } catch (err) {
+      localPreview = null;
+    }
+
+    if (localPreview && typeof localPreview === "object") {
+      applyDownloadConfig(localPreview);
+      initDownloadCounter();
+      return;
+    }
+
+    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
+      applyDownloadConfig(DEFAULT_DOWNLOAD_CONFIG);
+      initDownloadCounter();
+      return;
+    }
+
+    window.fetch("./config.json?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : DEFAULT_DOWNLOAD_CONFIG; })
+      .then(function (cfg) {
+        applyDownloadConfig(cfg);
+        initDownloadCounter();
+      })
+      .catch(function () {
+        applyDownloadConfig(DEFAULT_DOWNLOAD_CONFIG);
+        initDownloadCounter();
+      });
+  }
+
+  function encodeUtf8Base64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return window.btoa(bin);
+  }
+
+  function initAdminModal() {
+    var modal = document.getElementById("admin-modal");
+    var openBtn = document.getElementById("open-admin-btn");
+    var closeBtn = document.getElementById("adm-close-btn");
+    var loginView = document.getElementById("admin-login-view");
+    var editorView = document.getElementById("admin-editor-view");
+    var modeBadge = document.getElementById("adm-mode-badge");
+    var statusEl = document.getElementById("adm-status");
+
+    var repoInput = document.getElementById("adm-repo");
+    var pathInput = document.getElementById("adm-path");
+    var tokenInput = document.getElementById("adm-token");
+    var ghLoginBtn = document.getElementById("adm-gh-login-btn");
+    var localModeBtn = document.getElementById("adm-local-mode-btn");
+    var logoutBtn = document.getElementById("adm-logout-btn");
+
+    var isoUrlInput = document.getElementById("adm-iso-url");
+    var mirrorUrlInput = document.getElementById("adm-mirror-url");
+    var isoNameInput = document.getElementById("adm-iso-name");
+    var isoVerInput = document.getElementById("adm-iso-ver");
+    var isoSizeInput = document.getElementById("adm-iso-size");
+    var shaInput = document.getElementById("adm-sha256");
+    var baseCountInput = document.getElementById("adm-base-count");
+    var nsInput = document.getElementById("adm-counter-ns");
+
+    var saveGhBtn = document.getElementById("adm-save-github-btn");
+    var saveLocalBtn = document.getElementById("adm-save-local-btn");
+    var clearLocalBtn = document.getElementById("adm-clear-local-btn");
+    var exportBtn = document.getElementById("adm-export-json-btn");
+
+    if (!modal || !openBtn) { return; }
+
+    var sessionAuth = { repo: "", path: "UBON-OS/website/config.json", token: "", connected: false };
+
+    var host = window.location.hostname || "";
+    if (host.endsWith(".github.io") && repoInput && !repoInput.value) {
+      var owner = host.replace(/\.github\.io$/, "");
+      var segs = window.location.pathname.split("/").filter(Boolean);
+      var repoName = segs.length > 0 ? segs[0] : owner + ".github.io";
+      repoInput.value = owner + "/" + repoName;
+    }
+
+    function setAdminStatus(msg, kind) {
+      if (!statusEl) { return; }
+      if (!msg) {
+        statusEl.textContent = "";
+        statusEl.className = "admin-status hidden";
+        return;
+      }
+      statusEl.textContent = msg;
+      statusEl.className = "admin-status " + (kind || "");
+    }
+
+    function populateEditorFields() {
+      if (isoUrlInput) { isoUrlInput.value = activeDownloadConfig.iso_download_url || ""; }
+      if (mirrorUrlInput) { mirrorUrlInput.value = activeDownloadConfig.mirror_url || ""; }
+      if (isoNameInput) { isoNameInput.value = activeDownloadConfig.iso_filename || ""; }
+      if (isoVerInput) { isoVerInput.value = activeDownloadConfig.iso_version || ""; }
+      if (isoSizeInput) { isoSizeInput.value = activeDownloadConfig.iso_size || ""; }
+      if (shaInput) { shaInput.value = activeDownloadConfig.sha256 || ""; }
+      if (baseCountInput) { baseCountInput.value = String(activeDownloadConfig.base_download_count || 0); }
+      if (nsInput) { nsInput.value = activeDownloadConfig.counter_namespace || "ubon-os-southern-isaan"; }
+    }
+
+    function showEditor(isGitHub) {
+      populateEditorFields();
+      if (loginView) { loginView.classList.add("hidden"); }
+      if (editorView) { editorView.classList.remove("hidden"); }
+      if (modeBadge) {
+        modeBadge.textContent = isGitHub
+          ? "GitHub API Connected (" + sessionAuth.repo + ")"
+          : "Local Preview Mode";
+      }
+      if (saveGhBtn) { saveGhBtn.disabled = !isGitHub; }
+    }
+
+    function readFormConfig() {
+      var primaryUrl = isoUrlInput ? isoUrlInput.value.trim() : "";
+      var mirrorUrl = mirrorUrlInput ? mirrorUrlInput.value.trim() : "";
+      if (primaryUrl && !isSafeHttpUrl(primaryUrl)) {
+        throw new Error(currentLang === "th" ? "ลิงก์หลักต้องขึ้นต้นด้วย http:// หรือ https://" : "Primary URL must start with http:// or https://");
+      }
+      if (mirrorUrl && !isSafeHttpUrl(mirrorUrl)) {
+        throw new Error(currentLang === "th" ? "ลิงก์สำรองต้องขึ้นต้นด้วย http:// หรือ https://" : "Mirror URL must start with http:// or https://");
+      }
+      return {
+        iso_download_url: primaryUrl,
+        mirror_url: mirrorUrl,
+        iso_filename: isoNameInput ? isoNameInput.value.trim() : DEFAULT_DOWNLOAD_CONFIG.iso_filename,
+        iso_version: isoVerInput ? isoVerInput.value.trim() : DEFAULT_DOWNLOAD_CONFIG.iso_version,
+        iso_size: isoSizeInput ? isoSizeInput.value.trim() : DEFAULT_DOWNLOAD_CONFIG.iso_size,
+        sha256: shaInput ? shaInput.value.trim() : "",
+        base_download_count: Math.max(0, parseInt(baseCountInput ? baseCountInput.value : "0", 10) || 0),
+        counter_namespace: sanitizeSlug(nsInput ? nsInput.value : "", "ubon-os-southern-isaan"),
+        counter_key: activeDownloadConfig.counter_key || "iso-downloads-v11",
+        updated_at: new Date().toISOString().slice(0, 10)
+      };
+    }
+
+    openBtn.addEventListener("click", function () {
+      setAdminStatus("", "");
+      modal.classList.remove("hidden");
+      if (sessionAuth.connected) {
+        showEditor(true);
+      } else {
+        if (loginView) { loginView.classList.remove("hidden"); }
+        if (editorView) { editorView.classList.add("hidden"); }
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () { modal.classList.add("hidden"); });
+    }
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) { modal.classList.add("hidden"); }
+    });
+
+    if (localModeBtn) {
+      localModeBtn.addEventListener("click", function () {
+        setAdminStatus("", "");
+        showEditor(false);
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        sessionAuth.token = "";
+        sessionAuth.connected = false;
+        if (tokenInput) { tokenInput.value = ""; }
+        if (editorView) { editorView.classList.add("hidden"); }
+        if (loginView) { loginView.classList.remove("hidden"); }
+        setAdminStatus("", "");
+      });
+    }
+
+    if (ghLoginBtn) {
+      ghLoginBtn.addEventListener("click", function () {
+        var repo = (repoInput ? repoInput.value : "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/+$/, "");
+        var path = (pathInput ? pathInput.value : "UBON-OS/website/config.json").trim().replace(/^\/+/, "");
+        var token = (tokenInput ? tokenInput.value : "").trim();
+        if (!/^[^/]+\/[^/]+$/.test(repo) || !token) {
+          setAdminStatus(
+            currentLang === "th" ? "กรุณาระบุ GitHub Repo (owner/repo) และ Token ให้ครบ" : "Please enter both owner/repo and GitHub Token.",
+            "err"
+          );
+          return;
+        }
+        setAdminStatus(currentLang === "th" ? "กำลังตรวจสอบสิทธิ์กับ GitHub API..." : "Verifying permissions with GitHub API...", "");
+        window.fetch("https://api.github.com/repos/" + repo, {
+          headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+        })
+          .then(function (res) {
+            if (!res.ok) { throw new Error("GitHub API HTTP " + res.status); }
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data.permissions || !data.permissions.push) {
+              throw new Error(currentLang === "th" ? "Token นี้ไม่มีสิทธิ์ Push (Contents: Read & Write) ใน Repo" : "Token lacks push access to this repository.");
+            }
+            sessionAuth = { repo: repo, path: path || "UBON-OS/website/config.json", token: token, connected: true };
+            setAdminStatus(currentLang === "th" ? "ยืนยันตัวตนกับ GitHub สำเร็จ!" : "GitHub authentication verified!", "ok");
+            showEditor(true);
+          })
+          .catch(function (err) {
+            setAdminStatus((currentLang === "th" ? "เข้าสู่ระบบไม่สำเร็จ: " : "Login failed: ") + err.message, "err");
+          });
+      });
+    }
+
+    if (saveLocalBtn) {
+      saveLocalBtn.addEventListener("click", function () {
+        try {
+          var cfg = readFormConfig();
+          window.localStorage.setItem(CONFIG_LOCAL_KEY, JSON.stringify(cfg, null, 2));
+          applyDownloadConfig(cfg);
+          setAdminStatus(
+            currentLang === "th" ? "บันทึกพรีวิวลงเบราว์เซอร์เครื่องนี้แล้ว (หน้าเว็บอัปเดตทันที)" : "Saved local preview in this browser.",
+            "ok"
+          );
+        } catch (err) {
+          setAdminStatus(err.message, "err");
+        }
+      });
+    }
+
+    if (clearLocalBtn) {
+      clearLocalBtn.addEventListener("click", function () {
+        try { window.localStorage.removeItem(CONFIG_LOCAL_KEY); } catch (err) { /* ignore */ }
+        loadDownloadConfig();
+        setAdminStatus(currentLang === "th" ? "ล้างค่าพรีวิวเฉพาะเครื่องแล้ว โหลดค่าจาก config.json กลับมาใช้งาน" : "Cleared local preview; restored config.json.", "ok");
+      });
+    }
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        try {
+          var cfg = readFormConfig();
+          var blob = new Blob([JSON.stringify(cfg, null, 2) + "\n"], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "config.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          setAdminStatus(currentLang === "th" ? "ดาวน์โหลด config.json แล้ว สามารถนำไป Commit ลง GitHub ได้ทันที" : "Downloaded config.json.", "ok");
+        } catch (err) {
+          setAdminStatus(err.message, "err");
+        }
+      });
+    }
+
+    if (saveGhBtn) {
+      saveGhBtn.addEventListener("click", function () {
+        if (!sessionAuth.connected || !sessionAuth.token) {
+          setAdminStatus(currentLang === "th" ? "กรุณาล็อกอินด้วย GitHub Token ก่อนบันทึกแบบ Global" : "Please sign in with a GitHub Token first.", "err");
+          return;
+        }
+        var cfg;
+        try {
+          cfg = readFormConfig();
+        } catch (err) {
+          setAdminStatus(err.message, "err");
+          return;
+        }
+        var apiUrl = "https://api.github.com/repos/" + sessionAuth.repo + "/contents/" + sessionAuth.path;
+        setAdminStatus(currentLang === "th" ? "กำลังอ่าน SHA ล่าสุดและบันทึก config.json ขึ้น GitHub..." : "Publishing config.json to GitHub...", "");
+
+        window.fetch(apiUrl, {
+          headers: { "Authorization": "Bearer " + sessionAuth.token, "Accept": "application/vnd.github+json" }
+        })
+          .then(function (res) {
+            if (res.status === 404) { return null; }
+            if (!res.ok) { throw new Error("GET contents failed: HTTP " + res.status); }
+            return res.json();
+          })
+          .then(function (meta) {
+            var body = {
+              message: "chore(website): update download config via Admin modal",
+              content: encodeUtf8Base64(JSON.stringify(cfg, null, 2) + "\n")
+            };
+            if (meta && meta.sha) { body.sha = meta.sha; }
+            return window.fetch(apiUrl, {
+              method: "PUT",
+              headers: {
+                "Authorization": "Bearer " + sessionAuth.token,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(body)
+            });
+          })
+          .then(function (res) {
+            if (!res.ok) { throw new Error("PUT contents failed: HTTP " + res.status); }
+            return res.json();
+          })
+          .then(function () {
+            try { window.localStorage.removeItem(CONFIG_LOCAL_KEY); } catch (err) { /* ignore */ }
+            applyDownloadConfig(cfg);
+            setAdminStatus(
+              currentLang === "th"
+                ? "บันทึกขึ้น GitHub สำเร็จ! GitHub Actions จะอัปเดตหน้าเว็บภายใน ~1 นาที"
+                : "Published to GitHub! GitHub Pages will update in ~1 minute.",
+              "ok"
+            );
+          })
+          .catch(function (err) {
+            setAdminStatus((currentLang === "th" ? "บันทึกขึ้น GitHub ไม่สำเร็จ: " : "GitHub publish failed: ") + err.message, "err");
+          });
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyLanguage(currentLang);
     wireGitHubLinks();
+    loadDownloadConfig();
     initDesktopPreview();
     initTabsAndFaq();
     initGalleryLightbox();
     initSocialShare();
+    initAdminModal();
 
     var langToggle = document.getElementById("lang-toggle-btn");
     if (langToggle) {

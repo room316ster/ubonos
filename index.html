@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.1.4">
+  <link rel="stylesheet" href="./styles.css?v=1.1.6">
 </head>
 <body>
   <div class="bg-mesh" aria-hidden="true"></div>
@@ -491,16 +491,26 @@
 
         <div class="download-grid">
           <div class="dl-card glass">
-            <div class="ed-tag gold">RELEASE v1.1 (Southern Isaan)</div>
+            <div class="dl-card-top">
+              <div class="ed-tag gold" id="dl-version-tag">RELEASE v1.1 (Southern Isaan)</div>
+              <div class="dl-count-badge" title="Total ISO Downloads">
+                <span aria-hidden="true">⬇️</span>
+                <span data-i18n="dl_count_lbl">ดาวน์โหลดแล้ว:</span>
+                <strong id="dl-count-num">--</strong>
+                <span data-i18n="dl_count_unit">ครั้ง</span>
+              </div>
+            </div>
             <h3>Linux UBON OS Pro / Enterprise 1.1 (amd64)</h3>
             <p data-i18n="dl_card_desc">ไฟล์ Hybrid ISO รองรับเครื่อง 64-bit ทั้งโหมด UEFI และ Legacy BIOS มาพร้อมโหมด Live USB ทดลองใช้งานก่อนติดตั้ง</p>
+            <div class="dl-file-info hidden" id="dl-file-info"></div>
             <div class="dl-meta">
               <span>• Base: Debian 12 (Bookworm)</span>
               <span>• Desktop: XFCE 4.18</span>
               <span>• Developer: นายวีระยุทธ ประชุมรักษ์</span>
             </div>
             <div class="dl-buttons">
-              <a class="btn btn-primary" id="dl-releases-btn" href="./ota.html" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_release">หน้าดาวน์โหลด GitHub Releases</a>
+              <a class="btn btn-primary" id="dl-releases-btn" data-track-download="primary" href="https://drive.google.com/drive/folders/1zy2g4wcIlfMNQ9qYCQ93nKBz26yNCBeC?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_release">ดาวน์โหลด ISO (Google Drive)</a>
+              <a class="btn btn-outline hidden" id="dl-mirror-btn" data-track-download="mirror" href="#download" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_mirror">ลิงก์สำรอง (Mirror)</a>
               <a class="btn btn-outline" href="./ota.html" data-i18n="dl_btn_ota">คู่มือ OTA APT Repo</a>
             </div>
           </div>
@@ -731,9 +741,100 @@
         <a href="./ota.html">OTA APT Repo</a>
         <a href="#support" data-i18n="nav_support">สนับสนุน</a>
         <a href="#top" data-i18n="footer_top">กลับขึ้นด้านบน ↑</a>
+        <button class="footer-admin-btn" id="open-admin-btn" type="button" data-i18n="footer_admin">🔐 Admin</button>
       </div>
     </div>
   </footer>
+
+  <!-- Admin Login & Download Link Manager Modal -->
+  <div class="admin-modal hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+    <div class="admin-dialog glass">
+      <div class="admin-header">
+        <div>
+          <span class="eyebrow">GITHUB PAGES CMS</span>
+          <h3 id="admin-modal-title" data-i18n="adm_title">ผู้ดูแลระบบ: จัดการลิงก์ดาวน์โหลด &amp; ตัวนับ</h3>
+        </div>
+        <button class="admin-close-btn" id="adm-close-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="admin-login-view">
+        <p class="admin-card-note" data-i18n="adm_login_note">หน้าเว็บนี้รันบน GitHub Pages เพื่อความปลอดภัยจึงไม่ฝังรหัสผ่านตายตัวไว้ในโค้ด — ให้ล็อกอินด้วย GitHub Personal Access Token (Fine-Grained: Contents Read/Write) เพื่ออัปเดตไฟล์ config.json ให้ผู้เยี่ยมชมทุกคนเห็นตรงกัน หรือเลือกโหมดทดสอบบนเครื่องนี้</p>
+        <div class="admin-form">
+          <label class="admin-field">
+            <span data-i18n="adm_repo_lbl">GitHub Repo (owner/repo)</span>
+            <input id="adm-repo" type="text" placeholder="username/ubon-os" autocomplete="off">
+          </label>
+          <label class="admin-field">
+            <span data-i18n="adm_path_lbl">พาธไฟล์ config.json ใน Repo</span>
+            <input id="adm-path" type="text" value="UBON-OS/website/config.json" autocomplete="off">
+          </label>
+          <label class="admin-field">
+            <span data-i18n="adm_token_lbl">GitHub Fine-Grained Token (เก็บในหน่วยความจำเท่านั้น)</span>
+            <input id="adm-token" type="password" placeholder="github_pat_..." autocomplete="off">
+          </label>
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="adm-gh-login-btn" type="button" data-i18n="adm_btn_login">เข้าสู่ระบบด้วย GitHub Token</button>
+            <button class="btn btn-outline" id="adm-local-mode-btn" type="button" data-i18n="adm_btn_local_mode">แก้ไขแบบพรีวิวเฉพาะเครื่องนี้</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-editor-view" class="hidden">
+        <div class="admin-editor-bar">
+          <span class="ed-tag cyan" id="adm-mode-badge">Local Preview Mode</span>
+          <button class="btn btn-sm btn-outline" id="adm-logout-btn" type="button" data-i18n="adm_btn_logout">ออกจากระบบ</button>
+        </div>
+        <div class="admin-form">
+          <label class="admin-field">
+            <span data-i18n="adm_iso_url_lbl">ลิงก์ดาวน์โหลดหลัก (Primary ISO / Release URL)</span>
+            <input id="adm-iso-url" type="url" placeholder="https://github.com/.../UBON-OS-enterprise-1.1-amd64.iso">
+          </label>
+          <label class="admin-field">
+            <span data-i18n="adm_mirror_url_lbl">ลิงก์สำรอง Mirror (Google Drive / MediaFire / ว่างถ้าไม่มี)</span>
+            <input id="adm-mirror-url" type="url" placeholder="https://...">
+          </label>
+          <div class="admin-grid-2">
+            <label class="admin-field">
+              <span data-i18n="adm_iso_name_lbl">ชื่อไฟล์ ISO</span>
+              <input id="adm-iso-name" type="text" placeholder="UBON-OS-enterprise-1.1-amd64.iso">
+            </label>
+            <label class="admin-field">
+              <span data-i18n="adm_iso_ver_lbl">เวอร์ชันที่แสดง</span>
+              <input id="adm-iso-ver" type="text" placeholder="1.1 (Southern Isaan)">
+            </label>
+          </div>
+          <div class="admin-grid-2">
+            <label class="admin-field">
+              <span data-i18n="adm_iso_size_lbl">ขนาดไฟล์</span>
+              <input id="adm-iso-size" type="text" placeholder="2.70 GB">
+            </label>
+            <label class="admin-field">
+              <span data-i18n="adm_base_count_lbl">ยอดตั้งต้น / ชดเชยตัวนับ (+Offset)</span>
+              <input id="adm-base-count" type="number" min="0" step="1" value="0">
+            </label>
+          </div>
+          <div class="admin-grid-2">
+            <label class="admin-field">
+              <span data-i18n="adm_sha_lbl">SHA256 Checksum (ถ้ามี)</span>
+              <input id="adm-sha256" type="text" placeholder="optional sha256">
+            </label>
+            <label class="admin-field">
+              <span data-i18n="adm_ns_lbl">Counter Namespace</span>
+              <input id="adm-counter-ns" type="text" placeholder="ubon-os-southern-isaan">
+            </label>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="adm-save-github-btn" type="button" data-i18n="adm_btn_save_gh">บันทึกขึ้น GitHub (Global)</button>
+            <button class="btn btn-outline" id="adm-save-local-btn" type="button" data-i18n="adm_btn_save_local">บันทึกพรีวิวบนเครื่องนี้</button>
+            <button class="btn btn-outline" id="adm-export-json-btn" type="button" data-i18n="adm_btn_export">ดาวน์โหลด config.json</button>
+            <button class="btn btn-outline" id="adm-clear-local-btn" type="button" data-i18n="adm_btn_clear">ล้างพรีวิว</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-status hidden" id="adm-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
 
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
     <button class="lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
@@ -746,6 +847,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js?v=1.1.4"></script>
+  <script src="./app.js?v=1.1.6"></script>
 </body>
 </html>
