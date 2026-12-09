@@ -12,7 +12,7 @@
       nav_support: "สนับสนุน",
       nav_faq: "FAQ",
       nav_cta: "ดาวน์โหลด ISO",
-      hero_pill: 'UBON OS Pro 1.1 "Andaman" • Debian 12 Bookworm • Open Source',
+      hero_pill: 'Linux UBON OS Pro 1.1 "Southern Isaan" • Debian 12 Bookworm • Open Source',
       hero_h1_top: "Linux เดสก์ท็อปสำหรับผู้ใช้ไทย",
       hero_h1_accent: "ปรับให้คุ้นเคยแบบ Windows และเริ่มใช้งานได้ทันที",
       hero_desc: "ต่อยอดจาก Debian 12 + XFCE 4.18 เพื่อลดความยุ่งยากของการตั้งค่า Linux เอง — มาพร้อมปุ่มตัวหนอน (~) สลับไทย-อังกฤษ, ตัวติดตั้งไฟล์ .deb และ .tar.gz แบบ GUI, ระบบแชร์และ Map ไดรฟ์ Windows (SMB/WSDD) รวมถึงรองรับโปรแกรม .exe พื้นฐานผ่าน Wine",
@@ -101,7 +101,7 @@
       copy_btn: "คัดลอกคำสั่ง",
       gal_eyebrow: "REAL INSTALLATION SCREENSHOTS",
       gal_title: "ภาพขั้นตอนการติดตั้งจริงบนเครื่อง (Step 1 – 8)",
-      gal_sub: "ภาพถ่ายจริงจากโน้ตบุ๊กขณะติดตั้ง UBON OS Pro 1.1 พร้อมหน้าต่าง DOS Progress แบบเรียลไทม์ — คลิกที่รูปเพื่อขยาย",
+      gal_sub: "ภาพถ่ายจริงจากโน้ตบุ๊กขณะติดตั้ง Linux UBON OS Pro 1.1 พร้อมหน้าต่าง DOS Progress แบบเรียลไทม์ — คลิกที่รูปเพื่อขยาย",
       gal_1: "หน้าแรกต้อนรับ & เลือกภาษาไทยติดตั้ง",
       gal_2: "ตั้งค่าโซนเวลา Asia/Bangkok อัตโนมัติ",
       gal_3: "เลือกแป้นพิมพ์ภาษาไทย & ทดสอบพิมพ์",
@@ -112,18 +112,18 @@
       gal_8: "กำลังติดตั้งพร้อมเวลาคงเหลือ & DOS Log",
       sup_eyebrow: "VOLUNTARY SUPPORT",
       sup_title: "ร่วมสนับสนุนการพัฒนา (ไม่บังคับ)",
-      sup_sub: "UBON OS Pro 1.1 เปิดให้ดาวน์โหลดและใช้งานฟรี หากเพื่อน ๆ ลองใช้แล้วชอบและอยากเลี้ยงกาแฟผู้พัฒนา สามารถสแกน PromptPay ด้านล่างได้ตามความสมัครใจเลยครับ",
+      sup_sub: "Linux UBON OS Pro 1.1 เปิดให้ดาวน์โหลดและใช้งานฟรี หากเพื่อน ๆ ลองใช้แล้วชอบและอยากเลี้ยงกาแฟผู้พัฒนา สามารถสแกน PromptPay ด้านล่างได้ตามความสมัครใจเลยครับ",
       sup_card_title: "สนับสนุนโปรเจกต์ UBON OS",
       sup_card_desc: "สแกนผ่านแอปธนาคารไทยได้ทุกธนาคาร และระบุยอดเงินได้เองตามสะดวก ทุกการสนับสนุนช่วยเป็นกำลังใจและค่าเช่าเซิร์ฟเวอร์ทดสอบครับ",
       sup_copy_btn: "คัดลอกหมายเลข",
       sup_owner: "ผู้พัฒนา: นายวีระยุทธ ประชุมรักษ์",
       sup_note: "• ใช้งาน OS ฟรี 100% แม้ไม่โดเนท",
       share_hero_lbl: "แชร์ให้เพื่อน:",
-      share_card_title: "หรือช่วยแชร์หน้าเว็บ UBON OS Pro 1.1 ให้เพื่อน ๆ ได้ลองใช้:",
+      share_card_title: "หรือช่วยแชร์หน้าเว็บ Linux UBON OS Pro 1.1 ให้เพื่อน ๆ ได้ลองใช้:",
       share_copy_btn: "คัดลอกลิงก์",
       share_native_btn: "แชร์...",
       faq_title: "คำถามที่พบบ่อย",
-      faq1_q: "UBON OS Pro 1.1 ใช้งานฟรีหรือไม่ มีค่าใช้จ่ายแอบแฝงไหม?",
+      faq1_q: "Linux UBON OS Pro 1.1 ใช้งานฟรีหรือไม่ มีค่าใช้จ่ายแอบแฝงไหม?",
       faq1_a: "ใช้งานฟรีครับ เป็นโปรเจกต์ Open Source บนพื้นฐาน Debian 12 และเครื่องมือฝั่ง UBON (MIT) ไม่มีค่า Product Key",
       faq2_q: "รันโปรแกรม Windows (.exe) ได้ทุกตัวเลยไหม?",
       faq2_a: "ไม่ได้ทุกตัวครับ ตัวระบบมี Wine/EXE Manager สำหรับรันโปรแกรม Windows พื้นฐานได้ แต่โปรแกรมเฉพาะทางขนาดใหญ่ (เช่น Adobe รุ่นใหม่) หรือเกมที่มี Anti-cheat ยังควรใช้บน Windows หรือผ่านแอปทางเลือกบน Linux แทน",
@@ -147,7 +147,7 @@
       nav_support: "Support",
       nav_faq: "FAQ",
       nav_cta: "Download ISO",
-      hero_pill: 'UBON OS Pro 1.1 "Andaman" • Debian 12 Bookworm • Open Source',
+      hero_pill: 'Linux UBON OS Pro 1.1 "Southern Isaan" • Debian 12 Bookworm • Open Source',
       hero_h1_top: "Thai-Ready Debian Desktop",
       hero_h1_accent: "Windows-familiar layout that works right out of the box",
       hero_desc: "Built on Debian 12 + XFCE 4.18 to save setup time—featuring native Grave (~) EN/TH key toggling, GUI installers for .deb and .tar.gz apps, Windows SMB/WSDD network sharing, and optional Wine support for basic .exe tools.",
@@ -236,7 +236,7 @@
       copy_btn: "Copy Command",
       gal_eyebrow: "REAL INSTALLATION SCREENSHOTS",
       gal_title: "Real Hardware Installation Walkthrough (Step 1 – 8)",
-      gal_sub: "Actual photos taken on a laptop during UBON OS Pro 1.1 setup with live DOS progress console — click any image to zoom",
+      gal_sub: "Actual photos taken on a laptop during Linux UBON OS Pro 1.1 setup with live DOS progress console — click any image to zoom",
       gal_1: "Welcome Screen & Thai Language Selector",
       gal_2: "Automatic Asia/Bangkok Timezone Setup",
       gal_3: "Thai Keyboard Layout Selection & Test Box",
@@ -247,18 +247,18 @@
       gal_8: "Live Installation Progress & Side DOS Console",
       sup_eyebrow: "VOLUNTARY SUPPORT",
       sup_title: "Support Development (Optional)",
-      sup_sub: "UBON OS Pro 1.1 is completely free to download and use. If you enjoy it and would like to buy the developer a coffee, you can scan the Thai PromptPay QR below.",
+      sup_sub: "Linux UBON OS Pro 1.1 is completely free to download and use. If you enjoy it and would like to buy the developer a coffee, you can scan the Thai PromptPay QR below.",
       sup_card_title: "Support UBON OS Project",
       sup_card_desc: "Compatible with all Thai mobile banking apps—enter any voluntary amount you wish. Every contribution helps cover testing hardware and server costs.",
       sup_copy_btn: "Copy Number",
       sup_owner: "Developer: Weerayut Prachumrak",
       sup_note: "• 100% Free to use without donating",
       share_hero_lbl: "Share:",
-      share_card_title: "Or share UBON OS Pro 1.1 with friends:",
+      share_card_title: "Or share Linux UBON OS Pro 1.1 with friends:",
       share_copy_btn: "Copy Link",
       share_native_btn: "Share...",
       faq_title: "Frequently Asked Questions",
-      faq1_q: "Is UBON OS Pro 1.1 free to use?",
+      faq1_q: "Is Linux UBON OS Pro 1.1 free to use?",
       faq1_a: "Yes. It is free Open Source software built on Debian 12 and MIT-licensed UBON utilities with no product keys.",
       faq2_q: "Will every Windows .exe program run on UBON OS?",
       faq2_a: "No. Wine/EXE Manager can run many lightweight or older Windows utilities, but complex commercial suites (e.g. modern Adobe apps) or anti-cheat games still require Windows or native Linux alternatives.",
@@ -536,8 +536,8 @@
       ? (window.location.origin + window.location.pathname)
       : "https://ubon-os.github.io/ubon-os/";
     var shareText = currentLang === "th"
-      ? "UBON OS Pro 1.1 (Andaman) — Linux เดสก์ท็อปบน Debian 12 ที่คุ้นเคยแบบ Windows สำหรับผู้ใช้ไทย"
-      : "UBON OS Pro 1.1 (Andaman) — Thai-Ready Debian 12 Desktop familiar like Windows";
+      ? 'Linux UBON OS Pro 1.1 "Southern Isaan" — Linux เดสก์ท็อปบน Debian 12 ที่คุ้นเคยแบบ Windows สำหรับผู้ใช้ไทย'
+      : 'Linux UBON OS Pro 1.1 "Southern Isaan" — Thai-Ready Debian 12 Desktop familiar like Windows';
     return { pageUrl: pageUrl, shareText: shareText };
   }
 
@@ -582,7 +582,7 @@
             );
           } else if (kind === "native" && hasNative) {
             navigator.share({
-              title: "UBON OS Pro 1.1 (Andaman)",
+              title: 'Linux UBON OS Pro 1.1 "Southern Isaan"',
               text: ctx.shareText,
               url: ctx.pageUrl
             }).catch(function () {

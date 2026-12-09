@@ -1,6 +1,6 @@
-# UBON OS Pro 1.1 (Andaman) — Official Promotional Website
+# Linux UBON OS Pro 1.1 (Southern Isaan) — Official Promotional Website
 
-Static promotional landing page for **UBON OS Pro 1.1 (`Andaman`)**, designed for instant deployment on **GitHub Pages** and local preview.
+Static promotional landing page for **Linux UBON OS Pro 1.1 (`Southern Isaan`)**, designed for instant deployment on **GitHub Pages** and local preview.
 
 ## Quick Local Preview
 Open `index.html` directly in your browser, or start a local static web server inside `UBON-OS/website/`:
