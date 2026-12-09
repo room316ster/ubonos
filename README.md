@@ -21,3 +21,9 @@ Then open `http://localhost:8080`.
 
 ## Harmony With OTA APT Repository
 `packages/build-apt-repo.sh` automatically copies `website/` into the generated APT repository root and writes the APT setup page to `ota.html` so publishing OTA updates never overwrites the promotional landing page (`index.html`).
+
+## Hosting Large `.iso` Files (> 2 GB) on GitHub
+- Do **not** `git push` the `.iso` file into a Git repository (GitHub blocks files > 100 MB inside Git commits).
+- Upload release `.iso` + `SHA256SUMS` to **GitHub Releases** (supports files up to **2 GiB** per asset).
+- If your `.iso` exceeds 2 GiB (e.g. `Enterprise` 2.7 GB), split with `split -b 1800M` for GitHub Releases OR upload the single `.iso` to **SourceForge / Internet Archive / Google Drive** and link it cleanly inside your GitHub Release description.
+

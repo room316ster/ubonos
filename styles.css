@@ -296,9 +296,9 @@ body {
 .check-list li::before { content: "✔ "; color: var(--cyan); font-weight: 700; }
 .check-list li { color: #E2E8F0; font-size: 0.93rem; }
 
-/* Editions */
-.editions-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
-.edition-card { padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+/* Practical Use Cases */
+.editions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.edition-card { padding: 22px; display: flex; flex-direction: column; gap: 10px; }
 .edition-card.featured { border-color: rgba(245, 158, 11, 0.65); }
 .edition-card h3 { margin: 0; font-size: 1.05rem; }
 .edition-card p { margin: 0; font-size: 0.84rem; color: var(--muted); flex: 1; }
@@ -338,6 +338,67 @@ body {
   font-size: 0.88rem; overflow-x: auto;
 }
 
+/* Installation Gallery & Lightbox */
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.gallery-card {
+  margin: 0; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.gallery-card:hover, .gallery-card:focus-visible { transform: translateY(-3px); border-color: var(--border-glow); outline: none; }
+.gallery-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.gallery-card figcaption { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.gallery-step {
+  align-self: flex-start; font-family: "JetBrains Mono", monospace; font-size: 0.72rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; background: rgba(37, 99, 235, 0.24); color: #93C5FD;
+}
+.gallery-caption { font-size: 0.86rem; color: var(--text); line-height: 1.4; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 120; background: rgba(5, 10, 20, 0.92);
+  backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; gap: 16px; padding: 24px;
+}
+.lb-stage { max-width: min(960px, 84vw); text-align: center; }
+.lb-stage img {
+  max-width: 100%; max-height: 78vh; border-radius: 14px;
+  border: 1px solid var(--border-glow); box-shadow: var(--shadow);
+}
+.lightbox-caption { margin-top: 12px; color: var(--text); font-size: 0.95rem; }
+.lb-close, .lb-nav {
+  background: rgba(17, 26, 46, 0.85); color: #fff; border: 1px solid var(--border);
+  border-radius: 50%; width: 44px; height: 44px; font-size: 1.6rem; line-height: 1;
+  cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+}
+.lb-close { position: fixed; top: 18px; right: 20px; }
+.lb-close:hover, .lb-nav:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* Support (PromptPay) */
+.support-card {
+  max-width: 780px; margin: 0 auto; padding: 26px;
+  display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center;
+}
+.qr-box {
+  background: #FFFFFF; padding: 12px; border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); display: inline-flex; justify-content: center;
+}
+.qr-box img { display: block; border-radius: 8px; }
+.support-info { display: flex; flex-direction: column; gap: 10px; }
+.support-info h3 { margin: 0; font-size: 1.25rem; }
+.support-info p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+.promptpay-badge {
+  align-self: flex-start; font-size: 0.76rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+  background: rgba(6, 182, 212, 0.16); color: var(--cyan); border: 1px solid rgba(6, 182, 212, 0.4);
+}
+.pp-number-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px;
+}
+.pp-num-display {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px;
+  background: rgba(11, 18, 33, 0.9); border: 1px solid var(--border); font-family: "JetBrains Mono", monospace;
+}
+.pp-label { color: var(--muted); font-size: 0.82rem; }
+.pp-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: #CBD5E1; margin-top: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
 /* FAQ */
 .faq-list { display: grid; gap: 12px; max-width: 860px; margin: 0 auto; }
 .faq-item { overflow: hidden; }
@@ -375,6 +436,7 @@ body {
   .hero-grid, .panel-grid, .download-grid { grid-template-columns: 1fr; }
   .bento-grid { grid-template-columns: repeat(2, 1fr); }
   .editions-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
   .nav-toggle { display: flex; }
@@ -385,6 +447,11 @@ body {
   .nav-links.open { display: flex; }
   .metrics-strip { grid-template-columns: repeat(2, 1fr); }
   .bento-grid, .editions-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .lb-nav { width: 36px; height: 36px; font-size: 1.25rem; }
+  .support-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .promptpay-badge { align-self: center; }
+  .pp-number-row, .pp-meta { justify-content: center; }
   .desktop-frame { height: 420px; }
   .desktop-shortcuts { display: none; }
 }
