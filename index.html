@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.1.6">
+  <link rel="stylesheet" href="./styles.css?v=1.1.7">
 </head>
 <body>
   <div class="bg-mesh" aria-hidden="true"></div>
@@ -528,6 +528,46 @@
           </div>
         </div>
 
+        <div class="rufus-card glass" id="rufus-guide">
+          <div class="rufus-head">
+            <div>
+              <div class="ed-tag">BOOTABLE USB GUIDE • RUFUS</div>
+              <h3 data-i18n="rufus_title">วิธีสร้าง USB สำหรับติดตั้งด้วยโปรแกรม Rufus (Windows)</h3>
+            </div>
+            <a class="btn btn-sm btn-outline" href="https://rufus.ie/" target="_blank" rel="noopener noreferrer" data-i18n="rufus_btn_dl">ดาวน์โหลด Rufus (rufus.ie) ↗</a>
+          </div>
+
+          <div class="rufus-settings-grid">
+            <div class="rufus-setting-item">
+              <span>Device</span>
+              <strong data-i18n="rufus_cfg_dev">แฟลชไดรฟ์ USB 8 GB ขึ้นไป</strong>
+            </div>
+            <div class="rufus-setting-item">
+              <span>Partition scheme</span>
+              <strong data-i18n="rufus_cfg_part">GPT (UEFI) / MBR (Legacy BIOS)</strong>
+            </div>
+            <div class="rufus-setting-item">
+              <span>File system</span>
+              <strong data-i18n="rufus_cfg_fs">FAT32 (ค่าเริ่มต้น)</strong>
+            </div>
+            <div class="rufus-setting-item">
+              <span>Write mode</span>
+              <strong data-i18n="rufus_cfg_mode">ISO Image Mode (แนะนำ)</strong>
+            </div>
+          </div>
+
+          <ol class="rufus-steps">
+            <li data-i18n="rufus_s1">1) เตรียมแฟลชไดรฟ์ USB ขนาด 8 GB ขึ้นไป (สำรองข้อมูลในแฟลชไดรฟ์ก่อน เพราะจะถูกล้างทั้งหมด) แล้วดาวน์โหลดโปรแกรม Rufus จาก rufus.ie</li>
+            <li data-i18n="rufus_s2">2) เสียบแฟลชไดรฟ์เข้าเครื่อง Windows และเปิดโปรแกรม Rufus จากนั้นตรวจชื่อแฟลชไดรฟ์ในช่อง Device ให้ถูกต้อง</li>
+            <li data-i18n="rufus_s3">3) คลิกปุ่ม SELECT (เลือก) แล้วเลือกไฟล์ UBON-OS-enterprise-1.1-amd64.iso ที่ดาวน์โหลดมาจาก Google Drive</li>
+            <li data-i18n="rufus_s4">4) ตั้งค่า Partition scheme: เลือก GPT สำหรับคอมพิวเตอร์รุ่นใหม่ (UEFI) หรือ MBR สำหรับเครื่องรุ่นเก่า (Legacy BIOS) และตั้ง File system เป็น FAT32</li>
+            <li data-i18n="rufus_s5">5) กดปุ่ม START — หากมีหน้าต่างเด้งถาม ให้เลือก Write in ISO Image mode (หรือเลือก DD Image mode หากเครื่องเป้าหมายบูตไม่ขึ้น) แล้วรอจนแถบสถานะขึ้น READY</li>
+            <li data-i18n="rufus_s6">6) นำ USB ไปเสียบเครื่องที่ต้องการติดตั้ง กดปุ่ม Boot Menu ตอนเปิดเครื่อง (เช่น F12, F11, F8, F2 หรือ ESC) เพื่อบูตจาก USB แล้วเปิดตัวติดตั้งบนหน้าจอ (หากจอดำให้เลือก Safe Graphics)</li>
+          </ol>
+
+          <div class="rufus-tip" data-i18n="rufus_tip">⚠️ คำเตือน: การเขียนด้วย Rufus จะล้างข้อมูลในแฟลชไดรฟ์ทั้งหมด กรุณาสำรองไฟล์สำคัญก่อนกด START และหากโน้ตบุ๊กบูต USB ไม่ผ่าน ให้ลองปิด Secure Boot ใน BIOS/UEFI</div>
+        </div>
+
         <div class="cli-card glass">
           <div class="cli-head">
             <strong data-i18n="cli_title">สำหรับนักพัฒนาที่ต้องการ Build ไฟล์ ISO เองจากซอร์สโค้ด (Windows WSL2)</strong>
@@ -847,6 +887,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js?v=1.1.6"></script>
+  <script src="./app.js?v=1.1.7"></script>
 </body>
 </html>
