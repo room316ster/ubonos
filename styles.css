@@ -399,6 +399,26 @@ body {
 .pp-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; color: #CBD5E1; margin-top: 4px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 
+/* Social Share */
+.hero-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; }
+.share-card {
+  max-width: 780px; margin: 16px auto 0; padding: 16px 22px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+}
+.share-label { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+.share-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.share-btn {
+  background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--border);
+  border-radius: 999px; padding: 6px 13px; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; font-family: inherit; transition: border-color 0.2s, transform 0.15s, background 0.2s;
+}
+.share-btn:hover { transform: translateY(-1px); background: rgba(255, 255, 255, 0.1); }
+.share-btn.fb:hover { border-color: #1877F2; color: #60A5FA; }
+.share-btn.line:hover { border-color: #06C755; color: #4ADE80; }
+.share-btn.x:hover { border-color: #E2E8F0; color: #F8FAFC; }
+.share-btn.tg:hover { border-color: #26A5E4; color: #38BDF8; }
+.share-btn.copy:hover, .share-btn.native:hover { border-color: var(--cyan); color: var(--cyan); }
+
 /* FAQ */
 .faq-list { display: grid; gap: 12px; max-width: 860px; margin: 0 auto; }
 .faq-item { overflow: hidden; }

@@ -118,6 +118,10 @@
       sup_copy_btn: "คัดลอกหมายเลข",
       sup_owner: "ผู้พัฒนา: นายวีระยุทธ ประชุมรักษ์",
       sup_note: "• ใช้งาน OS ฟรี 100% แม้ไม่โดเนท",
+      share_hero_lbl: "แชร์ให้เพื่อน:",
+      share_card_title: "หรือช่วยแชร์หน้าเว็บ UBON OS Pro 1.1 ให้เพื่อน ๆ ได้ลองใช้:",
+      share_copy_btn: "คัดลอกลิงก์",
+      share_native_btn: "แชร์...",
       faq_title: "คำถามที่พบบ่อย",
       faq1_q: "UBON OS Pro 1.1 ใช้งานฟรีหรือไม่ มีค่าใช้จ่ายแอบแฝงไหม?",
       faq1_a: "ใช้งานฟรีครับ เป็นโปรเจกต์ Open Source บนพื้นฐาน Debian 12 และเครื่องมือฝั่ง UBON (MIT) ไม่มีค่า Product Key",
@@ -249,6 +253,10 @@
       sup_copy_btn: "Copy Number",
       sup_owner: "Developer: Weerayut Prachumrak",
       sup_note: "• 100% Free to use without donating",
+      share_hero_lbl: "Share:",
+      share_card_title: "Or share UBON OS Pro 1.1 with friends:",
+      share_copy_btn: "Copy Link",
+      share_native_btn: "Share...",
       faq_title: "Frequently Asked Questions",
       faq1_q: "Is UBON OS Pro 1.1 free to use?",
       faq1_a: "Yes. It is free Open Source software built on Debian 12 and MIT-licensed UBON utilities with no product keys.",
@@ -490,12 +498,61 @@
     });
   }
 
+  function initSocialShare() {
+    var shareBtns = document.querySelectorAll("[data-share]");
+    if (!shareBtns.length) {
+      return;
+    }
+    var hasNative = typeof navigator.share === "function";
+    for (var n = 0; n < shareBtns.length; n++) {
+      if (shareBtns[n].getAttribute("data-share") === "native" && hasNative) {
+        shareBtns[n].classList.remove("hidden");
+      }
+      shareBtns[n].addEventListener("click", function () {
+        var kind = this.getAttribute("data-share");
+        var pageUrl = window.location.protocol.indexOf("http") === 0
+          ? (window.location.origin + window.location.pathname)
+          : window.location.href;
+        var shareText = currentLang === "th"
+          ? "UBON OS Pro 1.1 (Andaman) — Linux เดสก์ท็อปบน Debian 12 ที่คุ้นเคยแบบ Windows สำหรับผู้ใช้ไทย"
+          : "UBON OS Pro 1.1 (Andaman) — Thai-Ready Debian 12 Desktop familiar like Windows";
+        var encUrl = encodeURIComponent(pageUrl);
+        var encTxt = encodeURIComponent(shareText);
+
+        if (kind === "facebook") {
+          window.open("https://www.facebook.com/sharer/sharer.php?u=" + encUrl, "_blank", "noopener,noreferrer");
+        } else if (kind === "line") {
+          window.open("https://social-plugins.line.me/lineit/share?url=" + encUrl + "&text=" + encTxt, "_blank", "noopener,noreferrer");
+        } else if (kind === "x") {
+          window.open("https://twitter.com/intent/tweet?url=" + encUrl + "&text=" + encTxt, "_blank", "noopener,noreferrer");
+        } else if (kind === "telegram") {
+          window.open("https://t.me/share/url?url=" + encUrl + "&text=" + encTxt, "_blank", "noopener,noreferrer");
+        } else if (kind === "copy") {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(pageUrl).then(function () {
+              showToast(currentLang === "th" ? "คัดลอกลิงก์หน้าเว็บเรียบร้อยแล้ว" : "Website link copied");
+            });
+          }
+        } else if (kind === "native" && hasNative) {
+          navigator.share({
+            title: "UBON OS Pro 1.1 (Andaman)",
+            text: shareText,
+            url: pageUrl
+          }).catch(function () {
+            /* user cancelled native share */
+          });
+        }
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyLanguage(currentLang);
     wireGitHubLinks();
     initDesktopPreview();
     initTabsAndFaq();
     initGalleryLightbox();
+    initSocialShare();
 
     var langToggle = document.getElementById("lang-toggle-btn");
     if (langToggle) {
