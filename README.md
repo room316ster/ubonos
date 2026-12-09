@@ -1,5 +1,7 @@
 # เว็บไซต์ทางการ Linux UBON OS Pro 1.1 ("Southern Isaan")
 
+- **เว็บไซต์จริง (GitHub Pages):** [https://room316ster.github.io/ubonos/](https://room316ster.github.io/ubonos/)
+
 หน้าเว็บประชาสัมพันธ์และศูนย์ดาวน์โหลดแบบ Static สำหรับ **Linux UBON OS Pro 1.1 (`Southern Isaan`)** ออกแบบให้เปิดใช้งานได้ทันทีทั้งบน **GitHub Pages** และทดสอบบนเครื่องตัวเอง พร้อมคู่มือสร้าง USB ด้วย **Rufus**, ตัวนับยอดดาวน์โหลด และหน้าต่าง **Admin Login**
 
 ## ทดสอบเปิดหน้าเว็บแบบออฟไลน์บนเครื่อง (Local Preview)

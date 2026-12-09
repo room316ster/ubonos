@@ -606,7 +606,7 @@
     var proto = window.location.protocol || "";
     var pageUrl = (proto === "http:" || proto === "https:")
       ? (window.location.origin + window.location.pathname)
-      : "https://ubon-os.github.io/ubon-os/";
+      : "https://room316ster.github.io/ubonos/";
     var shareText = currentLang === "th"
       ? 'Linux UBON OS Pro 1.1 "Southern Isaan" — Linux เดสก์ท็อปบน Debian 12 ที่คุ้นเคยแบบ Windows สำหรับผู้ใช้ไทย'
       : 'Linux UBON OS Pro 1.1 "Southern Isaan" — Thai-Ready Debian 12 Desktop familiar like Windows';
