@@ -73,6 +73,12 @@
       sup_card_title: "สนับสนุนโปรเจกต์ UBON OS",
       sup_card_desc: "สแกนผ่านแอปธนาคารไทยได้ทุกธนาคาร ระบุยอดเงินได้เองตามสะดวก ขอบคุณทุกกำลังใจที่ช่วยพัฒนา Linux ภาษาไทยครับ",
       faq_title: "คำถามที่พบบ่อย",
+      share_title: "แชร์ UBON OS Pro ให้เพื่อน:",
+      share_copy: "คัดลอกลิงก์",
+      share_more: "แชร์อื่นๆ",
+      dev_fb_btn: "ติดต่อผู้พัฒนาทาง Facebook (room316)",
+      footer_fb: "Facebook ผู้พัฒนา",
+      link_copied: "คัดลอกลิงก์เว็บไซต์แล้ว!",
       copied: "คัดลอกเรียบร้อยแล้ว!",
     },
     en: {
@@ -148,6 +154,12 @@
       sup_card_title: "Support the UBON OS Project",
       sup_card_desc: "Scan with any Thai banking app and enter any amount you wish. Thank you for supporting Thai open-source Linux!",
       faq_title: "Frequently Asked Questions",
+      share_title: "Share UBON OS Pro:",
+      share_copy: "Copy Link",
+      share_more: "More",
+      dev_fb_btn: "Contact Developer on Facebook (room316)",
+      footer_fb: "Developer Facebook",
+      link_copied: "Website link copied!",
       copied: "Copied to clipboard!",
     },
   };
@@ -303,6 +315,37 @@
     if (e.key === "ArrowLeft") stepLightbox(-1);
     if (e.key === "ArrowRight") stepLightbox(1);
   });
+
+  // Social Share helpers
+  const SHARE_URL = "https://room316ster.github.io/ubonos/";
+  const shareCopyBtn = document.getElementById("share-copy-btn");
+  if (shareCopyBtn) {
+    shareCopyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(SHARE_URL);
+        showToast(I18N[currentLang].link_copied);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = SHARE_URL;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(I18N[currentLang].link_copied);
+      }
+    });
+  }
+  const shareNativeBtn = document.getElementById("share-native-btn");
+  if (shareNativeBtn && navigator.share) {
+    shareNativeBtn.hidden = false;
+    shareNativeBtn.addEventListener("click", () => {
+      navigator.share({
+        title: "UBON OS Pro 2026 — Lotus Edition",
+        text: "Linux เดสก์ท็อปภาษาไทย พร้อม LINE, Antigravity และชุดออฟฟิศไทย",
+        url: SHARE_URL,
+      }).catch(() => {});
+    });
+  }
 
   // Load config.json cleanly (falls back gracefully on file://)
   fetch("./config.json")

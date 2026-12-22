@@ -661,3 +661,64 @@ code {
   .dl-left { flex-direction: column; align-items: flex-start; }
   .code-box pre { padding-right: 0.5rem; padding-top: 2.3rem; }
 }
+
+/* Social Share Bar & Developer Facebook */
+.share-bar {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.35rem;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+}
+.share-label { font-weight: 600; font-size: 0.94rem; color: var(--text); }
+.share-buttons { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.18s, border-color 0.18s;
+}
+.share-btn[hidden] { display: none; }
+.share-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.share-btn:hover { transform: translateY(-1px); }
+.share-btn.fb:hover { background: #1877f2; border-color: #1877f2; }
+.share-btn.line:hover { background: #06c755; border-color: #06c755; }
+.share-btn.x:hover { background: #1f2433; border-color: #e5e7eb; }
+.share-btn.tg:hover { background: #26a5e4; border-color: #26a5e4; }
+.share-btn.copy:hover, .share-btn.more:hover { background: rgba(228, 92, 163, 0.35); border-color: var(--pink); }
+
+.dev-social-row { margin-top: 1rem; }
+.dev-fb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.56rem 1.15rem;
+  border-radius: 999px;
+  background: rgba(24, 119, 242, 0.18);
+  border: 1px solid rgba(24, 119, 242, 0.55);
+  color: #dbeafe;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background 0.18s, transform 0.15s;
+}
+.dev-fb-btn:hover { background: #1877f2; color: #fff; transform: translateY(-1px); }
+@media (max-width: 820px) {
+  .share-bar { justify-content: center; text-align: center; }
+  .share-buttons { justify-content: center; }
+}
