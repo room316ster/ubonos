@@ -1,12 +1,11 @@
 {
   "iso_download_url": "https://drive.google.com/drive/folders/1zy2g4wcIlfMNQ9qYCQ93nKBz26yNCBeC?usp=sharing",
-  "mirror_url": "",
-  "iso_filename": "UBON-OS-enterprise-1.1-amd64.iso",
-  "iso_version": "1.1 (Southern Isaan)",
-  "iso_size": "2.70 GB",
-  "sha256": "",
-  "base_download_count": 0,
-  "counter_namespace": "ubon-os-southern-isaan",
-  "counter_key": "iso-downloads-v11",
-  "updated_at": "2026-12-09"
+  "mirror_url": "https://github.com/room316ster/ubonos-repo",
+  "apt_repo_url": "https://room316ster.github.io/ubonos-repo",
+  "iso_filename": "UbonOS-Pro-Custom-amd64.iso",
+  "iso_version": "2026 Pro — Lotus Edition",
+  "base_os": "Debian 13 Trixie • KDE Plasma 6.3.6",
+  "iso_size": "5.4 GB",
+  "sha256": "2df3b305fd686278c7a9101ce19eec04a100720471ffdb30e8796c8bcb487aac",
+  "updated_at": "2026-12-22"
 }

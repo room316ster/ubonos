@@ -3,33 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Linux UBON OS Pro 1.1 (Southern Isaan) — เดสก์ท็อป Debian ภาษาไทยที่คุ้นเคยแบบ Windows</title>
-  <meta name="description" content="Linux UBON OS Pro 1.1 (Southern Isaan) ระบบปฏิบัติการโอเพนซอร์สบน Debian 12 + XFCE ที่ปรับแต่งให้ใช้งานง่ายสำหรับคนไทย รองรับปุ่มตัวหนอน (~) สลับภาษา, ติดตั้ง .deb/.tar.gz และเชื่อมต่อ Windows SMB">
-  <meta property="og:title" content="Linux UBON OS Pro 1.1 (Southern Isaan) — Desktop OS บน Debian 12 สำหรับผู้ใช้ไทย">
-  <meta property="og:description" content="ปรับแต่ง Debian 12 ให้คุ้นเคยแบบ Windows มีปุ่ม ~ สลับภาษา ตัวติดตั้ง .deb/.tar.gz และเครื่องมือเชื่อมต่อ Windows Network ในตัว">
+  <title>UBON OS Pro 2026 (Lotus Edition) — Linux เดสก์ท็อปภาษาไทย พร้อม LINE, Antigravity และชุดออฟฟิศ</title>
+  <meta name="description" content="UBON OS Pro 2026 (Lotus Edition) บนฐาน Debian 13 Trixie + KDE Plasma 6.3.6 พร้อม LINE, Antigravity IDE, ชุดออฟฟิศไทย TH Sarabun New 16pt, OCR ภาษาไทย, อ่านบัตรประชาชน, คีย์ลัด Windows 11 และระบบอัปเดต APT Repo">
+  <meta property="og:title" content="UBON OS Pro 2026 — Lotus Edition | Debian 13 Trixie + KDE Plasma 6">
+  <meta property="og:description" content="ระบบปฏิบัติการภาษาไทยที่คุ้นมือแบบ Windows 11 มาพร้อม LINE, Antigravity, LibreOffice/ONLYOFFICE/KrubOffice, OCR ไทย และอัปเดตผ่าน APT Repo ฟรี">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./assets/ubon-wallpaper-dark.png">
+  <meta property="og:image" content="./assets/desktop-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Linux UBON OS Pro 1.1 (Southern Isaan) — Desktop OS บน Debian 12 สำหรับผู้ใช้ไทย">
-  <meta name="twitter:description" content="ปรับแต่ง Debian 12 ให้คุ้นเคยแบบ Windows มีปุ่ม ~ สลับภาษา ตัวติดตั้ง .deb/.tar.gz และเครื่องมือเชื่อมต่อ Windows Network ในตัว">
-  <meta name="twitter:image" content="./assets/ubon-wallpaper-dark.png">
-  <meta name="theme-color" content="#FFFFFF">
-  <link rel="icon" type="image/svg+xml" href="./assets/ubon-logo.svg">
+  <meta name="twitter:image" content="./assets/desktop-hero.jpg">
+  <meta name="theme-color" content="#0f1224">
+  <link rel="icon" type="image/svg+xml" href="./assets/lotus-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.1.8">
+  <link rel="stylesheet" href="./styles.css?v=2026.1">
 </head>
 <body>
-  <div class="bg-mesh" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
+  <!-- Navbar -->
   <header class="navbar" id="top">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="UBON OS Pro Home">
-        <img src="./assets/ubon-logo.svg" alt="UBON OS Logo" width="34" height="34">
+        <img src="./assets/lotus-logo.svg" alt="UBON OS Lotus Logo" width="38" height="38">
         <div class="brand-text">
-          <span class="brand-title">Linux UBON OS Pro</span>
-          <span class="brand-sub">v1.1 Southern Isaan</span>
+          <span class="brand-title">UBON OS Pro</span>
+          <span class="brand-sub">2026 Lotus Edition</span>
         </div>
       </a>
 
@@ -38,383 +37,171 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
-        <a href="#preview" data-i18n="nav_preview">ทดลองหน้าจอ</a>
-        <a href="#gallery" data-i18n="nav_gallery">ภาพติดตั้งจริง</a>
-        <a href="#features" data-i18n="nav_features">ความสามารถหลัก</a>
-        <a href="#editions" data-i18n="nav_editions">การใช้งานจริง</a>
+        <a href="#features" data-i18n="nav_features">ความสามารถ</a>
+        <a href="#wallpapers" data-i18n="nav_wallpapers">วอลเปเปอร์</a>
         <a href="#compare" data-i18n="nav_compare">เทียบความต่าง</a>
-        <a href="#download" data-i18n="nav_download">ดาวน์โหลด &amp; ติดตั้ง</a>
+        <a href="#install-gallery" data-i18n="nav_install">การติดตั้ง</a>
+        <a href="#download" data-i18n="nav_download">ดาวน์โหลด</a>
+        <a href="#apt-repo" data-i18n="nav_ota">อัปเดต APT</a>
         <a href="#support" data-i18n="nav_support">สนับสนุน</a>
         <a href="#faq" data-i18n="nav_faq">FAQ</a>
       </nav>
 
       <div class="nav-actions">
         <button class="lang-btn" id="lang-toggle-btn" type="button" title="Switch Thai / English">TH / EN</button>
-        <a class="btn btn-ghost btn-sm" id="nav-github-link" href="#download" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="btn btn-primary btn-sm" href="#download" data-i18n="nav_cta">ดาวน์โหลด ISO</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero Section -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
+      <div class="container">
+        <div class="hero-content">
           <div class="release-pill">
             <span class="pulse-dot"></span>
-            <span data-i18n="hero_pill">Linux UBON OS Pro 1.1 "Southern Isaan" • Debian 12 Bookworm • Open Source</span>
+            <span data-i18n="hero_pill">UBON OS Pro 2026 — Lotus Edition • Debian 13 Trixie • KDE Plasma 6.3.6</span>
           </div>
-          <h1>
-            <span data-i18n="hero_h1_top">Linux เดสก์ท็อปสำหรับผู้ใช้ไทย</span>
-            <span class="gradient-text" data-i18n="hero_h1_accent">ปรับให้คุ้นเคยแบบ Windows และเริ่มใช้งานได้ทันที</span>
-          </h1>
-          <p class="hero-desc" data-i18n="hero_desc">
-            ต่อยอดจาก Debian 12 + XFCE 4.18 เพื่อลดความยุ่งยากของการตั้งค่า Linux เอง — มาพร้อมปุ่มตัวหนอน (~) สลับไทย-อังกฤษ, ตัวติดตั้งไฟล์ .deb และ .tar.gz แบบ GUI, ระบบแชร์และ Map ไดรฟ์ Windows (SMB/WSDD) รวมถึงรองรับโปรแกรม .exe พื้นฐานผ่าน Wine
+          <h1 data-i18n-html="hero_h1">Linux เดสก์ท็อปภาษาไทย<br><span class="grad-text">ครบจบ พร้อมทำงานทันที</span></h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            ปรับแต่งบนฐาน Debian 13 Trixie ให้คุ้นมือแบบ Windows 11 มาพร้อม LINE, Antigravity IDE, ชุดออฟฟิศไทย TH Sarabun New 16pt, OCR ภาษาไทย, อ่านบัตรประชาชนสมาร์ทการ์ด และอัปเดตอัตโนมัติผ่าน APT Repository
           </p>
+
           <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="#download" data-i18n="hero_cta_primary">ดาวน์โหลด ISO (v1.1)</a>
-            <a class="btn btn-outline btn-lg" href="#preview" data-i18n="hero_cta_secondary">ดูตัวอย่างหน้าจอเดสก์ท็อป</a>
-          </div>
-          <div class="metrics-strip">
-            <div class="metric-badge">
-              <strong>Debian 12</strong>
-              <span data-i18n="metric_ram">เสถียรภาพระยะยาว (XFCE 4.18)</span>
-            </div>
-            <div class="metric-badge">
-              <strong>ปุ่มตัวหนอน (~)</strong>
-              <span data-i18n="metric_apps">สลับไทย-อังกฤษพร้อมใช้ทันที</span>
-            </div>
-            <div class="metric-badge">
-              <strong>.deb / .tar.gz</strong>
-              <span data-i18n="metric_layouts">ติดตั้งแอปผ่าน GUI + App Store</span>
-            </div>
-            <div class="metric-badge">
-              <strong>Open Source</strong>
-              <span data-i18n="metric_ota">ใช้งานฟรี ไม่มีค่าลิขสิทธิ์</span>
-            </div>
+            <a class="btn btn-primary btn-lg" href="#download">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="hero_btn_dl">ดาวน์โหลด ISO (5.4 GB)</span>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#apt-repo" data-i18n="hero_btn_apt">คลังอัปเดต APT</a>
+            <a class="btn btn-ghost btn-lg" href="#install-gallery" data-i18n="hero_btn_guide">ดูขั้นตอนติดตั้ง</a>
           </div>
 
-          <div class="hero-share" aria-label="Share this page">
-            <span class="share-label" data-i18n="share_hero_lbl">แชร์ให้เพื่อน:</span>
-            <div class="share-bar">
-              <a class="share-btn fb" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
-                <span>Facebook</span>
-              </a>
-              <a class="share-btn line" data-share="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.36 10.37C19.36 6.72 15.72 3.75 11.24 3.75S3.12 6.72 3.12 10.37c0 3.27 2.89 6.01 6.79 6.53.26.06.62.17.71.4.08.2.05.52.03.73l-.11.68c-.04.2-.16.79.69.43s4.63-2.73 6.32-4.67h-.01c1.16-1.27 1.82-2.6 1.82-4.16z"/></svg>
-                <span>LINE</span>
-              </a>
-              <a class="share-btn x" data-share="x" href="https://twitter.com/intent/tweet?text=UBON%20OS%20Pro%201.1" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                <span>X</span>
-              </a>
-              <a class="share-btn tg" data-share="telegram" href="https://t.me/share/url?url=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F&amp;text=UBON%20OS%20Pro%201.1" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-                <span>Telegram</span>
-              </a>
-              <button class="share-btn copy" type="button" data-share="copy">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-                <span data-i18n="share_copy_btn">คัดลอกลิงก์</span>
-              </button>
-              <button class="share-btn native hidden" type="button" data-share="native">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
-                <span data-i18n="share_native_btn">แชร์...</span>
-              </button>
-            </div>
+          <div class="hero-stats">
+            <div class="stat-pill"><strong>5.4 GB</strong><span>Hybrid ISO</span></div>
+            <div class="stat-pill"><strong>UEFI + BIOS</strong><span data-i18n="stat_boot">บูตได้ทุกเครื่อง</span></div>
+            <div class="stat-pill"><strong>LINE + IDE</strong><span data-i18n="stat_apps">พร้อมใช้งานทันที</span></div>
+            <div class="stat-pill"><strong>APT OTA</strong><span data-i18n="stat_ota">อัปเดตอัตโนมัติ</span></div>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <div class="hero-card glass">
-            <img class="hero-wallpaper" src="./assets/ubon-wallpaper-light.png" alt="UBON OS Pro 1.1 Desktop Wallpaper">
-            <div class="hero-overlay-card">
-              <img src="./assets/ubon-logo-128.png" alt="UBON OS Emblem" width="52" height="52">
-              <div>
-                <div class="overlay-title">Linux UBON OS Pro 1.1 "Southern Isaan"</div>
-                <div class="overlay-sub" data-i18n="hero_card_sub">Debian 12 • Linux • XFCE 4.18 Fluent Desktop</div>
-              </div>
-              <span class="chip-gold">Linux</span>
+        <!-- Interactive Desktop Showcase -->
+        <div class="showcase-wrap">
+          <div class="showcase-frame">
+            <div class="frame-bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="frame-title" id="showcase-title">UBON OS Pro 2026 — หน้าจอเดสก์ท็อปจริง (KDE Plasma 6.3.6)</span>
             </div>
+            <div class="frame-img-wrap" id="showcase-trigger" tabindex="0" role="button" aria-label="Open full preview">
+              <img id="showcase-img" src="./assets/desktop-hero.jpg" alt="UBON OS Pro 2026 KDE Plasma 6 Desktop" fetchpriority="high">
+              <span class="zoom-badge" data-i18n="zoom_hint">คลิกเพื่อขยายเต็มจอ</span>
+            </div>
+          </div>
+          <div class="showcase-tabs" role="tablist" aria-label="Desktop previews">
+            <button class="tab-btn active" type="button" data-src="./assets/desktop-hero.jpg" data-caption="UBON OS Pro 2026 — หน้าจอเดสก์ท็อปจริง (KDE Plasma 6.3.6)" data-i18n="tab_desktop">หน้าจอเดสก์ท็อปจริง</button>
+            <button class="tab-btn" type="button" data-src="./assets/wp-city-sunset.jpg" data-caption="City Sunset Lotus — แลนด์มาร์กอุบลราชธานียามเย็น" data-i18n="tab_sunset">City Sunset Lotus</button>
+            <button class="tab-btn" type="button" data-src="./assets/wp-lotus-dusk.jpg" data-caption="Lotus Temple Dusk — ดอกบัวเรืองแสงยามพลบค่ำ" data-i18n="tab_dusk">Lotus Temple Dusk</button>
+            <button class="tab-btn" type="button" data-src="./assets/wp-resonance-glass.jpg" data-caption="Resonance Glass — คลื่นแก้ว 3 มิติ" data-i18n="tab_glass">Resonance Glass</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive Desktop Preview -->
-    <section class="section" id="preview">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="preview_eyebrow">DESKTOP PREVIEW</span>
-          <h2 data-i18n="preview_title">ลองสลับเลย์เอาต์แถบงานและวอลเปเปอร์ที่มีในระบบ</h2>
-          <p data-i18n="preview_sub">ทดลองคลิกปุ่ม Start, สลับสไตล์แถบงาน 4 แบบ, กดสลับภาษา TH/EN มุมขวาล่าง หรือเปิด Quick Settings (Win+A)</p>
-        </div>
-
-        <div class="preview-controls glass">
-          <div class="control-group">
-            <span class="control-label" data-i18n="preview_layout_lbl">สไตล์แถบงาน (Layout):</span>
-            <div class="pill-buttons" id="layout-buttons">
-              <button class="pill-btn active" type="button" data-layout="win11">Windows 11</button>
-              <button class="pill-btn" type="button" data-layout="chromeos">ChromeOS Shelf</button>
-              <button class="pill-btn" type="button" data-layout="macos">macOS Pro</button>
-              <button class="pill-btn" type="button" data-layout="classic">Windows Classic</button>
-            </div>
-          </div>
-          <div class="control-group">
-            <span class="control-label" data-i18n="preview_wall_lbl">วอลเปเปอร์:</span>
-            <div class="swatch-row" id="wallpaper-swatches">
-              <button class="swatch active" type="button" data-wall="./assets/ubon-wallpaper-dark.png" title="UBON Dark" style="background:#0B1221"></button>
-              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-mekong-dawn.png" title="Mekong Dawn" style="background:#06B6D4"></button>
-              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-lotus-gold.png" title="Lotus Gold" style="background:#F59E0B"></button>
-              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-cyber-grid.png" title="Cyber Grid" style="background:#2563EB"></button>
-              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-minimal-slate.png" title="Minimal Slate" style="background:#334155"></button>
-              <button class="swatch" type="button" data-wall="./assets/ubon-wallpaper-light.png" title="UBON Light" style="background:#E2E8F0"></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="desktop-frame layout-win11" id="desktop-frame">
-          <img class="desktop-bg" id="desktop-bg-img" src="./assets/ubon-wallpaper-dark.png" alt="UBON OS Interactive Preview">
-
-          <div class="desktop-shortcuts">
-            <div class="desk-icon"><span>📁</span><small>Home</small></div>
-            <div class="desk-icon"><span>🛍️</span><small>Software Hub</small></div>
-            <div class="desk-icon"><span>🧹</span><small>Disk Cleanup</small></div>
-          </div>
-
-          <div class="sample-window glass" id="sample-window">
-            <div class="win-titlebar">
-              <span class="win-title">UBON Control Center</span>
-              <div class="win-controls">
-                <span class="wc min">─</span>
-                <span class="wc max">□</span>
-                <span class="wc close">×</span>
-              </div>
-            </div>
-            <div class="win-body">
-              <div class="win-stat"><strong>OS</strong><span>Linux UBON OS Pro 1.1 (Southern Isaan)</span></div>
-              <div class="win-stat"><strong>Base</strong><span>Debian 12 (Bookworm) • XFCE 4.18</span></div>
-              <div class="win-stat"><strong>Language Key</strong><span>~ (Grave) / Alt+Shift / Win+Space</span></div>
-              <div class="win-stat"><strong>Network</strong><span>Windows SMB Share + WSDD + Quick-Share</span></div>
-            </div>
-          </div>
-
-          <!-- Start Menu Popup -->
-          <div class="start-popup glass hidden" id="start-popup">
-            <div class="start-search">🔍 <span data-i18n="start_search_ph">ค้นหาแอป, ไฟล์, คำนวณเลข, แปลง พ.ศ. (Alt+Space)</span></div>
-            <div class="start-grid">
-              <div class="start-app"><span>⚙️</span><small>Control Center</small></div>
-              <div class="start-app"><span>🛍️</span><small>Software Hub</small></div>
-              <div class="start-app"><span>📦</span><small>Add/Remove</small></div>
-              <div class="start-app"><span>🪟</span><small>EXE Manager</small></div>
-              <div class="start-app"><span>📱</span><small>UBON Connect</small></div>
-              <div class="start-app"><span>🧹</span><small>Disk Cleanup</small></div>
-              <div class="start-app"><span>💾</span><small>Disks</small></div>
-              <div class="start-app"><span>📷</span><small>Camera</small></div>
-              <div class="start-app"><span>🛡️</span><small>Security</small></div>
-              <div class="start-app"><span>🌐</span><small>Web Apps</small></div>
-              <div class="start-app"><span>🔄</span><small>Updates</small></div>
-              <div class="start-app"><span>🏢</span><small>Enterprise</small></div>
-            </div>
-          </div>
-
-          <!-- Quick Settings Popup -->
-          <div class="qs-popup glass hidden" id="qs-popup">
-            <div class="qs-header">
-              <strong>Quick Settings (Win+A)</strong>
-              <span data-i18n="qs_sub">ตั้งค่าด่วน</span>
-            </div>
-            <div class="qs-toggles">
-              <button class="qs-tile active" type="button">📶 Wi-Fi</button>
-              <button class="qs-tile active" type="button">🔵 Bluetooth</button>
-              <button class="qs-tile" type="button">🌙 Night Light</button>
-              <button class="qs-tile active" type="button">🔋 Balanced (TLP)</button>
-            </div>
-            <div class="qs-slider">
-              <label for="qs-vol">🔊 Volume</label>
-              <input id="qs-vol" type="range" min="0" max="100" value="75">
-            </div>
-            <div class="qs-slider">
-              <label for="qs-bright">☀️ Brightness</label>
-              <input id="qs-bright" type="range" min="15" max="100" value="90">
-            </div>
-          </div>
-
-          <!-- Taskbar / Panel -->
-          <div class="mock-taskbar">
-            <div class="tb-left-spacer"></div>
-            <div class="tb-center">
-              <button class="tb-btn start-btn" id="mock-start-btn" type="button" title="UBON Start Menu">
-                <img src="./assets/ubon-start-menu.png" alt="Start" width="22" height="22">
-              </button>
-              <button class="tb-btn" type="button" title="Quick Search (Alt+Space)">🔍</button>
-              <button class="tb-btn" type="button" title="File Explorer (Win+E)">📁</button>
-              <button class="tb-btn" type="button" title="Browser">🌐</button>
-              <button class="tb-btn" type="button" title="Software Hub">🛍️</button>
-              <button class="tb-btn active-win" type="button" title="Control Center">⚙️</button>
-            </div>
-            <div class="tb-right">
-              <button class="tb-pill" id="mock-qs-btn" type="button" title="Quick Settings (Win+A)">📶 🔊 🔋</button>
-              <button class="tb-pill lang-indicator" id="mock-lang-btn" type="button" title="EN/TH Indicator (~)">TH</button>
-              <div class="tb-clock" id="mock-clock">14:48<br><small>09/12/2026</small></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6-Card Bento Highlights -->
+    <!-- Core Highlights & Apps -->
     <section class="section" id="features">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="feat_eyebrow">KEY FEATURES</span>
-          <h2 data-i18n="feat_title">ความสามารถหลักที่ช่วยให้ใช้งานได้สะดวกขึ้น</h2>
-          <p data-i18n="feat_sub">โฟกัสจุดที่ผู้ใช้จาก Windows เจอบ่อยเวลาเริ่มใช้ Linux และเตรียมเครื่องมือสำเร็จรูปไว้ให้เรียบร้อย</p>
+          <span class="eyebrow" data-i18n="feat_eyebrow">FEATURES &amp; BUNDLED APPS</span>
+          <h2 data-i18n="feat_title">ทุกเครื่องมือที่คนทำงานไทยต้องการ อยู่ในระบบเดียว</h2>
+          <p data-i18n="feat_sub">ติดตั้งเสร็จใช้งานได้ทันที ไม่ต้องไล่หาโปรแกรมพื้นฐาน ฟอนต์ไทย หรือสคริปต์ปรับแต่งเอง</p>
         </div>
 
-        <div class="bento-grid">
-          <article class="bento-card glass">
-            <div class="bento-icon">🪟</div>
-            <h3 data-i18n="f1_title">หน้าตาคุ้นเคย &amp; ปุ่มตัวหนอน (~)</h3>
-            <p data-i18n="f1_desc">จัดแถบงานแบบ Windows 11, ดับเบิลคลิกแถบ Titlebar เพื่อย่อ/ขยายหน้าต่างได้ทันที, มี Quick Settings (Win+A), ปุ่มภาษา EN/TH เดี่ยว และเปลี่ยนภาษาด้วยปุ่ม ~ เหมือน Windows</p>
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feat-icon pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+            <h3 data-i18n="f1_t">LINE &amp; แอปทำงานครบ</h3>
+            <p data-i18n="f1_d">รองรับ LINE หลายผู้ใช้ (Wine 11.23 staging แบบสะอาด), Antigravity IDE &amp; New, Google Chrome และ VLC พร้อมใช้งานทันทีหลังติดตั้ง</p>
           </article>
 
-          <article class="bento-card glass">
-            <div class="bento-icon">🛍️</div>
-            <h3 data-i18n="f2_title">ลงโปรแกรมง่าย (.deb / .tar.gz / Store)</h3>
-            <p data-i18n="f2_desc">ติดตั้งโปรแกรมผ่าน Software Hub (Flathub + APT), GNOME Software (ปิด Autostart เพื่อไม่กิน RAM), จัดการใน Add/Remove Programs, ดับเบิลคลิกไฟล์ .deb และคลิกขวาติดตั้ง .tar.gz</p>
+          <article class="feature-card">
+            <div class="feat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <h3 data-i18n="f2_t">ชุดเอกสารไทย &amp; ราชการ</h3>
+            <p data-i18n="f2_d">LibreOffice ตั้งค่า Thai CTL + ฟอนต์ TH Sarabun New 16pt + บันทึกเป็น .docx/.xlsx/.pptx พร้อม ONLYOFFICE, KrubOffice และแม่แบบ Create New</p>
           </article>
 
-          <article class="bento-card glass">
-            <div class="bento-icon">🌐</div>
-            <h3 data-i18n="f3_title">ใช้งานร่วมกับเครือข่าย Windows (SMB / WSDD)</h3>
-            <p data-i18n="f3_desc">เชื่อมต่อและปักหมุดโฟลเดอร์แชร์ของ Windows เข้าแถบซ้าย Thunar ในคลิกเดียว รองรับ wsdd ให้ Windows 10/11 เห็นชื่อเครื่องใน Network พร้อมส่งไฟล์ QR และ Remote Desktop (RDP)</p>
+          <article class="feature-card">
+            <div class="feat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h3 data-i18n="f3_t">คลิกขวาอัจฉริยะ (Smart Menu)</h3>
+            <p data-i18n="f3_d">แปลงไฟล์ Office เป็น PDF ทันที, ย่อ/แปลงรูป JPG/PNG/WebP, OCR ภาษาไทยจากภาพ &amp; PDF, เซ็นชื่อ PDF ด้วย Xournal++ และ Recycle Bin ล้างขยะแท้</p>
           </article>
 
-          <article class="bento-card glass">
-            <div class="bento-icon">⚙️</div>
-            <h3 data-i18n="f4_title">งานเอกสารไทย &amp; โปรแกรม .exe พื้นฐาน</h3>
-            <p data-i18n="f4_desc">มาพร้อม LibreOffice, ฟอนต์ไทยมาตรฐาน, แอปเว็บ PWA และรองรับรันโปรแกรม Windows (.exe/.msi) พื้นฐานใน Wine (หมายเหตุ: โปรแกรมเฉพาะทางหรือเกมที่ใช้ Anti-cheat อาจไม่รองรับ)</p>
+          <article class="feature-card">
+            <div class="feat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><path d="M14 10h4M14 14h4"/></svg></div>
+            <h3 data-i18n="f4_t">อ่านบัตรประชาชนสมาร์ทการ์ด</h3>
+            <p data-i18n="f4_d">แอปอ่านบัตรประชาชนไทย (PyQt6 + PC/SC) แสดงรูปถ่ายและข้อมูลครบถ้วน คัดลอกข้อความหรือส่งออกเป็น JSON / TXT ได้ในคลิกเดียว</p>
           </article>
 
-          <article class="bento-card glass">
-            <div class="bento-icon">⚡</div>
-            <h3 data-i18n="f5_title">ประหยัดทรัพยากร &amp; ชุดดูแลเครื่อง</h3>
-            <p data-i18n="f5_desc">เปิดใช้ ZRAM, EarlyOOM, TLP, Thermald, SSD TRIM และ NTP อัตโนมัติ พร้อมแอป Disk Cleanup ล้างไฟล์ขยะ, Disks จัดการพาร์ติชัน/USB, Camera และเมนู Safe Graphics สำหรับบูต</p>
+          <article class="feature-card">
+            <div class="feat-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <h3 data-i18n="f5_t">คุ้นมือแบบ Windows 11 &amp; Dual-Boot</h3>
+            <p data-i18n="f5_d">สลับภาษาด้วยปุ่ม ` , คีย์ลัด Win+E, Win+V, Win+Shift+S, Ctrl+Shift+Esc รองรับอ่าน-เขียน NTFS, แชร์ไฟล์ Windows SMB และ KDE Connect</p>
           </article>
 
-          <article class="bento-card glass">
-            <div class="bento-icon">🛡️</div>
-            <h3 data-i18n="f6_title">ความปลอดภัย &amp; การอัปเดตระบบ</h3>
-            <p data-i18n="f6_desc">แยกสิทธิ์ผู้ดูแลผ่าน Polkit, มี Firewall UFW และจุดคืนค่า Timeshift รวมถึงเครื่องมือ Active Directory, CIS Hardening และ OTA APT Repository สำหรับหน่วยงาน</p>
+          <article class="feature-card">
+            <div class="feat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+            <h3 data-i18n="f6_t">บูตไว ลื่น กันค้าง</h3>
+            <p data-i18n="f6_d">ปรับ non-blocking boot, จูน ZRAM (swappiness=150) พร้อม earlyoom กันเครื่องค้าง, เร่งวิดีโอฮาร์ดแวร์ Intel VA-API และ TLP ประหยัดแบตเตอรี่</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <h3 data-i18n="f7_t">ปลอดภัย &amp; กู้คืนง่าย</h3>
+            <p data-i18n="f7_d">มี Timeshift สร้างจุดย้อนคืนอัตโนมัติก่อน apt upgrade, ClamAV อัปเดตฐานข้อมูลไวรัสอัตโนมัติ และกฎ Polkit สมดุลสำหรับ Discover/Flatpak</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feat-icon magenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+            <h3 data-i18n="f8_t">อัปเดตอัตโนมัติผ่าน APT Repo</h3>
+            <p data-i18n="f8_d">ฝังคลังอัปเดตอย่างเป็นทางการ (Ed25519 Signed) เครื่องที่ลงไปแล้วสามารถรับแพ็กเกจใหม่ผ่าน Discover, ubon-update หรือ apt upgrade ได้ทันที</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Deep Dive Tabs -->
-    <section class="section" id="deepdive">
+    <!-- Wallpaper Gallery -->
+    <section class="section section-alt" id="wallpapers">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="dd_eyebrow">INSIDE THE OS</span>
-          <h2 data-i18n="dd_title">รายละเอียดส่วนประกอบภายในระบบ</h2>
+          <span class="eyebrow" data-i18n="wp_eyebrow">LOTUS WALLPAPER COLLECTION</span>
+          <h2 data-i18n="wp_title">คอลเลกชันวอลเปเปอร์ชุดพิเศษ UbonOS Lotus</h2>
+          <p data-i18n="wp_sub">รวมภาพพื้นหลังความละเอียดสูงสไตล์ดอกบัวและเมืองอุบลราชธานี มาพร้อมกับระบบตั้งแต่เปิดเครื่องครั้งแรก (คลิกเพื่อดูภาพใหญ่)</p>
         </div>
 
-        <div class="tabs-bar" id="deepdive-tabs">
-          <button class="tab-btn active" type="button" data-tab="installer" data-i18n="dd_tab1">ตัวติดตั้ง &amp; ฮาร์ดแวร์</button>
-          <button class="tab-btn" type="button" data-tab="compat" data-i18n="dd_tab2">คีย์ลัด &amp; ความคุ้นเคย Windows</button>
-          <button class="tab-btn" type="button" data-tab="security" data-i18n="dd_tab3">ความปลอดภัย &amp; อัปเดต</button>
-          <button class="tab-btn" type="button" data-tab="tools" data-i18n="dd_tab4">เครื่องมือประจำวัน</button>
-        </div>
-
-        <div class="tab-panel glass active" data-panel="installer">
-          <div class="panel-grid">
-            <img src="./assets/slide-1-welcome.png" alt="UBON OS Installer Welcome Slide">
-            <div>
-              <h3 data-i18n="dd1_title">ติดตั้งด้วย Calamares พร้อมเช็กฮาร์ดแวร์ก่อนลง</h3>
-              <ul class="check-list">
-                <li data-i18n="dd1_li1">รวมแพ็กเกจเฟิร์มแวร์ Debian 12 Non-Free (Wi-Fi, เสียง Intel SOF, Microcode)</li>
-                <li data-i18n="dd1_li2">มีเมนู GRUB Safe Graphics (nomodeset) และโหมด Copy-to-RAM (toram) สำหรับ Live USB</li>
-                <li data-i18n="dd1_li3">แจ้งเตือนหากเครื่องเปิด Intel VMD/RST หรือเห็นดิสก์ไม่ครบก่อนเริ่มติดตั้ง</li>
-                <li data-i18n="dd1_li4">ติดตั้ง GRUB ทั้ง UEFI (พร้อม fallback BOOTX64.EFI) และ Legacy BIOS อัตโนมัติ</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-panel glass" data-panel="compat">
-          <div class="panel-grid">
-            <img src="./assets/slide-2-windows-compat.png" alt="UBON OS Windows Compatibility Slide">
-            <div>
-              <h3 data-i18n="dd2_title">คีย์ลัดและรูปแบบการใช้งานที่คุ้นเคย</h3>
-              <ul class="check-list">
-                <li data-i18n="dd2_li1">ปุ่ม ~ (Grave) สลับภาษาไทย-อังกฤษระดับ XKB และกดดับเบิลคลิก Titlebar เพื่อย่อ/ขยายหน้าต่าง</li>
-                <li data-i18n="dd2_li2">คีย์ลัด Win+E (ไฟล์), Win+I (ตั้งค่า), Win+A (Quick Settings), Win+V (คลิปบอร์ด), Ctrl+Shift+Esc (System Monitor)</li>
-                <li data-i18n="dd2_li3">Super+Shift+T (OCR อ่านข้อความไทย/อังกฤษจากหน้าจอ) และ Alt+Space (ค้นหาไฟล์/คำนวณเลข/แปลง พ.ศ.)</li>
-                <li data-i18n="dd2_li4">เชื่อมเครือข่าย Windows ผ่านปุ่ม Map Windows Network Drive และส่งไฟล์ด้วย QR Bridge</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-panel glass" data-panel="security">
-          <div class="panel-grid">
-            <img src="./assets/slide-3-pro-security.png" alt="UBON OS Pro Security Slide">
-            <div>
-              <h3 data-i18n="dd3_title">ควบคุมสิทธิ์ชัดเจนและสำรองข้อมูลได้</h3>
-              <ul class="check-list">
-                <li data-i18n="dd3_li1">คำสั่งระดับแอดมินทำงานผ่าน Polkit Allowlist (ubon-helper) พร้อมบันทึก Audit Log</li>
-                <li data-i18n="dd3_li2">รองรับการตั้งค่า Firewall UFW, สแกนไฟล์ ClamAV และสร้าง Snapshot ด้วย Timeshift</li>
-                <li data-i18n="dd3_li3">มีโหมด Guest ชั่วคราว และ Safe Powerwash สำหรับรีเซ็ตค่าตั้งค่าผู้ใช้โดยเก็บเอกสารไว้</li>
-                <li data-i18n="dd3_li4">รองรับอัปเดตแพ็กเกจความปลอดภัยจาก Debian APT และ UBON OTA Repo</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-panel glass" data-panel="tools">
-          <div class="panel-grid">
-            <img src="./assets/ubon-wallpaper-mekong-dawn.png" alt="UBON OS Pro Tools Suite">
-            <div>
-              <h3 data-i18n="dd4_title">ชุดเครื่องมือดูแลระบบและงานประจำวัน</h3>
-              <ul class="check-list">
-                <li data-i18n="dd4_li1">จัดการโปรแกรมครบ: Software Hub, Add/Remove Programs, ตัวติดตั้ง .deb และตัวติดตั้ง .tar.gz</li>
-                <li data-i18n="dd4_li2">ดูแลดิสก์และเครื่อง: Disk Cleanup, Disks (ฟอร์แมต USB / เช็ก SMART), Startup Apps และ Repair Center</li>
-                <li data-i18n="dd4_li3">ใช้งานสื่อทั่วไป: กล้อง Webcam (guvcview), VLC, แปลงภาพเป็น PDF, เปิดไฟล์ RAR/ZIP/HEIC/AppImage</li>
-                <li data-i18n="dd4_li4">มี USB Writer สำหรับสร้าง USB บูตจากไฟล์ .iso ภายในเครื่อง</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Practical Use Cases (3 balanced cards) -->
-    <section class="section" id="editions">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="ed_eyebrow">PRACTICAL USE CASES</span>
-          <h2 data-i18n="ed_title">เหมาะกับการใช้งานแบบไหนบ้าง</h2>
-          <p data-i18n="ed_sub">ออกแบบให้ตอบโจทย์ทั้งเครื่องใช้งานทั่วไป ออฟฟิศที่ใช้เครือข่าย Windows และงานดูแลระบบ</p>
-        </div>
-
-        <div class="editions-grid" id="editions-grid">
-          <div class="edition-card glass">
-            <div class="ed-tag">DAILY USE</div>
-            <h3 data-i18n="uc1_title">ใช้งานทั่วไป &amp; งานเอกสาร</h3>
-            <p data-i18n="uc1_desc">เล่นเว็บ ดูวิดีโอ พิมพ์งานภาษาไทย เปิดไฟล์ PDF/RAR/HEIC เปลี่ยนภาษาด้วยปุ่มตัวหนอน (~) และติดตั้งโปรแกรมเพิ่มได้จาก App Store หรือไฟล์ .deb / .tar.gz</p>
-          </div>
-          <div class="edition-card glass featured">
-            <div class="ed-tag gold">WINDOWS NETWORK</div>
-            <h3 data-i18n="uc2_title">ใช้งานร่วมกับเครือข่าย Windows</h3>
-            <p data-i18n="uc2_desc">แชร์โฟลเดอร์ให้ Windows 10/11 มองเห็นอัตโนมัติด้วย wsdd, Map Windows Network Drive ในคลิกเดียว, ส่งไฟล์ผ่าน QR และรีโมตหน้าจอด้วย RDP</p>
-          </div>
-          <div class="edition-card glass">
-            <div class="ed-tag cyan">IT &amp; MAINTENANCE</div>
-            <h3 data-i18n="uc3_title">งานซ่อมบำรุง &amp; สำนักงาน</h3>
-            <p data-i18n="uc3_desc">มีเครื่องมือสำรองข้อมูล Timeshift, ล้างขยะ Disk Cleanup, จัดการพาร์ติชัน/USB, Firewall UFW รวมถึงเครื่องมือ Join Active Directory สำหรับฝ่าย IT</p>
-          </div>
+        <div class="wp-grid">
+          <figure class="wp-card" data-lightbox="./assets/wp-city-sunset.jpg" data-caption="City Sunset Lotus — วิวเมืองอุบลราชธานียามเย็น">
+            <img src="./assets/wp-city-sunset.jpg" alt="City Sunset Lotus Wallpaper" loading="lazy">
+            <figcaption><strong>City Sunset Lotus</strong><span>UBON OS Landmark</span></figcaption>
+          </figure>
+          <figure class="wp-card" data-lightbox="./assets/wp-lotus-dusk.jpg" data-caption="Lotus Temple Dusk — ดอกบัวเรืองแสงยามพลบค่ำ">
+            <img src="./assets/wp-lotus-dusk.jpg" alt="Lotus Temple Dusk Wallpaper" loading="lazy">
+            <figcaption><strong>Lotus Temple Dusk</strong><span>Twilight Glow</span></figcaption>
+          </figure>
+          <figure class="wp-card" data-lightbox="./assets/wp-resonance-glass.jpg" data-caption="Resonance Glass — คลื่นแก้ว 3 มิติ">
+            <img src="./assets/wp-resonance-glass.jpg" alt="Resonance Glass Wallpaper" loading="lazy">
+            <figcaption><strong>Resonance Glass</strong><span>Modern Abstract</span></figcaption>
+          </figure>
+          <figure class="wp-card" data-lightbox="./assets/wp-emerald-aurora.jpg" data-caption="Emerald Aurora Lotus — แสงเหนือสีมรกต">
+            <img src="./assets/wp-emerald-aurora.jpg" alt="Emerald Aurora Lotus Wallpaper" loading="lazy">
+            <figcaption><strong>Emerald Aurora</strong><span>Night Edition</span></figcaption>
+          </figure>
+          <figure class="wp-card" data-lightbox="./assets/wp-moonlit-lagoon.jpg" data-caption="Moonlit Lotus Lagoon — บึงบัวใต้แสงจันทร์">
+            <img src="./assets/wp-moonlit-lagoon.jpg" alt="Moonlit Lotus Lagoon Wallpaper" loading="lazy">
+            <figcaption><strong>Moonlit Lagoon</strong><span>Calm Theme</span></figcaption>
+          </figure>
+          <figure class="wp-card" data-lightbox="./assets/wp-lotus-bloom.jpg" data-caption="UBON Lotus Bloom — ธีมสว่างมินิมอล">
+            <img src="./assets/wp-lotus-bloom.jpg" alt="UBON Lotus Bloom Wallpaper" loading="lazy">
+            <figcaption><strong>Lotus Bloom</strong><span>Minimal Light</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -423,56 +210,62 @@
     <section class="section" id="compare">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="cmp_eyebrow">HONEST COMPARISON</span>
-          <h2 data-i18n="cmp_title">เปรียบเทียบตรงไปตรงมากับระบบปฏิบัติการอื่น</h2>
+          <span class="eyebrow" data-i18n="cmp_eyebrow">COMPARISON</span>
+          <h2 data-i18n="cmp_title">เทียบความต่าง: UBON OS Pro 2026 vs ระบบอื่น</h2>
         </div>
 
-        <div class="table-wrap glass">
+        <div class="table-wrap">
           <table class="compare-table">
             <thead>
               <tr>
-                <th data-i18n="cmp_col_feat">หัวข้อเปรียบเทียบ</th>
-                <th class="highlight-col">UBON OS Pro 1.1</th>
-                <th data-i18n="cmp_col_linux">Linux ทั่วไป</th>
+                <th data-i18n="cmp_col_feat">คุณสมบัติ</th>
+                <th class="highlight">UBON OS Pro 2026</th>
+                <th>Debian 13 เดิม</th>
                 <th>Windows 11</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td data-i18n="cmp_r1">เปลี่ยนภาษาด้วยปุ่ม ~ (ตัวหนอน) ทันที</td>
-                <td class="highlight-col">✅ ตั้งค่ามาให้พร้อมใช้</td>
-                <td>⚠️ ต้องตั้งค่าเอง</td>
-                <td>✅ มีในตัว</td>
+                <td data-i18n="cmp_r1">ราคา / ลิขสิทธิ์</td>
+                <td class="highlight"><span class="yes">ฟรี 100% Open Source</span></td>
+                <td>ฟรี Open Source</td>
+                <td>ต้องมี License</td>
               </tr>
               <tr>
-                <td data-i18n="cmp_r2">การใช้ RAM และความต้องการสเปก</td>
-                <td class="highlight-col">✅ ประหยัดทรัพยากร (XFCE)</td>
-                <td>✅ แล้วแต่ Desktop</td>
-                <td>⚠️ ใช้ RAM สูงกว่า</td>
+                <td data-i18n="cmp_r2">LINE + Antigravity + Chrome</td>
+                <td class="highlight"><span class="yes">ติดตั้งมาพร้อมใช้งาน</span></td>
+                <td>ต้องติดตั้งเองทั้งหมด</td>
+                <td>ต้องติดตั้งเองทั้งหมด</td>
               </tr>
               <tr>
-                <td data-i18n="cmp_r3">ค่า License / ลิขสิทธิ์ระบบ</td>
-                <td class="highlight-col">✅ ฟรี Open Source</td>
-                <td>✅ ฟรี Open Source</td>
-                <td>❌ มีค่าลิขสิทธิ์</td>
+                <td data-i18n="cmp_r3">ฟอนต์ราชการ TH Sarabun New 16pt &amp; แม่แบบ</td>
+                <td class="highlight"><span class="yes">ตั้งค่าเริ่มต้นพร้อมใช้</span></td>
+                <td>ต้องลงฟอนต์และตั้งเอง</td>
+                <td>ต้องโหลดฟอนต์เอง</td>
               </tr>
               <tr>
-                <td data-i18n="cmp_r4">การรันโปรแกรม Windows (.exe / เกม)</td>
-                <td class="highlight-col">⚠️ โปรแกรมพื้นฐานผ่าน Wine</td>
-                <td>⚠️ ต้องตั้งค่า Wine เอง</td>
-                <td>✅ รองรับเต็มรูปแบบ</td>
+                <td data-i18n="cmp_r4">คลิกขวา OCR ไทย / แปลง PDF / เซ็น Xournal++</td>
+                <td class="highlight"><span class="yes">มีในตัว</span></td>
+                <td>ไม่มี</td>
+                <td>ต้องลงโปรแกรมเสริม</td>
               </tr>
               <tr>
-                <td data-i18n="cmp_r5">เชื่อมต่อเครือข่าย Windows (SMB / WSDD)</td>
-                <td class="highlight-col">✅ มีปุ่ม Map &amp; แชร์ในตัว</td>
-                <td>⚠️ ต้องติดตั้ง/ตั้งค่าเพิ่ม</td>
-                <td>✅ รองรับเต็มรูปแบบ</td>
+                <td data-i18n="cmp_r5">สลับภาษาปุ่ม ` &amp; คีย์ลัด Win+E/V/Shift+S</td>
+                <td class="highlight"><span class="yes">ตั้งไว้พร้อมใช้</span></td>
+                <td>ต้องตั้งค่าเอง</td>
+                <td>มีในตัว</td>
               </tr>
               <tr>
-                <td data-i18n="cmp_r6">ติดตั้ง .deb / .tar.gz และ App Store</td>
-                <td class="highlight-col">✅ ผ่านหน้าต่าง GUI ทั้งหมด</td>
-                <td>⚠️ บางส่วนต้องใช้คำสั่ง</td>
-                <td>✅ ตัวติดตั้ง .exe/.msi/Store</td>
+                <td data-i18n="cmp_r6">อ่านบัตรประชาชนไทย (SmartCard)</td>
+                <td class="highlight"><span class="yes">มีแอปในตัว</span></td>
+                <td>ต้องเขียน/ลงเพิ่ม</td>
+                <td>ต้องลงไดรเวอร์/แอปเพิ่ม</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r7">Timeshift Restore Point + APT Auto-Update</td>
+                <td class="highlight"><span class="yes">มีทั้งคู่</span></td>
+                <td>ต้องตั้ง Timeshift เอง</td>
+                <td>System Restore / WU</td>
               </tr>
             </tbody>
           </table>
@@ -480,286 +273,188 @@
       </div>
     </section>
 
-    <!-- Download & Install Guide -->
+    <!-- Installation Gallery -->
+    <section class="section section-alt" id="install-gallery">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="gal_eyebrow">INSTALLATION GUIDE</span>
+          <h2 data-i18n="gal_title">ภาพขั้นตอนติดตั้งจริง (Calamares Installer)</h2>
+          <p data-i18n="gal_sub">ติดตั้งง่ายเป็นขั้นตอน รองรับทั้งติดตั้งเดี่ยวและ Dual-Boot คู่กับ Windows 10/11 (คลิกที่ภาพเพื่อขยาย)</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-card" data-lightbox="./assets/install-01-welcome.jpg" data-caption="Step 1 — หน้าต้อนรับและเลือกภาษา">
+            <img src="./assets/install-01-welcome.jpg" alt="Step 1 Welcome" loading="lazy">
+            <figcaption><span class="step-badge">1</span><span data-i18n="gal_1">หน้าต้อนรับ &amp; เลือกภาษา</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-lightbox="./assets/install-02-location.jpg" data-caption="Step 2 — เลือกโซนเวลา (Asia/Bangkok)">
+            <img src="./assets/install-02-location.jpg" alt="Step 2 Location" loading="lazy">
+            <figcaption><span class="step-badge">2</span><span data-i18n="gal_2">เลือกโซนเวลา Asia/Bangkok</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-lightbox="./assets/install-03-keyboard.jpg" data-caption="Step 3 — ตั้งค่าแป้นพิมพ์ไทย/อังกฤษ">
+            <img src="./assets/install-03-keyboard.jpg" alt="Step 3 Keyboard" loading="lazy">
+            <figcaption><span class="step-badge">3</span><span data-i18n="gal_3">ตั้งค่าแป้นพิมพ์ไทย / อังกฤษ</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-lightbox="./assets/install-04-partition.jpg" data-caption="Step 4 — แบ่งพาร์ทิชัน / เลือกติดตั้งคู่ Windows">
+            <img src="./assets/install-04-partition.jpg" alt="Step 4 Partition" loading="lazy">
+            <figcaption><span class="step-badge">4</span><span data-i18n="gal_4">แบ่งพาร์ทิชัน / Dual-Boot</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-lightbox="./assets/install-05-user.jpg" data-caption="Step 5 — สร้างชื่อผู้ใช้และรหัสผ่าน">
+            <img src="./assets/install-05-user.jpg" alt="Step 5 User" loading="lazy">
+            <figcaption><span class="step-badge">5</span><span data-i18n="gal_5">สร้างบัญชีผู้ใช้ &amp; รหัสผ่าน</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-lightbox="./assets/install-06-summary.jpg" data-caption="Step 6 — ตรวจสอบข้อมูลก่อนติดตั้ง">
+            <img src="./assets/install-06-summary.jpg" alt="Step 6 Summary" loading="lazy">
+            <figcaption><span class="step-badge">6</span><span data-i18n="gal_6">ตรวจสอบสรุปก่อนติดตั้ง</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-lightbox="./assets/install-07-confirm.jpg" data-caption="Step 7 — ยืนยันเริ่มการติดตั้ง">
+            <img src="./assets/install-07-confirm.jpg" alt="Step 7 Confirm" loading="lazy">
+            <figcaption><span class="step-badge">7</span><span data-i18n="gal_7">ยืนยันเริ่มการติดตั้ง</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-lightbox="./assets/install-08-progress.jpg" data-caption="Step 8 — กำลังติดตั้งระบบลงเครื่อง">
+            <img src="./assets/install-08-progress.jpg" alt="Step 8 Progress" loading="lazy">
+            <figcaption><span class="step-badge">8</span><span data-i18n="gal_8">กำลังติดตั้งพร้อมแถบความคืบหน้า</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="usb-tips">
+          <h3 data-i18n="usb_title">คำแนะนำการเขียนลงแฟลชไดรฟ์ (8 GB ขึ้นไป)</h3>
+          <div class="tips-row">
+            <div class="tip-box"><strong>Ventoy</strong><p data-i18n="tip_ventoy">แนะนำที่สุด — คัดลอกไฟล์ ISO วางลงแฟลชไดรฟ์แล้วบูตได้ทันที</p></div>
+            <div class="tip-box"><strong>Rufus (Windows)</strong><p data-i18n="tip_rufus">เลือกโหมด <code>DD Image</code> เพราะไฟล์ระบบใหญ่กว่า 4 GB (ISO-9660 Level 3)</p></div>
+            <div class="tip-box"><strong>Secure Boot / Dual-Boot</strong><p data-i18n="tip_sb">ปิด Secure Boot และปิด Fast Startup ใน Windows ชั่วคราวก่อนบูตติดตั้ง</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
     <section class="section" id="download">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="dl_eyebrow">DOWNLOAD &amp; INSTALL</span>
-          <h2 data-i18n="dl_title">ดาวน์โหลด ISO และทดลองติดตั้งใน 3 ขั้นตอน</h2>
-          <p data-i18n="dl_sub">สามารถทดลองบูตแบบ Live USB เพื่อดูหน้าตาและการรองรับฮาร์ดแวร์ก่อนติดตั้งลงเครื่องจริงได้</p>
+          <span class="eyebrow" data-i18n="dl_eyebrow">DOWNLOAD ISO</span>
+          <h2 data-i18n="dl_title">ดาวน์โหลด UBON OS Pro 2026 — Lotus Edition</h2>
+          <p data-i18n="dl_sub">ฟรี 100% ตรวจสอบความถูกต้องด้วยค่า SHA256 ก่อนนำไปเขียนลงแฟลชไดรฟ์</p>
         </div>
 
-        <div class="download-grid">
-          <div class="dl-card glass">
-            <div class="dl-card-top">
-              <div class="ed-tag gold" id="dl-version-tag">RELEASE v1.1 (Southern Isaan)</div>
-              <div class="dl-count-badge" title="Total ISO Downloads">
-                <span aria-hidden="true">⬇️</span>
-                <span data-i18n="dl_count_lbl">ดาวน์โหลดแล้ว:</span>
-                <strong id="dl-count-num">--</strong>
-                <span data-i18n="dl_count_unit">ครั้ง</span>
+        <div class="download-card">
+          <div class="dl-left">
+            <img src="./assets/lotus-logo-256.png" alt="UBON OS Logo" class="dl-logo" width="84" height="84">
+            <div>
+              <h3 id="dl-filename">UbonOS-Pro-Custom-amd64.iso</h3>
+              <p class="dl-meta" id="dl-meta">2026 Pro — Lotus Edition • Debian 13 Trixie • KDE Plasma 6.3.6</p>
+              <div class="dl-tags">
+                <span id="dl-size">5.4 GB</span>
+                <span>amd64 (64-bit)</span>
+                <span>UEFI + Legacy BIOS</span>
+                <span id="dl-date">อัปเดต 2026-12-22</span>
               </div>
             </div>
-            <h3>Linux UBON OS Pro / Enterprise 1.1 (amd64)</h3>
-            <p data-i18n="dl_card_desc">ไฟล์ Hybrid ISO รองรับเครื่อง 64-bit ทั้งโหมด UEFI และ Legacy BIOS มาพร้อมโหมด Live USB ทดลองใช้งานก่อนติดตั้ง</p>
-            <div class="dl-file-info hidden" id="dl-file-info"></div>
-            <div class="dl-meta">
-              <span>• Base: Debian 12 (Bookworm)</span>
-              <span>• Desktop: XFCE 4.18</span>
-              <span>• Developer: นายวีระยุทธ ประชุมรักษ์</span>
-            </div>
-            <div class="dl-buttons">
-              <a class="btn btn-primary" id="dl-releases-btn" data-track-download="primary" href="https://drive.google.com/drive/folders/1zy2g4wcIlfMNQ9qYCQ93nKBz26yNCBeC?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_release">ดาวน์โหลด ISO (Google Drive)</a>
-              <a class="btn btn-outline hidden" id="dl-mirror-btn" data-track-download="mirror" href="#download" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_mirror">ลิงก์สำรอง (Mirror)</a>
-              <a class="btn btn-outline" href="./ota.html" data-i18n="dl_btn_ota">คู่มือ OTA APT Repo</a>
-            </div>
           </div>
-
-          <div class="dl-card glass">
-            <div class="ed-tag cyan">REQUIREMENTS &amp; 3-STEP INSTALL</div>
-            <h3 data-i18n="req_title">สเปกแนะนำ &amp; ขั้นตอนติดตั้ง</h3>
-            <ul class="check-list compact">
-              <li data-i18n="req_1"><strong>CPU:</strong> 64-bit x86_64 Dual-Core ขึ้นไป</li>
-              <li data-i18n="req_2"><strong>RAM:</strong> ขั้นต่ำ 2 GB (แนะนำ 4 GB+) | <strong>พื้นที่ว่าง:</strong> 20 GB ขึ้นไป</li>
-              <li data-i18n="req_3"><strong>ขั้นที่ 1:</strong> เขียนไฟล์ ISO ลง USB 8 GB+ ด้วย Rufus หรือ BalenaEtcher</li>
-              <li data-i18n="req_4"><strong>ขั้นที่ 2:</strong> บูตจาก USB (หากจอดำเลือก <em>Safe Graphics</em>) แล้วเปิดตัวติดตั้ง Calamares</li>
-              <li data-i18n="req_5"><strong>ขั้นที่ 3:</strong> เลือกภาษา ดิสก์ปลายทาง ตั้งชื่อผู้ใช้ และ Restart</li>
-            </ul>
+          <div class="dl-right">
+            <a class="btn btn-primary btn-lg" id="dl-primary-btn" href="https://drive.google.com/drive/folders/1zy2g4wcIlfMNQ9qYCQ93nKBz26yNCBeC?usp=sharing" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_drive">ดาวน์โหลดผ่าน Google Drive</a>
+            <a class="btn btn-outline btn-md" id="dl-repo-btn" href="https://github.com/room316ster/ubonos-repo" target="_blank" rel="noopener noreferrer" data-i18n="dl_btn_repo">ดูคลัง APT บน GitHub</a>
           </div>
-        </div>
-
-        <div class="rufus-card glass" id="rufus-guide">
-          <div class="rufus-head">
-            <div>
-              <div class="ed-tag">BOOTABLE USB GUIDE • RUFUS</div>
-              <h3 data-i18n="rufus_title">วิธีสร้าง USB สำหรับติดตั้งด้วยโปรแกรม Rufus (Windows)</h3>
-            </div>
-            <a class="btn btn-sm btn-outline" href="https://rufus.ie/" target="_blank" rel="noopener noreferrer" data-i18n="rufus_btn_dl">ดาวน์โหลด Rufus (rufus.ie) ↗</a>
+          <div class="sha-bar">
+            <span class="sha-label">SHA256:</span>
+            <code id="dl-sha">2df3b305fd686278c7a9101ce19eec04a100720471ffdb30e8796c8bcb487aac</code>
+            <button class="copy-btn" type="button" data-copy-target="dl-sha" data-i18n="copy_btn">คัดลอก</button>
           </div>
-
-          <div class="rufus-settings-grid">
-            <div class="rufus-setting-item">
-              <span>Device</span>
-              <strong data-i18n="rufus_cfg_dev">แฟลชไดรฟ์ USB 8 GB ขึ้นไป</strong>
-            </div>
-            <div class="rufus-setting-item">
-              <span>Partition scheme</span>
-              <strong data-i18n="rufus_cfg_part">GPT (UEFI) / MBR (Legacy BIOS)</strong>
-            </div>
-            <div class="rufus-setting-item">
-              <span>File system</span>
-              <strong data-i18n="rufus_cfg_fs">FAT32 (ค่าเริ่มต้น)</strong>
-            </div>
-            <div class="rufus-setting-item">
-              <span>Write mode</span>
-              <strong data-i18n="rufus_cfg_mode">ISO Image Mode (แนะนำ)</strong>
-            </div>
-          </div>
-
-          <ol class="rufus-steps">
-            <li data-i18n="rufus_s1">1) เตรียมแฟลชไดรฟ์ USB ขนาด 8 GB ขึ้นไป (สำรองข้อมูลในแฟลชไดรฟ์ก่อน เพราะจะถูกล้างทั้งหมด) แล้วดาวน์โหลดโปรแกรม Rufus จาก rufus.ie</li>
-            <li data-i18n="rufus_s2">2) เสียบแฟลชไดรฟ์เข้าเครื่อง Windows และเปิดโปรแกรม Rufus จากนั้นตรวจชื่อแฟลชไดรฟ์ในช่อง Device ให้ถูกต้อง</li>
-            <li data-i18n="rufus_s3">3) คลิกปุ่ม SELECT (เลือก) แล้วเลือกไฟล์ UBON-OS-enterprise-1.1-amd64.iso ที่ดาวน์โหลดมาจาก Google Drive</li>
-            <li data-i18n="rufus_s4">4) ตั้งค่า Partition scheme: เลือก GPT สำหรับคอมพิวเตอร์รุ่นใหม่ (UEFI) หรือ MBR สำหรับเครื่องรุ่นเก่า (Legacy BIOS) และตั้ง File system เป็น FAT32</li>
-            <li data-i18n="rufus_s5">5) กดปุ่ม START — หากมีหน้าต่างเด้งถาม ให้เลือก Write in ISO Image mode (หรือเลือก DD Image mode หากเครื่องเป้าหมายบูตไม่ขึ้น) แล้วรอจนแถบสถานะขึ้น READY</li>
-            <li data-i18n="rufus_s6">6) นำ USB ไปเสียบเครื่องที่ต้องการติดตั้ง กดปุ่ม Boot Menu ตอนเปิดเครื่อง (เช่น F12, F11, F8, F2 หรือ ESC) เพื่อบูตจาก USB แล้วเปิดตัวติดตั้งบนหน้าจอ (หากจอดำให้เลือก Safe Graphics)</li>
-          </ol>
-
-          <div class="rufus-tip" data-i18n="rufus_tip">⚠️ คำเตือน: การเขียนด้วย Rufus จะล้างข้อมูลในแฟลชไดรฟ์ทั้งหมด กรุณาสำรองไฟล์สำคัญก่อนกด START และหากโน้ตบุ๊กบูต USB ไม่ผ่าน ให้ลองปิด Secure Boot ใน BIOS/UEFI</div>
-        </div>
-
-        <div class="cli-card glass">
-          <div class="cli-head">
-            <strong data-i18n="cli_title">สำหรับนักพัฒนาที่ต้องการ Build ไฟล์ ISO เองจากซอร์สโค้ด (Windows WSL2)</strong>
-            <button class="btn btn-sm btn-outline copy-btn" type="button" data-copy-target="build-cmd-code" data-i18n="copy_btn">คัดลอกคำสั่ง</button>
-          </div>
-          <pre id="build-cmd-code">.\UBON-OS\scripts\build-ubon.ps1 -Edition enterprise</pre>
         </div>
       </div>
     </section>
 
-    <!-- Real Installation Gallery -->
-    <section class="section" id="gallery">
+    <!-- Official APT Repo Section -->
+    <section class="section section-alt" id="apt-repo">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-i18n="gal_eyebrow">REAL INSTALLATION SCREENSHOTS</span>
-          <h2 data-i18n="gal_title">ภาพขั้นตอนการติดตั้งจริงบนเครื่อง (Step 1 – 8)</h2>
-          <p data-i18n="gal_sub">ภาพถ่ายจริงจากโน้ตบุ๊กขณะติดตั้ง UBON OS Pro 1.1 พร้อมหน้าต่าง DOS Progress แบบเรียลไทม์ — คลิกที่รูปเพื่อขยาย</p>
+          <span class="eyebrow" data-i18n="apt_eyebrow">OFFICIAL APT REPOSITORY</span>
+          <h2 data-i18n="apt_title">รับอัปเดต UbonOS ต่อเนื่องผ่าน GitHub Pages</h2>
+          <p data-i18n="apt_sub">เครื่องที่ติดตั้งจาก ISO 2026 จะมีคลังอัปเดตนี้ฝังมาแล้ว หรือเพิ่มเองบนเครื่องเดิมได้ด้วยคำสั่งด้านล่าง</p>
         </div>
 
-        <div class="gallery-grid" id="gallery-grid">
-          <figure class="gallery-card glass" data-gallery-idx="0" tabindex="0">
-            <img src="./assets/install-01-welcome.jpg" alt="Step 1 Welcome Installer" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 1</span>
-              <span class="gallery-caption" data-i18n="gal_1">หน้าแรกต้อนรับ &amp; เลือกภาษาไทยติดตั้ง</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card glass" data-gallery-idx="1" tabindex="0">
-            <img src="./assets/install-02-location.jpg" alt="Step 2 Timezone Asia/Bangkok" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 2</span>
-              <span class="gallery-caption" data-i18n="gal_2">ตั้งค่าโซนเวลา Asia/Bangkok อัตโนมัติ</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card glass" data-gallery-idx="2" tabindex="0">
-            <img src="./assets/install-03-keyboard.jpg" alt="Step 3 Thai Keyboard Layout" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 3</span>
-              <span class="gallery-caption" data-i18n="gal_3">เลือกแป้นพิมพ์ภาษาไทย &amp; ทดสอบพิมพ์</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card glass" data-gallery-idx="3" tabindex="0">
-            <img src="./assets/install-04-partition.jpg" alt="Step 4 Partition Disk Selection" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 4</span>
-              <span class="gallery-caption" data-i18n="gal_4">เลือกดิสก์ปลายทาง &amp; จัดการพาร์ติชัน</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card glass" data-gallery-idx="4" tabindex="0">
-            <img src="./assets/install-05-user.jpg" alt="Step 5 Create User Account" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 5</span>
-              <span class="gallery-caption" data-i18n="gal_5">สร้างบัญชีผู้ใช้ &amp; ตั้งรหัสผ่านเครื่อง</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card glass" data-gallery-idx="5" tabindex="0">
-            <img src="./assets/install-06-summary.jpg" alt="Step 6 Installation Summary" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 6</span>
-              <span class="gallery-caption" data-i18n="gal_6">หน้าสรุปการแบ่งพาร์ติชันก่อนเริ่มติดตั้ง</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card glass" data-gallery-idx="6" tabindex="0">
-            <img src="./assets/install-07-confirm.jpg" alt="Step 7 Confirm Disk Write" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 7</span>
-              <span class="gallery-caption" data-i18n="gal_7">ยืนยันการเขียนลงดิสก์อย่างปลอดภัย</span>
-            </figcaption>
-          </figure>
-          <figure class="gallery-card glass" data-gallery-idx="7" tabindex="0">
-            <img src="./assets/install-08-progress.jpg" alt="Step 8 Live Install and DOS Console" loading="lazy">
-            <figcaption>
-              <span class="gallery-step">Step 8</span>
-              <span class="gallery-caption" data-i18n="gal_8">กำลังติดตั้งพร้อมเวลาคงเหลือ &amp; DOS Log</span>
-            </figcaption>
-          </figure>
+        <div class="apt-card">
+          <div class="apt-badges">
+            <span class="badge">Ed25519 Signed</span>
+            <span class="badge">Debian 13 Trixie</span>
+            <span class="badge">ubonos-core</span>
+            <span class="badge">ubonos-desktop-tools</span>
+            <span class="badge">ubonos-line-helper</span>
+          </div>
+          <div class="code-box">
+            <pre id="apt-cmd">curl -fsSL https://room316ster.github.io/ubonos-repo/ubonos.gpg | sudo tee /etc/apt/keyrings/ubonos.gpg &gt;/dev/null
+curl -fsSL https://room316ster.github.io/ubonos-repo/ubonos.sources | sudo tee /etc/apt/sources.list.d/ubonos.sources &gt;/dev/null
+sudo apt update &amp;&amp; sudo apt install -y ubonos-core ubonos-desktop-tools ubonos-line-helper</pre>
+            <button class="copy-btn code-copy" type="button" data-copy-target="apt-cmd" data-i18n="copy_btn">คัดลอก</button>
+          </div>
+          <p class="apt-note">
+            <span data-i18n="apt_link_label">ลิงก์คลังอัปเดต:</span>
+            <a href="https://room316ster.github.io/ubonos-repo/" target="_blank" rel="noopener noreferrer">https://room316ster.github.io/ubonos-repo/</a>
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- Voluntary Support (PromptPay) -->
+    <!-- Voluntary Support -->
     <section class="section" id="support">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow" data-i18n="sup_eyebrow">VOLUNTARY SUPPORT</span>
           <h2 data-i18n="sup_title">ร่วมสนับสนุนการพัฒนา (ไม่บังคับ)</h2>
-          <p data-i18n="sup_sub">UBON OS Pro 1.1 เปิดให้ดาวน์โหลดและใช้งานฟรี หากเพื่อน ๆ ลองใช้แล้วชอบและอยากเลี้ยงกาแฟผู้พัฒนา สามารถสแกน PromptPay ด้านล่างได้ตามความสมัครใจเลยครับ</p>
+          <p data-i18n="sup_sub">UBON OS Pro เปิดให้ดาวน์โหลดและใช้งานฟรี 100% หากชอบและอยากเลี้ยงกาแฟผู้พัฒนา สามารถสแกน PromptPay ด้านล่างได้ตามความสมัครใจครับ</p>
         </div>
 
-        <div class="support-card glass">
+        <div class="support-card">
           <div class="qr-box">
-            <img src="./assets/promptpay-qr.png" alt="PromptPay QR Code 0876188331" width="220" height="220">
+            <img src="./assets/promptpay-qr.png" alt="PromptPay QR Code 0876188331" width="210" height="210" loading="lazy">
           </div>
           <div class="support-info">
-            <span class="promptpay-badge">PromptPay • พร้อมเพย์</span>
+            <span class="pp-badge">PromptPay • พร้อมเพย์</span>
             <h3 data-i18n="sup_card_title">สนับสนุนโปรเจกต์ UBON OS</h3>
-            <p data-i18n="sup_card_desc">สแกนผ่านแอปธนาคารไทยได้ทุกธนาคาร และระบุยอดเงินได้เองตามสะดวก ทุกการสนับสนุนช่วยเป็นกำลังใจและค่าเช่าเซิร์ฟเวอร์ทดสอบครับ</p>
-            <div class="pp-number-row">
-              <div class="pp-num-display">
-                <span class="pp-label">PromptPay:</span>
-                <strong>087-618-8331</strong>
-                <span class="sr-only" id="promptpay-num">0876188331</span>
-              </div>
-              <button class="btn btn-sm btn-outline copy-btn" type="button" data-copy-target="promptpay-num" data-i18n="sup_copy_btn">คัดลอกหมายเลข</button>
+            <p data-i18n="sup_card_desc">สแกนผ่านแอปธนาคารไทยได้ทุกธนาคาร ระบุยอดเงินได้เองตามสะดวก ขอบคุณทุกกำลังใจที่ช่วยพัฒนา Linux ภาษาไทยครับ</p>
+            <div class="pp-row">
+              <strong>087-618-8331</strong>
+              <span class="sr-only" id="pp-raw">0876188331</span>
+              <button class="copy-btn" type="button" data-copy-target="pp-raw" data-i18n="copy_num">คัดลอกเบอร์</button>
             </div>
-            <div class="pp-meta">
-              <span data-i18n="sup_owner">ผู้พัฒนา: นายวีระยุทธ ประชุมรักษ์</span>
-              <span data-i18n="sup_note">• ใช้งาน OS ฟรี 100% แม้ไม่โดเนท</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="share-card glass" id="share-bar">
-          <span class="share-label" data-i18n="share_card_title">หรือช่วยแชร์หน้าเว็บ UBON OS Pro 1.1 ให้เพื่อน ๆ ได้ลองใช้:</span>
-          <div class="share-bar">
-            <a class="share-btn fb" data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z"/></svg>
-              <span>Facebook</span>
-            </a>
-            <a class="share-btn line" data-share="line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.36 10.37C19.36 6.72 15.72 3.75 11.24 3.75S3.12 6.72 3.12 10.37c0 3.27 2.89 6.01 6.79 6.53.26.06.62.17.71.4.08.2.05.52.03.73l-.11.68c-.04.2-.16.79.69.43s4.63-2.73 6.32-4.67h-.01c1.16-1.27 1.82-2.6 1.82-4.16z"/></svg>
-              <span>LINE</span>
-            </a>
-            <a class="share-btn x" data-share="x" href="https://twitter.com/intent/tweet?text=UBON%20OS%20Pro%201.1" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              <span>X</span>
-            </a>
-            <a class="share-btn tg" data-share="telegram" href="https://t.me/share/url?url=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F&amp;text=UBON%20OS%20Pro%201.1" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-              <span>Telegram</span>
-            </a>
-            <button class="share-btn copy" type="button" data-share="copy">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
-              <span data-i18n="share_copy_btn">คัดลอกลิงก์</span>
-            </button>
-            <button class="share-btn native hidden" type="button" data-share="native">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg>
-              <span data-i18n="share_native_btn">แชร์...</span>
-            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">FAQ</span>
           <h2 data-i18n="faq_title">คำถามที่พบบ่อย</h2>
         </div>
 
-        <div class="faq-list" id="faq-list">
-          <div class="faq-item glass">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span data-i18n="faq1_q">UBON OS Pro 1.1 ใช้งานฟรีหรือไม่ มีค่าใช้จ่ายแอบแฝงไหม?</span>
-              <span class="faq-arrow">+</span>
-            </button>
-            <div class="faq-a" data-i18n="faq1_a">ใช้งานฟรีครับ เป็นโปรเจกต์ Open Source บนพื้นฐาน Debian 12 และเครื่องมือฝั่ง UBON (MIT) ไม่มีค่า Product Key</div>
-          </div>
-
-          <div class="faq-item glass">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span data-i18n="faq2_q">รันโปรแกรม Windows (.exe) ได้ทุกตัวเลยไหม?</span>
-              <span class="faq-arrow">+</span>
-            </button>
-            <div class="faq-a" data-i18n="faq2_a">ไม่ได้ทุกตัวครับ ตัวระบบมี Wine/EXE Manager สำหรับรันโปรแกรม Windows พื้นฐานได้ แต่โปรแกรมเฉพาะทางขนาดใหญ่ (เช่น Adobe รุ่นใหม่) หรือเกมที่มี Anti-cheat ยังควรใช้บน Windows หรือผ่านแอปทางเลือกบน Linux แทน</div>
-          </div>
-
-          <div class="faq-item glass">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span data-i18n="faq3_q">พิมพ์ภาษาไทยด้วยปุ่มตัวหนอน (~) และลงไฟล์ .deb / .tar.gz ได้เลยไหม?</span>
-              <span class="faq-arrow">+</span>
-            </button>
-            <div class="faq-a" data-i18n="faq3_a">ได้เลยครับ ระบบตั้งค่าปุ่มตัวหนอน (~) สลับภาษา ไทย-อังกฤษ มาให้ตั้งแต่ต้น สามารถดับเบิลคลิกติดตั้งไฟล์ .deb หรือคลิกขวาติดตั้งแอป .tar.gz เข้า Start Menu รวมถึงค้นหาแอปจาก Software Hub ได้</div>
-          </div>
-
-          <div class="faq-item glass">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span data-i18n="faq4_q">ใช้งานร่วมกับเครือข่าย Windows และแชร์ไฟล์ในออฟฟิศได้ไหม?</span>
-              <span class="faq-arrow">+</span>
-            </button>
-            <div class="faq-a" data-i18n="faq4_a">ได้ครับ เปิดแชร์ Samba พร้อม wsdd ให้ Windows 10/11 มองเห็นในหน้า Network และใช้ปุ่ม Map Windows Network Drive ใน UBON Connect เพื่อเชื่อมโฟลเดอร์แชร์ของ Windows เข้า Thunar ได้ทันที</div>
-          </div>
-
-          <div class="faq-item glass">
-            <button class="faq-q" type="button" aria-expanded="false">
-              <span data-i18n="faq5_q">หน้าเว็บนี้ Deploy ขึ้น GitHub Pages อย่างไร?</span>
-              <span class="faq-arrow">+</span>
-            </button>
-            <div class="faq-a" data-i18n="faq5_a">นำโค้ดขึ้น GitHub แล้วเปิด Settings -> Pages -> Source: GitHub Actions จากนั้น Workflow (.github/workflows/deploy-website.yml) จะอัปโหลดโฟลเดอร์ website ขึ้นออนไลน์ให้อัตโนมัติ</div>
-          </div>
+        <div class="faq-list">
+          <details open>
+            <summary data-i18n="faq_q1">สามารถติดตั้งคู่กับ Windows 10 / 11 (Dual-Boot) ได้ไหม?</summary>
+            <p data-i18n="faq_a1">ได้ครับ ในตัวติดตั้ง Calamares เลือก Install alongside หรือแบ่งพาร์ทิชันเองได้ แนะนำให้ปิด Fast Startup (และ BitLocker) ใน Windows ก่อนเริ่มติดตั้ง และหากนาฬิกาคลาดเคลื่อนให้รัน sudo timedatectl set-local-rtc 1</p>
+          </details>
+          <details>
+            <summary data-i18n="faq_q2">ทำไมเขียนแฟลชไดรฟ์ด้วย Rufus แบบ ISO ปกติแล้วไม่ได้?</summary>
+            <p data-i18n="faq_a2">เพราะไฟล์ filesystem.squashfs มีขนาด 5.3 GB (เกินขีดจำกัด 4 GB ของ FAT32) ให้ใช้ Ventoy (แนะนำที่สุด) หรือเลือกโหมด DD Image ใน Rufus ครับ</p>
+          </details>
+          <details>
+            <summary data-i18n="faq_q3">ถ้ามีการอัปเดต UBON OS ใหม่ เครื่องที่ลงไปแล้วต้องลง ISO ใหม่ไหม?</summary>
+            <p data-i18n="faq_a3">ไม่ต้องครับ ระบบฝังคลังอัปเดต APT Repo บน GitHub Pages มาให้แล้ว เพียงกดอัปเดตใน Discover, แอป ubon-update หรือ sudo apt upgrade ก็จะได้อัปเดตล่าสุดทันที</p>
+          </details>
+          <details>
+            <summary data-i18n="faq_q4">เปิด LINE ครั้งแรกบนเครื่องใหม่ต้องรอนานไหม?</summary>
+            <p data-i18n="faq_a4">ครั้งแรกจะใช้เวลาประมาณ 20–30 วินาทีเพื่อคัดลอกสภาพแวดล้อม Wine ส่วนตัวให้ผู้ใช้นั้น (ไม่มีข้อมูลแชทของคนอื่นติดมา) ครั้งถัดไปจะเปิดได้ทันทีครับ</p>
+          </details>
+          <details>
+            <summary data-i18n="faq_q5">สเปกเครื่องขั้นต่ำที่แนะนำคือเท่าไร?</summary>
+            <p data-i18n="faq_a5">CPU 64-bit Dual-Core ขึ้นไป, RAM ขั้นต่ำ 4 GB (แนะนำ 8 GB สำหรับใช้งาน Chrome + LINE + Antigravity พร้อมกัน) และพื้นที่ดิสก์ว่างอย่างน้อย 30 GB (แนะนำ SSD)</p>
+          </details>
+          <details>
+            <summary data-i18n="faq_q6">ใช้งานฟรีจริงหรือมีค่าใช้จ่ายแอบแฝงไหม?</summary>
+            <p data-i18n="faq_a6">ฟรี 100% ครับ ไม่มีค่าลิขสิทธิ์ สามารถนำไปใช้งานส่วนตัว สำนักงาน หรือการศึกษาได้อย่างอิสระ</p>
+          </details>
         </div>
       </div>
     </section>
@@ -767,126 +462,34 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <div class="footer-brand">
-          <img src="./assets/ubon-logo.svg" alt="UBON OS" width="28" height="28">
-          <strong>Linux UBON OS Pro 1.1 (Southern Isaan)</strong>
+      <div class="footer-brand">
+        <img src="./assets/lotus-logo.svg" alt="UBON OS" width="32" height="32">
+        <div>
+          <strong>UBON OS Pro 2026 — Lotus Edition</strong>
+          <p>Debian 13 Trixie • KDE Plasma 6.3.6 • Open Source for Thai Users</p>
         </div>
-        <p class="footer-copy" data-i18n="footer_dev">พัฒนาโดย นายวีระยุทธ ประชุมรักษ์ (Weerayut Prachumrak — UBON OS Project)</p>
-        <p class="footer-sub" data-i18n="footer_license">Open Source Desktop OS • Debian 12 Bookworm Base</p>
       </div>
       <div class="footer-links">
-        <a id="footer-github-link" href="#download" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-        <a id="footer-releases-link" href="#download" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
-        <a href="./ota.html">OTA APT Repo</a>
-        <a href="#support" data-i18n="nav_support">สนับสนุน</a>
-        <a href="#top" data-i18n="footer_top">กลับขึ้นด้านบน ↑</a>
-        <button class="footer-admin-btn" id="open-admin-btn" type="button" data-i18n="footer_admin">🔐 Admin</button>
+        <a href="https://github.com/room316ster/ubonos" target="_blank" rel="noopener noreferrer">Website Repo</a>
+        <a href="https://room316ster.github.io/ubonos-repo/" target="_blank" rel="noopener noreferrer">APT Repository</a>
+        <a href="./ota.html">Legacy OTA</a>
       </div>
     </div>
   </footer>
 
-  <!-- Admin Login & Download Link Manager Modal -->
-  <div class="admin-modal hidden" id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
-    <div class="admin-dialog glass">
-      <div class="admin-header">
-        <div>
-          <span class="eyebrow">GITHUB PAGES CMS</span>
-          <h3 id="admin-modal-title" data-i18n="adm_title">ผู้ดูแลระบบ: จัดการลิงก์ดาวน์โหลด &amp; ตัวนับ</h3>
-        </div>
-        <button class="admin-close-btn" id="adm-close-btn" type="button" aria-label="Close">&times;</button>
-      </div>
-
-      <div id="admin-login-view">
-        <p class="admin-card-note" data-i18n="adm_login_note">หน้าเว็บนี้รันบน GitHub Pages เพื่อความปลอดภัยจึงไม่ฝังรหัสผ่านตายตัวไว้ในโค้ด — ให้ล็อกอินด้วย GitHub Personal Access Token (Fine-Grained: Contents Read/Write) เพื่ออัปเดตไฟล์ config.json ให้ผู้เยี่ยมชมทุกคนเห็นตรงกัน หรือเลือกโหมดทดสอบบนเครื่องนี้</p>
-        <div class="admin-form">
-          <label class="admin-field">
-            <span data-i18n="adm_repo_lbl">GitHub Repo (owner/repo)</span>
-            <input id="adm-repo" type="text" placeholder="room316ster/ubonos" autocomplete="off">
-          </label>
-          <label class="admin-field">
-            <span data-i18n="adm_path_lbl">พาธไฟล์ config.json ใน Repo</span>
-            <input id="adm-path" type="text" value="UBON-OS/website/config.json" autocomplete="off">
-          </label>
-          <label class="admin-field">
-            <span data-i18n="adm_token_lbl">GitHub Fine-Grained Token (เก็บในหน่วยความจำเท่านั้น)</span>
-            <input id="adm-token" type="password" placeholder="github_pat_..." autocomplete="off">
-          </label>
-          <div class="admin-actions">
-            <button class="btn btn-primary" id="adm-gh-login-btn" type="button" data-i18n="adm_btn_login">เข้าสู่ระบบด้วย GitHub Token</button>
-            <button class="btn btn-outline" id="adm-local-mode-btn" type="button" data-i18n="adm_btn_local_mode">แก้ไขแบบพรีวิวเฉพาะเครื่องนี้</button>
-          </div>
-        </div>
-      </div>
-
-      <div id="admin-editor-view" class="hidden">
-        <div class="admin-editor-bar">
-          <span class="ed-tag cyan" id="adm-mode-badge">Local Preview Mode</span>
-          <button class="btn btn-sm btn-outline" id="adm-logout-btn" type="button" data-i18n="adm_btn_logout">ออกจากระบบ</button>
-        </div>
-        <div class="admin-form">
-          <label class="admin-field">
-            <span data-i18n="adm_iso_url_lbl">ลิงก์ดาวน์โหลดหลัก (Primary ISO / Release URL)</span>
-            <input id="adm-iso-url" type="url" placeholder="https://github.com/.../UBON-OS-enterprise-1.1-amd64.iso">
-          </label>
-          <label class="admin-field">
-            <span data-i18n="adm_mirror_url_lbl">ลิงก์สำรอง Mirror (Google Drive / MediaFire / ว่างถ้าไม่มี)</span>
-            <input id="adm-mirror-url" type="url" placeholder="https://...">
-          </label>
-          <div class="admin-grid-2">
-            <label class="admin-field">
-              <span data-i18n="adm_iso_name_lbl">ชื่อไฟล์ ISO</span>
-              <input id="adm-iso-name" type="text" placeholder="UBON-OS-enterprise-1.1-amd64.iso">
-            </label>
-            <label class="admin-field">
-              <span data-i18n="adm_iso_ver_lbl">เวอร์ชันที่แสดง</span>
-              <input id="adm-iso-ver" type="text" placeholder="1.1 (Southern Isaan)">
-            </label>
-          </div>
-          <div class="admin-grid-2">
-            <label class="admin-field">
-              <span data-i18n="adm_iso_size_lbl">ขนาดไฟล์</span>
-              <input id="adm-iso-size" type="text" placeholder="2.70 GB">
-            </label>
-            <label class="admin-field">
-              <span data-i18n="adm_base_count_lbl">ยอดตั้งต้น / ชดเชยตัวนับ (+Offset)</span>
-              <input id="adm-base-count" type="number" min="0" step="1" value="0">
-            </label>
-          </div>
-          <div class="admin-grid-2">
-            <label class="admin-field">
-              <span data-i18n="adm_sha_lbl">SHA256 Checksum (ถ้ามี)</span>
-              <input id="adm-sha256" type="text" placeholder="optional sha256">
-            </label>
-            <label class="admin-field">
-              <span data-i18n="adm_ns_lbl">Counter Namespace</span>
-              <input id="adm-counter-ns" type="text" placeholder="ubon-os-southern-isaan">
-            </label>
-          </div>
-          <div class="admin-actions">
-            <button class="btn btn-primary" id="adm-save-github-btn" type="button" data-i18n="adm_btn_save_gh">บันทึกขึ้น GitHub (Global)</button>
-            <button class="btn btn-outline" id="adm-save-local-btn" type="button" data-i18n="adm_btn_save_local">บันทึกพรีวิวบนเครื่องนี้</button>
-            <button class="btn btn-outline" id="adm-export-json-btn" type="button" data-i18n="adm_btn_export">ดาวน์โหลด config.json</button>
-            <button class="btn btn-outline" id="adm-clear-local-btn" type="button" data-i18n="adm_btn_clear">ล้างพรีวิว</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="admin-status hidden" id="adm-status" role="status" aria-live="polite"></div>
-    </div>
-  </div>
-
-  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-close" id="lb-close" type="button" aria-label="Close">&times;</button>
     <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous">&#8249;</button>
-    <div class="lb-stage">
-      <img id="lightbox-img" src="./assets/install-01-welcome.jpg" alt="Installation Preview">
-      <div class="lightbox-caption" id="lightbox-caption"></div>
-    </div>
+    <figure class="lb-figure">
+      <img id="lb-img" src="" alt="">
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
     <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Next">&#8250;</button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./app.js?v=1.1.8"></script>
+
+  <script src="./app.js?v=2026.1"></script>
 </body>
 </html>
