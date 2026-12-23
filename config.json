@@ -3,9 +3,9 @@
   "mirror_url": "https://github.com/room316ster/ubonos-repo",
   "apt_repo_url": "https://room316ster.github.io/ubonos-repo",
   "iso_filename": "UbonOS-Pro-Custom-amd64.iso",
-  "iso_version": "2026 Pro — Lotus Edition",
-  "base_os": "Debian 13 Trixie • KDE Plasma 6.3.6",
-  "iso_size": "5.4 GB",
-  "sha256": "2df3b305fd686278c7a9101ce19eec04a100720471ffdb30e8796c8bcb487aac",
-  "updated_at": "2026-12-22"
+  "iso_version": "2026 Pro — Lotus Edition (v1.0.5)",
+  "base_os": "Debian 13 Trixie • KDE Plasma 6.3.6 • Rust Engine",
+  "iso_size": "6.1 GB",
+  "sha256": "d25e35b5b2bdc3519be048c83c6511ef43acde5f623f058127788afbefb9c60b",
+  "updated_at": "2026-12-23"
 }

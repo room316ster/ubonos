@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UBON OS Pro 2026 (Lotus Edition) — Linux เดสก์ท็อปภาษาไทย พร้อม LINE, Antigravity และชุดออฟฟิศ</title>
-  <meta name="description" content="UBON OS Pro 2026 (Lotus Edition) บนฐาน Debian 13 Trixie + KDE Plasma 6.3.6 พร้อม LINE, Antigravity IDE, ชุดออฟฟิศไทย TH Sarabun New 16pt, OCR ภาษาไทย, อ่านบัตรประชาชน, คีย์ลัด Windows 11 และระบบอัปเดต APT Repo">
-  <meta property="og:title" content="UBON OS Pro 2026 — Lotus Edition | Debian 13 Trixie + KDE Plasma 6">
-  <meta property="og:description" content="ระบบปฏิบัติการภาษาไทยที่คุ้นมือแบบ Windows 11 มาพร้อม LINE, Antigravity, LibreOffice/ONLYOFFICE/KrubOffice, OCR ไทย และอัปเดตผ่าน APT Repo ฟรี">
+  <title>UBON OS Pro 2026 (Lotus Edition) — Linux ภาษาไทย พร้อม LINE, Microsoft Office, VS Code และ Rust Engine</title>
+  <meta name="description" content="UBON OS Pro 2026 (v1.0.5) บนฐาน Debian 13 Trixie + KDE Plasma 6.3.6 พร้อม LINE, เปิดไฟล์ Microsoft Office (.docx/.xlsx/.pptx) ไม่เพี้ยน, VS Code, Antigravity IDE, Native Rust Engine, UEFI Secure Boot, ตัวจัดการไดรฟ์ C:/D: และ Repair Center">
+  <meta property="og:title" content="UBON OS Pro 2026 (v1.0.5) — Lotus Edition | LINE, Microsoft Office &amp; Rust Engine">
+  <meta property="og:description" content="Linux ภาษาไทยที่คุ้นมือแบบ Windows 11 มาพร้อม LINE หลายผู้ใช้, Microsoft Office (.docx/.xlsx/.pptx) ฟอนต์ไทยครบ, VS Code, Antigravity IDE, Rust Engine, UEFI Secure Boot และระบบอัปเดตอัตโนมัติ">
   <meta property="og:type" content="website">
   <meta property="og:image" content="./assets/desktop-hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=2026.2">
+  <link rel="stylesheet" href="./styles.css?v=2026.3">
 </head>
 <body>
   <div class="bg-glow" aria-hidden="true"></div>
@@ -37,6 +37,7 @@
       </button>
 
       <nav class="nav-links" id="nav-links">
+        <a href="#highlights" data-i18n="nav_highlights">จุดเด่นพิเศษ</a>
         <a href="#features" data-i18n="nav_features">ความสามารถ</a>
         <a href="#wallpapers" data-i18n="nav_wallpapers">วอลเปเปอร์</a>
         <a href="#compare" data-i18n="nav_compare">เทียบความต่าง</a>
@@ -61,27 +62,27 @@
         <div class="hero-content">
           <div class="release-pill">
             <span class="pulse-dot"></span>
-            <span data-i18n="hero_pill">UBON OS Pro 2026 — Lotus Edition • Debian 13 Trixie • KDE Plasma 6.3.6</span>
+            <span data-i18n="hero_pill">UBON OS Pro 2026 (v1.0.5) — Lotus Edition • Debian 13 Trixie • KDE Plasma 6.3.6</span>
           </div>
           <h1 data-i18n-html="hero_h1">Linux เดสก์ท็อปภาษาไทย<br><span class="grad-text">ครบจบ พร้อมทำงานทันที</span></h1>
           <p class="hero-lead" data-i18n="hero_lead">
-            ปรับแต่งบนฐาน Debian 13 Trixie ให้คุ้นมือแบบ Windows 11 มาพร้อม LINE, Antigravity IDE, ชุดออฟฟิศไทย TH Sarabun New 16pt, OCR ภาษาไทย, อ่านบัตรประชาชนสมาร์ทการ์ด และอัปเดตอัตโนมัติผ่าน APT Repository
+            ปรับแต่งบนฐาน Debian 13 Trixie ให้คุ้นมือแบบ Windows 11 มาพร้อม LINE หลายผู้ใช้, รองรับไฟล์ Microsoft Office (.docx/.xlsx/.pptx) ไม่เพี้ยน, VS Code &amp; Antigravity IDE, Native Rust Engine, บูต UEFI Secure Boot ได้ทันที, ตัวจัดการไดรฟ์ C:/D:, ศูนย์ซ่อมระบบ และอัปเดตอัตโนมัติผ่าน APT Repo
           </p>
 
           <div class="hero-ctas">
             <a class="btn btn-primary btn-lg" href="#download">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="hero_btn_dl">ดาวน์โหลด ISO (5.4 GB)</span>
+              <span id="hero-dl-btn-text" data-i18n="hero_btn_dl">ดาวน์โหลด ISO (6.1 GB)</span>
             </a>
             <a class="btn btn-outline btn-lg" href="#apt-repo" data-i18n="hero_btn_apt">คลังอัปเดต APT</a>
             <a class="btn btn-ghost btn-lg" href="#install-gallery" data-i18n="hero_btn_guide">ดูขั้นตอนติดตั้ง</a>
           </div>
 
           <div class="hero-stats">
-            <div class="stat-pill"><strong>5.4 GB</strong><span>Hybrid ISO</span></div>
-            <div class="stat-pill"><strong>UEFI + BIOS</strong><span data-i18n="stat_boot">บูตได้ทุกเครื่อง</span></div>
-            <div class="stat-pill"><strong>LINE + IDE</strong><span data-i18n="stat_apps">พร้อมใช้งานทันที</span></div>
-            <div class="stat-pill"><strong>APT OTA</strong><span data-i18n="stat_ota">อัปเดตอัตโนมัติ</span></div>
+            <div class="stat-pill"><strong id="hero-stat-size">6.1 GB</strong><span>Hybrid ISO</span></div>
+            <div class="stat-pill"><strong>Secure Boot</strong><span data-i18n="stat_boot">UEFI + Legacy BIOS</span></div>
+            <div class="stat-pill"><strong>LINE + Office</strong><span data-i18n="stat_apps">พร้อมใช้งานทันที</span></div>
+            <div class="stat-pill"><strong>Rust + APT</strong><span data-i18n="stat_ota">เร็ว ลื่น อัปเดตอัตโนมัติ</span></div>
           </div>
         </div>
 
@@ -107,6 +108,75 @@
       </div>
     </section>
 
+    <!-- Special Highlights Spotlight -->
+    <section class="section section-alt" id="highlights">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-i18n="hl_eyebrow">SPECIAL HIGHLIGHTS • v1.0.5</span>
+          <h2 data-i18n="hl_title">จุดเด่นพิเศษ: ใช้ LINE, Microsoft Office และเครื่องมือยุคใหม่ได้เต็มที่</h2>
+          <p data-i18n="hl_sub">ออกแบบมาเพื่อลดกำแพงการย้ายจาก Windows มา Linux ทั้งงานแชท งานเอกสารราชการ เขียนโค้ด และความปลอดภัย</p>
+        </div>
+
+        <div class="spotlight-grid">
+          <article class="spotlight-card">
+            <div class="spot-head">
+              <div class="feat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+              <span class="spot-badge line" data-i18n="spot1_badge">LINE Desktop</span>
+            </div>
+            <h3 data-i18n="spot1_t">แชท LINE บน Linux ได้เหมือน Windows</h3>
+            <p data-i18n="spot1_d">ติดตั้งสภาพแวดล้อม Wine Staging ที่ปรับแต่งฟอนต์ไทยและอิโมจิมาแล้ว เปิดใช้งานได้ทันทีหลังลงเครื่อง</p>
+            <ul class="spot-list">
+              <li data-i18n="spot1_l1">รองรับหลายผู้ใช้แบบสะอาด (Auto-Profile) ไม่มีแชทหรือล็อกอินของเครื่องต้นฉบับติดไป</li>
+              <li data-i18n="spot1_l2">พิมพ์ภาษาไทย วางสระ-วรรณยุกต์ และรับส่งรูปภาพ/ไฟล์เอกสารได้ครบถ้วน</li>
+              <li data-i18n="spot1_l3">แจ้งเตือนข้อความผ่าน KDE Notification และจัดการอัปเดตได้ผ่าน ubonos-line-helper</li>
+            </ul>
+          </article>
+
+          <article class="spotlight-card">
+            <div class="spot-head">
+              <div class="feat-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+              <span class="spot-badge office" data-i18n="spot2_badge">Microsoft Office</span>
+            </div>
+            <h3 data-i18n="spot2_t">รองรับไฟล์ Microsoft Office (.docx/.xlsx/.pptx) ไม่เพี้ยน</h3>
+            <p data-i18n="spot2_d">เปิด-แก้ไข-บันทึกส่งต่อให้ผู้ใช้ Windows ได้มั่นใจ ด้วย 3 ชุดออฟฟิศและการจับคู่ฟอนต์ไทยมาตรฐาน</p>
+            <ul class="spot-list">
+              <li data-i18n="spot2_l1">รวม ONLYOFFICE (หน้าตาและการจัดหน้าตรง MS Office), LibreOffice และ KrubOffice พร้อมแม่แบบ Create New</li>
+              <li data-i18n="spot2_l2">จับคู่ฟอนต์ Windows (Angsana/Cordia/Tahoma) → TH Sarabun New 16pt และ Noto Sans Thai อัตโนมัติ</li>
+              <li data-i18n="spot2_l3">ตั้งค่าตัดคำไทย (hyphen-th/mythes-th), แป้นเกษมณี &amp; ปัตตะโชติ และใช้งาน Microsoft 365 Web ได้ทันที</li>
+            </ul>
+          </article>
+
+          <article class="spotlight-card">
+            <div class="spot-head">
+              <div class="feat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <span class="spot-badge rust" data-i18n="spot3_badge">Dev + Rust Engine</span>
+            </div>
+            <h3 data-i18n="spot3_t">เครื่องมือสายพัฒนา + Native Rust Engine + โหลดไฟล์แรง</h3>
+            <p data-i18n="spot3_d">เร็ว ปลอดภัย และทันสมัย ตั้งแต่เขียนโค้ด ตรวจสุขภาพเครื่อง ไปจนถึงดาวน์โหลดไฟล์และวิดีโอ</p>
+            <ul class="spot-list">
+              <li data-i18n="spot3_l1">มาพร้อม VS Code (Official Microsoft APT Repo) และ Google Antigravity IDE / Antigravity (New)</li>
+              <li data-i18n="spot3_l2">Native Rust ไร้ unsafe (ubon-syshealth, ubon-disk-scan) + 7 Rust CLI (eza, btm, dust, rg, bat, fd, zoxide)</li>
+              <li data-i18n="spot3_l3">ติดตั้ง Mister Download Manager + yt-dlp พร้อมตัวแจ้งเตือนอัปเดตอัตโนมัติ (APT, VS Code, Flatpak, GitHub)</li>
+            </ul>
+          </article>
+
+          <article class="spotlight-card">
+            <div class="spot-head">
+              <div class="feat-icon pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <span class="spot-badge boot" data-i18n="spot4_badge">Secure Boot &amp; C:/D:</span>
+            </div>
+            <h3 data-i18n="spot4_t">บูตได้แม้เปิด Secure Boot • แยกไดรฟ์ C:/D: • ซ่อมระบบเองได้</h3>
+            <p data-i18n="spot4_d">ออกแบบให้ติดตั้งง่ายสำหรับมือใหม่และเสถียรเมื่อนำไปใช้งานจริงบนคอมพิวเตอร์หลายรุ่น</p>
+            <ul class="spot-list">
+              <li data-i18n="spot4_l1">รองรับ UEFI Secure Boot (Microsoft-signed Shim + Signed GRUB) และ Legacy BIOS ใน ISO เดียว</li>
+              <li data-i18n="spot4_l2">ตัวช่วยเลือกดิสก์ติดตั้งภาษาไทยเข้าใจง่าย: ลง OS ดิสก์แรก และจัดอีกก้อนเป็นไดรฟ์ D: เก็บข้อมูลเหมือน Windows</li>
+              <li data-i18n="spot4_l3">มี UBON OS Repair Center (ubon-repair) + Timeshift สำรองก่อนอัปเกรด ช่วยกู้คืนและซ่อมระบบในคลิกเดียว</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Core Highlights & Apps -->
     <section class="section" id="features">
       <div class="container">
@@ -119,20 +189,20 @@
         <div class="features-grid">
           <article class="feature-card">
             <div class="feat-icon pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-            <h3 data-i18n="f1_t">LINE &amp; แอปทำงานครบ</h3>
-            <p data-i18n="f1_d">รองรับ LINE หลายผู้ใช้ (Wine 11.23 staging แบบสะอาด), Antigravity IDE &amp; New, Google Chrome และ VLC พร้อมใช้งานทันทีหลังติดตั้ง</p>
+            <h3 data-i18n="f1_t">LINE, VS Code &amp; แอปทำงานครบ</h3>
+            <p data-i18n="f1_d">รวม LINE หลายผู้ใช้, VS Code, Antigravity IDE &amp; New, Google Chrome, VLC และ Mister Download Manager + yt-dlp พร้อมใช้ทันที</p>
           </article>
 
           <article class="feature-card">
             <div class="feat-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-            <h3 data-i18n="f2_t">ชุดเอกสารไทย &amp; ราชการ</h3>
-            <p data-i18n="f2_d">LibreOffice ตั้งค่า Thai CTL + ฟอนต์ TH Sarabun New 16pt + บันทึกเป็น .docx/.xlsx/.pptx พร้อม ONLYOFFICE, KrubOffice และแม่แบบ Create New</p>
+            <h3 data-i18n="f2_t">Microsoft Office &amp; เอกสารราชการ</h3>
+            <p data-i18n="f2_d">ONLYOFFICE, LibreOffice (Thai CTL + hyphen-th + TH Sarabun New 16pt + .docx/.xlsx/.pptx), KrubOffice และจับคู่ฟอนต์ Windows อัตโนมัติ</p>
           </article>
 
           <article class="feature-card">
             <div class="feat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></div>
             <h3 data-i18n="f3_t">คลิกขวาอัจฉริยะ (Smart Menu)</h3>
-            <p data-i18n="f3_d">แปลงไฟล์ Office เป็น PDF ทันที, ย่อ/แปลงรูป JPG/PNG/WebP, OCR ภาษาไทยจากภาพ &amp; PDF, เซ็นชื่อ PDF ด้วย Xournal++ และ Recycle Bin ล้างขยะแท้</p>
+            <p data-i18n="f3_d">แปลง Office เป็น PDF ทันที, ย่อ/แปลงรูป JPG/PNG/WebP, OCR ภาษาไทยจากภาพ &amp; PDF, เซ็นชื่อ PDF ด้วย Xournal++ และ Recycle Bin ล้างขยะแท้</p>
           </article>
 
           <article class="feature-card">
@@ -143,26 +213,26 @@
 
           <article class="feature-card">
             <div class="feat-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-            <h3 data-i18n="f5_t">คุ้นมือแบบ Windows 11 &amp; Dual-Boot</h3>
-            <p data-i18n="f5_d">สลับภาษาด้วยปุ่ม ` , คีย์ลัด Win+E, Win+V, Win+Shift+S, Ctrl+Shift+Esc รองรับอ่าน-เขียน NTFS, แชร์ไฟล์ Windows SMB และ KDE Connect</p>
+            <h3 data-i18n="f5_t">Windows 11 Feel &amp; ไดรฟ์ C:/D:</h3>
+            <p data-i18n="f5_d">สลับภาษาปุ่ม ` , คีย์ลัด Win+E/V/Shift+S/Ctrl+Shift+Esc, รองรับ NTFS/SMB, KDE Connect และตัวช่วยจัดการฮาร์ดดิสก์ 2 ก้อน (C:/D:)</p>
           </article>
 
           <article class="feature-card">
             <div class="feat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-            <h3 data-i18n="f6_t">บูตไว ลื่น กันค้าง</h3>
-            <p data-i18n="f6_d">ปรับ non-blocking boot, จูน ZRAM (swappiness=150) พร้อม earlyoom กันเครื่องค้าง, เร่งวิดีโอฮาร์ดแวร์ Intel VA-API และ TLP ประหยัดแบตเตอรี่</p>
+            <h3 data-i18n="f6_t">แรง ลื่น จูนระดับเคอร์เนล + Rust</h3>
+            <p data-i18n="f6_d">TCP BBR, smart I/O scheduler (bfq/mq-deadline/none), ZRAM + earlyoom, irqbalance, systemd-resolved, Intel VA-API และเครื่องมือ Rust</p>
           </article>
 
           <article class="feature-card">
             <div class="feat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <h3 data-i18n="f7_t">ปลอดภัย &amp; กู้คืนง่าย</h3>
-            <p data-i18n="f7_d">มี Timeshift สร้างจุดย้อนคืนอัตโนมัติก่อน apt upgrade, ClamAV อัปเดตฐานข้อมูลไวรัสอัตโนมัติ และกฎ Polkit สมดุลสำหรับ Discover/Flatpak</p>
+            <h3 data-i18n="f7_t">Repair Center &amp; กู้คืนง่าย</h3>
+            <p data-i18n="f7_d">มีศูนย์ซ่อมระบบ UBON OS Repair Center (ubon-repair), Timeshift สำรองก่อน apt upgrade, ClamAV แบบตั้งเวลา และกฎ Polkit ที่สมดุล</p>
           </article>
 
           <article class="feature-card">
             <div class="feat-icon magenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
-            <h3 data-i18n="f8_t">อัปเดตอัตโนมัติผ่าน APT Repo</h3>
-            <p data-i18n="f8_d">ฝังคลังอัปเดตอย่างเป็นทางการ (Ed25519 Signed) เครื่องที่ลงไปแล้วสามารถรับแพ็กเกจใหม่ผ่าน Discover, ubon-update หรือ apt upgrade ได้ทันที</p>
+            <h3 data-i18n="f8_t">APT Repo &amp; แจ้งเตือนอัปเดตอัตโนมัติ</h3>
+            <p data-i18n="f8_d">ฝังคลังอัปเดต Ed25519 Signed + ubon-update-checker ตรวจอัปเดต APT, VS Code, Flatpak และ Mister Download Manager ให้อัตโนมัติ</p>
           </article>
         </div>
       </div>
@@ -232,7 +302,7 @@
                 <td>ต้องมี License</td>
               </tr>
               <tr>
-                <td data-i18n="cmp_r2">LINE + Antigravity + Chrome</td>
+                <td data-i18n="cmp_r2">LINE + Microsoft Office (ONLYOFFICE/LibreOffice) + VS Code + Antigravity</td>
                 <td class="highlight"><span class="yes">ติดตั้งมาพร้อมใช้งาน</span></td>
                 <td>ต้องติดตั้งเองทั้งหมด</td>
                 <td>ต้องติดตั้งเองทั้งหมด</td>
@@ -266,6 +336,18 @@
                 <td class="highlight"><span class="yes">มีทั้งคู่</span></td>
                 <td>ต้องตั้ง Timeshift เอง</td>
                 <td>System Restore / WU</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r8">UEFI Secure Boot + ตัวช่วยแยกไดรฟ์ C:/D:</td>
+                <td class="highlight"><span class="yes">รองรับในตัว</span></td>
+                <td>ต้องแบ่งพาร์ทิชันเอง</td>
+                <td>รองรับในตัว</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r9">UBON OS Repair Center + Native Rust Engine</td>
+                <td class="highlight"><span class="yes">มีในตัว (เร็ว กิน RAM ต่ำ)</span></td>
+                <td>ไม่มี</td>
+                <td>ต้องลงเครื่องมือเพิ่ม</td>
               </tr>
             </tbody>
           </table>
@@ -321,8 +403,8 @@
           <h3 data-i18n="usb_title">คำแนะนำการเขียนลงแฟลชไดรฟ์ (8 GB ขึ้นไป)</h3>
           <div class="tips-row">
             <div class="tip-box"><strong>Ventoy</strong><p data-i18n="tip_ventoy">แนะนำที่สุด — คัดลอกไฟล์ ISO วางลงแฟลชไดรฟ์แล้วบูตได้ทันที</p></div>
-            <div class="tip-box"><strong>Rufus (Windows)</strong><p data-i18n="tip_rufus">เลือกโหมด <code>DD Image</code> เพราะไฟล์ระบบใหญ่กว่า 4 GB (ISO-9660 Level 3)</p></div>
-            <div class="tip-box"><strong>Secure Boot / Dual-Boot</strong><p data-i18n="tip_sb">ปิด Secure Boot และปิด Fast Startup ใน Windows ชั่วคราวก่อนบูตติดตั้ง</p></div>
+            <div class="tip-box"><strong>Rufus (Windows)</strong><p data-i18n="tip_rufus">เลือกโหมด <code>DD Image</code> เพราะไฟล์ระบบใหญ่กว่า 4 GB (ขนาด ~6.1 GB, ISO-9660 Level 3)</p></div>
+            <div class="tip-box"><strong data-i18n="tip_sb_title">Secure Boot &amp; Dual-Boot</strong><p data-i18n="tip_sb">รองรับ UEFI Secure Boot ในตัว (Microsoft-signed) บูตได้ทันทีไม่ต้องปิด Secure Boot — หากติดตั้งคู่ Windows แนะนำปิด Fast Startup ก่อน</p></div>
           </div>
         </div>
       </div>
@@ -342,12 +424,12 @@
             <img src="./assets/lotus-logo-256.png" alt="UBON OS Logo" class="dl-logo" width="84" height="84">
             <div>
               <h3 id="dl-filename">UbonOS-Pro-Custom-amd64.iso</h3>
-              <p class="dl-meta" id="dl-meta">2026 Pro — Lotus Edition • Debian 13 Trixie • KDE Plasma 6.3.6</p>
+              <p class="dl-meta" id="dl-meta">2026 Pro — Lotus Edition (v1.0.5) • Debian 13 Trixie • KDE Plasma 6.3.6 • Rust Engine</p>
               <div class="dl-tags">
-                <span id="dl-size">5.4 GB</span>
+                <span id="dl-size">6.1 GB</span>
                 <span>amd64 (64-bit)</span>
-                <span>UEFI + Legacy BIOS</span>
-                <span id="dl-date">อัปเดต 2026-12-22</span>
+                <span>UEFI Secure Boot + BIOS</span>
+                <span id="dl-date">อัปเดต 2026-12-23</span>
               </div>
             </div>
           </div>
@@ -357,7 +439,7 @@
           </div>
           <div class="sha-bar">
             <span class="sha-label">SHA256:</span>
-            <code id="dl-sha">2df3b305fd686278c7a9101ce19eec04a100720471ffdb30e8796c8bcb487aac</code>
+            <code id="dl-sha">d25e35b5b2bdc3519be048c83c6511ef43acde5f623f058127788afbefb9c60b</code>
             <button class="copy-btn" type="button" data-copy-target="dl-sha" data-i18n="copy_btn">คัดลอก</button>
           </div>
         </div>
@@ -373,7 +455,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.02 3.56 7.39 8.37 8.03.33.07.77.22.88.5.1.26.07.66.03.92l-.14.86c-.04.26-.2 1.02.89.56 1.09-.46 5.88-3.46 8.02-5.93C21.39 14.58 22 12.95 22 11.13 22 6.64 17.52 3 12 3zm-4.1 10.6H5.75a.55.55 0 0 1-.55-.55V8.9a.55.55 0 1 1 1.1 0v3.6h1.6a.55.55 0 1 1 0 1.1zm1.88-.55a.55.55 0 1 1-1.1 0V8.9a.55.55 0 1 1 1.1 0v4.15zm4.45 0a.55.55 0 0 1-.99.33l-2.06-2.81v2.48a.55.55 0 1 1-1.1 0V8.9a.55.55 0 0 1 .99-.33l2.06 2.81V8.9a.55.55 0 1 1 1.1 0v4.15zm3.72-2.6a.55.55 0 1 1 0 1.1H16.2v.95h1.75a.55.55 0 1 1 0 1.1h-2.3a.55.55 0 0 1-.55-.55V8.9c0-.3.25-.55.55-.55h2.3a.55.55 0 1 1 0 1.1H16.2v1.0h1.75z"/></svg>
               <span>LINE</span>
             </a>
-            <a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F&amp;text=UBON%20OS%20Pro%202026%20%E2%80%94%20Linux%20%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2%20%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%20LINE%20%E0%B9%81%E0%B8%A5%E0%B8%B0%20Antigravity" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
+            <a class="share-btn x" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Froom316ster.github.io%2Fubonos%2F&amp;text=UBON%20OS%20Pro%202026%20%E2%80%94%20Linux%20%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2%20%E0%B8%9E%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A1%20LINE%2C%20Microsoft%20Office%2C%20VS%20Code%20%E0%B9%81%E0%B8%A5%E0%B8%B0%20Rust%20Engine" target="_blank" rel="noopener noreferrer" aria-label="Share on X">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
               <span>X</span>
             </a>
@@ -407,14 +489,16 @@
           <div class="apt-badges">
             <span class="badge">Ed25519 Signed</span>
             <span class="badge">Debian 13 Trixie</span>
-            <span class="badge">ubonos-core</span>
-            <span class="badge">ubonos-desktop-tools</span>
+            <span class="badge">ubonos-core v1.0.5</span>
+            <span class="badge">ubonos-desktop-tools v1.0.5</span>
+            <span class="badge">ubonos-rust-tools v1.0.0</span>
             <span class="badge">ubonos-line-helper</span>
+            <span class="badge">misterdownloadmanager</span>
           </div>
           <div class="code-box">
             <pre id="apt-cmd">curl -fsSL https://room316ster.github.io/ubonos-repo/ubonos.gpg | sudo tee /etc/apt/keyrings/ubonos.gpg &gt;/dev/null
 curl -fsSL https://room316ster.github.io/ubonos-repo/ubonos.sources | sudo tee /etc/apt/sources.list.d/ubonos.sources &gt;/dev/null
-sudo apt update &amp;&amp; sudo apt install -y ubonos-core ubonos-desktop-tools ubonos-line-helper</pre>
+sudo apt update &amp;&amp; sudo apt install -y ubonos-core ubonos-desktop-tools ubonos-rust-tools ubonos-line-helper</pre>
             <button class="copy-btn code-copy" type="button" data-copy-target="apt-cmd" data-i18n="copy_btn">คัดลอก</button>
           </div>
           <p class="apt-note">
@@ -468,16 +552,16 @@ sudo apt update &amp;&amp; sudo apt install -y ubonos-core ubonos-desktop-tools 
 
         <div class="faq-list">
           <details open>
-            <summary data-i18n="faq_q1">สามารถติดตั้งคู่กับ Windows 10 / 11 (Dual-Boot) ได้ไหม?</summary>
-            <p data-i18n="faq_a1">ได้ครับ ในตัวติดตั้ง Calamares เลือก Install alongside หรือแบ่งพาร์ทิชันเองได้ แนะนำให้ปิด Fast Startup (และ BitLocker) ใน Windows ก่อนเริ่มติดตั้ง และหากนาฬิกาคลาดเคลื่อนให้รัน sudo timedatectl set-local-rtc 1</p>
+            <summary data-i18n="faq_q1">สามารถติดตั้งคู่กับ Windows 10 / 11 (Dual-Boot) และเปิด Secure Boot ไว้ได้ไหม?</summary>
+            <p data-i18n="faq_a1">ได้ครับ ไฟล์ ISO รองรับ UEFI Secure Boot (Microsoft-signed Shim) บูตได้ทันทีโดยไม่ต้องปิด Secure Boot ในตัวติดตั้ง Calamares เลือก Install alongside หรือแบ่งพาร์ทิชันเองได้ แนะนำให้ปิด Fast Startup (และ BitLocker) ใน Windows ก่อนเริ่มติดตั้ง</p>
           </details>
           <details>
             <summary data-i18n="faq_q2">ทำไมเขียนแฟลชไดรฟ์ด้วย Rufus แบบ ISO ปกติแล้วไม่ได้?</summary>
-            <p data-i18n="faq_a2">เพราะไฟล์ filesystem.squashfs มีขนาด 5.3 GB (เกินขีดจำกัด 4 GB ของ FAT32) ให้ใช้ Ventoy (แนะนำที่สุด) หรือเลือกโหมด DD Image ใน Rufus ครับ</p>
+            <p data-i18n="faq_a2">เพราะไฟล์ ISO มีขนาดประมาณ 6.1 GB (เกินขีดจำกัด 4 GB ของ FAT32) แนะนำให้ใช้ Ventoy หรือเลือกโหมด DD Image ใน Rufus หรือใช้โปรแกรม ubon-usb-writer / คำสั่ง dd ครับ</p>
           </details>
           <details>
             <summary data-i18n="faq_q3">ถ้ามีการอัปเดต UBON OS ใหม่ เครื่องที่ลงไปแล้วต้องลง ISO ใหม่ไหม?</summary>
-            <p data-i18n="faq_a3">ไม่ต้องครับ ระบบฝังคลังอัปเดต APT Repo บน GitHub Pages มาให้แล้ว เพียงกดอัปเดตใน Discover, แอป ubon-update หรือ sudo apt upgrade ก็จะได้อัปเดตล่าสุดทันที</p>
+            <p data-i18n="faq_a3">ไม่ต้องครับ ระบบฝังคลังอัปเดต APT Repo และตัวแจ้งเตือน ubon-update-checker มาให้แล้ว คอยแจ้งอัปเดตทั้ง APT, VS Code, Flatpak และ Mister Download Manager กดอัปเดตผ่าน Discover หรือ sudo apt full-upgrade ได้ทันที</p>
           </details>
           <details>
             <summary data-i18n="faq_q4">เปิด LINE ครั้งแรกบนเครื่องใหม่ต้องรอนานไหม?</summary>
@@ -490,6 +574,14 @@ sudo apt update &amp;&amp; sudo apt install -y ubonos-core ubonos-desktop-tools 
           <details>
             <summary data-i18n="faq_q6">ใช้งานฟรีจริงหรือมีค่าใช้จ่ายแอบแฝงไหม?</summary>
             <p data-i18n="faq_a6">ฟรี 100% ครับ ไม่มีค่าลิขสิทธิ์ สามารถนำไปใช้งานส่วนตัว สำนักงาน หรือการศึกษาได้อย่างอิสระ</p>
+          </details>
+          <details>
+            <summary data-i18n="faq_q7">เปิดและแก้ไขไฟล์ Microsoft Office (.docx, .xlsx, .pptx) จาก Windows ได้ไหม?</summary>
+            <p data-i18n="faq_a7">ได้ครับ UBON OS Pro รวมทั้ง ONLYOFFICE (การจัดหน้าใกล้เคียง Microsoft Office สูงมาก), LibreOffice ที่ตั้งค่า Thai CTL + TH Sarabun New 16pt + บันทึกเป็น .docx/.xlsx/.pptx เป็นค่าเริ่มต้น และ KrubOffice พร้อมจับคู่ฟอนต์ไทย Windows (Angsana/Cordia/Tahoma) และรองรับ Microsoft 365 ผ่านเว็บ</p>
+          </details>
+          <details>
+            <summary data-i18n="faq_q8">ถ้าคอมพิวเตอร์มีฮาร์ดดิสก์ 2 ก้อน แยกลง OS ก้อนแรกและเก็บข้อมูลก้อนสองเหมือน Drive C:/D: ได้ไหม?</summary>
+            <p data-i18n="faq_a8">ได้ครับ ตอนติดตั้งครั้งแรกจะมีตัวช่วยภาษาไทยเข้าใจง่าย (ubon-install-wizard) ตรวจจำนวนฮาร์ดดิสก์ให้เลือกก้อนลง OS และก้อนเก็บข้อมูล และหลังติดตั้งยังจัดการ/เมานท์ไดรฟ์ข้อมูลเพิ่มได้ผ่านแอป ubon-drive-manager ครับ</p>
           </details>
         </div>
       </div>
@@ -527,6 +619,6 @@ sudo apt update &amp;&amp; sudo apt install -y ubonos-core ubonos-desktop-tools 
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./app.js?v=2026.2"></script>
+  <script src="./app.js?v=2026.3"></script>
 </body>
 </html>
