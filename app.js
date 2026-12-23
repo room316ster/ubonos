@@ -1,511 +1,1234 @@
-(() => {
-  const I18N = {
+(function () {
+  "use strict";
+
+  var TRANSLATIONS = {
     th: {
-      nav_highlights: "จุดเด่นพิเศษ",
-      nav_features: "ความสามารถ",
-      nav_wallpapers: "วอลเปเปอร์",
+      nav_preview: "ทดลองหน้าจอ",
+      nav_gallery: "ภาพติดตั้งจริง",
+      nav_features: "ความสามารถหลัก",
+      nav_editions: "การใช้งานจริง",
       nav_compare: "เทียบความต่าง",
-      nav_install: "การติดตั้ง",
-      nav_download: "ดาวน์โหลด",
-      nav_ota: "อัปเดต APT",
+      nav_download: "ดาวน์โหลด & ติดตั้ง",
       nav_support: "สนับสนุน",
       nav_faq: "FAQ",
       nav_cta: "ดาวน์โหลด ISO",
-      hero_pill: "UBON OS Pro 2026 (v1.0.5) — Lotus Edition • Debian 13 Trixie • KDE Plasma 6.3.6",
-      hero_h1: 'Linux เดสก์ท็อปภาษาไทย<br><span class="grad-text">ครบจบ พร้อมทำงานทันที</span>',
-      hero_lead: "ปรับแต่งบนฐาน Debian 13 Trixie ให้คุ้นมือแบบ Windows 11 มาพร้อม LINE หลายผู้ใช้, รองรับไฟล์ Microsoft Office (.docx/.xlsx/.pptx) ไม่เพี้ยน, VS Code & Antigravity IDE, Native Rust Engine, บูต UEFI Secure Boot ได้ทันที, ตัวจัดการไดรฟ์ C:/D:, ศูนย์ซ่อมระบบ และอัปเดตอัตโนมัติผ่าน APT Repo",
-      hero_btn_dl: "ดาวน์โหลด ISO (6.1 GB)",
-      hero_btn_apt: "คลังอัปเดต APT",
-      hero_btn_guide: "ดูขั้นตอนติดตั้ง",
-      stat_boot: "UEFI + Legacy BIOS",
-      stat_apps: "พร้อมใช้งานทันที",
-      stat_ota: "เร็ว ลื่น อัปเดตอัตโนมัติ",
-      zoom_hint: "คลิกเพื่อขยายเต็มจอ",
-      tab_desktop: "หน้าจอเดสก์ท็อปจริง",
-      tab_sunset: "City Sunset Lotus",
-      tab_dusk: "Lotus Temple Dusk",
-      tab_glass: "Resonance Glass",
-      hl_eyebrow: "SPECIAL HIGHLIGHTS • v1.0.5",
-      hl_title: "จุดเด่นพิเศษ: ใช้ LINE, Microsoft Office และเครื่องมือยุคใหม่ได้เต็มที่",
-      hl_sub: "ออกแบบมาเพื่อลดกำแพงการย้ายจาก Windows มา Linux ทั้งงานแชท งานเอกสารราชการ เขียนโค้ด และความปลอดภัย",
-      spot1_badge: "LINE Desktop",
-      spot1_t: "แชท LINE บน Linux ได้เหมือน Windows",
-      spot1_d: "ติดตั้งสภาพแวดล้อม Wine Staging ที่ปรับแต่งฟอนต์ไทยและอิโมจิมาแล้ว เปิดใช้งานได้ทันทีหลังลงเครื่อง",
-      spot1_l1: "รองรับหลายผู้ใช้แบบสะอาด (Auto-Profile) ไม่มีแชทหรือล็อกอินของเครื่องต้นฉบับติดไป",
-      spot1_l2: "พิมพ์ภาษาไทย วางสระ-วรรณยุกต์ และรับส่งรูปภาพ/ไฟล์เอกสารได้ครบถ้วน",
-      spot1_l3: "แจ้งเตือนข้อความผ่าน KDE Notification และจัดการอัปเดตได้ผ่าน ubonos-line-helper",
-      spot2_badge: "Microsoft Office",
-      spot2_t: "รองรับไฟล์ Microsoft Office (.docx/.xlsx/.pptx) ไม่เพี้ยน",
-      spot2_d: "เปิด-แก้ไข-บันทึกส่งต่อให้ผู้ใช้ Windows ได้มั่นใจ ด้วย 3 ชุดออฟฟิศและการจับคู่ฟอนต์ไทยมาตรฐาน",
-      spot2_l1: "รวม ONLYOFFICE (หน้าตาและการจัดหน้าตรง MS Office), LibreOffice และ KrubOffice พร้อมแม่แบบ Create New",
-      spot2_l2: "จับคู่ฟอนต์ Windows (Angsana/Cordia/Tahoma) → TH Sarabun New 16pt และ Noto Sans Thai อัตโนมัติ",
-      spot2_l3: "ตั้งค่าตัดคำไทย (hyphen-th/mythes-th), แป้นเกษมณี & ปัตตะโชติ และใช้งาน Microsoft 365 Web ได้ทันที",
-      spot3_badge: "Dev + Rust Engine",
-      spot3_t: "เครื่องมือสายพัฒนา + Native Rust Engine + โหลดไฟล์แรง",
-      spot3_d: "เร็ว ปลอดภัย และทันสมัย ตั้งแต่เขียนโค้ด ตรวจสุขภาพเครื่อง ไปจนถึงดาวน์โหลดไฟล์และวิดีโอ",
-      spot3_l1: "มาพร้อม VS Code (Official Microsoft APT Repo) และ Google Antigravity IDE / Antigravity (New)",
-      spot3_l2: "Native Rust ไร้ unsafe (ubon-syshealth, ubon-disk-scan) + 7 Rust CLI (eza, btm, dust, rg, bat, fd, zoxide)",
-      spot3_l3: "ติดตั้ง Mister Download Manager + yt-dlp พร้อมตัวแจ้งเตือนอัปเดตอัตโนมัติ (APT, VS Code, Flatpak, GitHub)",
-      spot4_badge: "Secure Boot & C:/D:",
-      spot4_t: "บูตได้แม้เปิด Secure Boot • แยกไดรฟ์ C:/D: • ซ่อมระบบเองได้",
-      spot4_d: "ออกแบบให้ติดตั้งง่ายสำหรับมือใหม่และเสถียรเมื่อนำไปใช้งานจริงบนคอมพิวเตอร์หลายรุ่น",
-      spot4_l1: "รองรับ UEFI Secure Boot (Microsoft-signed Shim + Signed GRUB) และ Legacy BIOS ใน ISO เดียว",
-      spot4_l2: "ตัวช่วยเลือกดิสก์ติดตั้งภาษาไทยเข้าใจง่าย: ลง OS ดิสก์แรก และจัดอีกก้อนเป็นไดรฟ์ D: เก็บข้อมูลเหมือน Windows",
-      spot4_l3: "มี UBON OS Repair Center (ubon-repair) + Timeshift สำรองก่อนอัปเกรด ช่วยกู้คืนและซ่อมระบบในคลิกเดียว",
-      feat_eyebrow: "FEATURES & BUNDLED APPS",
-      feat_title: "ทุกเครื่องมือที่คนทำงานไทยต้องการ อยู่ในระบบเดียว",
-      feat_sub: "ติดตั้งเสร็จใช้งานได้ทันที ไม่ต้องไล่หาโปรแกรมพื้นฐาน ฟอนต์ไทย หรือสคริปต์ปรับแต่งเอง",
-      f1_t: "LINE, VS Code & แอปทำงานครบ",
-      f1_d: "รวม LINE หลายผู้ใช้, VS Code, Antigravity IDE & New, Google Chrome, VLC และ Mister Download Manager + yt-dlp พร้อมใช้ทันที",
-      f2_t: "Microsoft Office & เอกสารราชการ",
-      f2_d: "ONLYOFFICE, LibreOffice (Thai CTL + hyphen-th + TH Sarabun New 16pt + .docx/.xlsx/.pptx), KrubOffice และจับคู่ฟอนต์ Windows อัตโนมัติ",
-      f3_t: "คลิกขวาอัจฉริยะ (Smart Menu)",
-      f3_d: "แปลง Office เป็น PDF ทันที, ย่อ/แปลงรูป JPG/PNG/WebP, OCR ภาษาไทยจากภาพ & PDF, เซ็นชื่อ PDF ด้วย Xournal++ และ Recycle Bin ล้างขยะแท้",
-      f4_t: "อ่านบัตรประชาชนสมาร์ทการ์ด",
-      f4_d: "แอปอ่านบัตรประชาชนไทย (PyQt6 + PC/SC) แสดงรูปถ่ายและข้อมูลครบถ้วน คัดลอกข้อความหรือส่งออกเป็น JSON / TXT ได้ในคลิกเดียว",
-      f5_t: "Windows 11 Feel & ไดรฟ์ C:/D:",
-      f5_d: "สลับภาษาปุ่ม ` , คีย์ลัด Win+E/V/Shift+S/Ctrl+Shift+Esc, รองรับ NTFS/SMB, KDE Connect และตัวช่วยจัดการฮาร์ดดิสก์ 2 ก้อน (C:/D:)",
-      f6_t: "แรง ลื่น จูนระดับเคอร์เนล + Rust",
-      f6_d: "TCP BBR, smart I/O scheduler (bfq/mq-deadline/none), ZRAM + earlyoom, irqbalance, systemd-resolved, Intel VA-API และเครื่องมือ Rust",
-      f7_t: "Repair Center & กู้คืนง่าย",
-      f7_d: "มีศูนย์ซ่อมระบบ UBON OS Repair Center (ubon-repair), Timeshift สำรองก่อน apt upgrade, ClamAV แบบตั้งเวลา และกฎ Polkit ที่สมดุล",
-      f8_t: "APT Repo & แจ้งเตือนอัปเดตอัตโนมัติ",
-      f8_d: "ฝังคลังอัปเดต Ed25519 Signed + ubon-update-checker ตรวจอัปเดต APT, VS Code, Flatpak และ Mister Download Manager ให้อัตโนมัติ",
-      wp_eyebrow: "LOTUS WALLPAPER COLLECTION",
-      wp_title: "คอลเลกชันวอลเปเปอร์ชุดพิเศษ UbonOS Lotus",
-      wp_sub: "รวมภาพพื้นหลังความละเอียดสูงสไตล์ดอกบัวและเมืองอุบลราชธานี มาพร้อมกับระบบตั้งแต่เปิดเครื่องครั้งแรก (คลิกเพื่อดูภาพใหญ่)",
-      cmp_eyebrow: "COMPARISON",
-      cmp_title: "เทียบความต่าง: UBON OS Pro 2026 vs ระบบอื่น",
-      cmp_col_feat: "คุณสมบัติ",
-      cmp_r1: "ราคา / ลิขสิทธิ์",
-      cmp_r2: "LINE + Microsoft Office (ONLYOFFICE/LibreOffice) + VS Code + Antigravity",
-      cmp_r3: "ฟอนต์ราชการ TH Sarabun New 16pt & แม่แบบ",
-      cmp_r4: "คลิกขวา OCR ไทย / แปลง PDF / เซ็น Xournal++",
-      cmp_r5: "สลับภาษาปุ่ม ` & คีย์ลัด Win+E/V/Shift+S",
-      cmp_r6: "อ่านบัตรประชาชนไทย (SmartCard)",
-      cmp_r7: "Timeshift Restore Point + APT Auto-Update",
-      cmp_r8: "UEFI Secure Boot + ตัวช่วยแยกไดรฟ์ C:/D:",
-      cmp_r9: "UBON OS Repair Center + Native Rust Engine",
-      gal_eyebrow: "INSTALLATION GUIDE",
-      gal_title: "ภาพขั้นตอนติดตั้งจริง (Calamares Installer)",
-      gal_sub: "ติดตั้งง่ายเป็นขั้นตอน รองรับทั้งติดตั้งเดี่ยวและ Dual-Boot คู่กับ Windows 10/11 (คลิกที่ภาพเพื่อขยาย)",
-      gal_1: "หน้าต้อนรับ & เลือกภาษา",
-      gal_2: "เลือกโซนเวลา Asia/Bangkok",
-      gal_3: "ตั้งค่าแป้นพิมพ์ไทย / อังกฤษ",
-      gal_4: "แบ่งพาร์ทิชัน / Dual-Boot",
-      gal_5: "สร้างบัญชีผู้ใช้ & รหัสผ่าน",
-      gal_6: "ตรวจสอบสรุปก่อนติดตั้ง",
-      gal_7: "ยืนยันเริ่มการติดตั้ง",
-      gal_8: "กำลังติดตั้งพร้อมแถบความคืบหน้า",
-      usb_title: "คำแนะนำการเขียนลงแฟลชไดรฟ์ (8 GB ขึ้นไป)",
-      tip_ventoy: "แนะนำที่สุด — คัดลอกไฟล์ ISO วางลงแฟลชไดรฟ์แล้วบูตได้ทันที",
-      tip_rufus: "เลือกโหมด DD Image เพราะไฟล์ระบบใหญ่กว่า 4 GB (ขนาด ~6.1 GB, ISO-9660 Level 3)",
-      tip_sb_title: "Secure Boot & Dual-Boot",
-      tip_sb: "รองรับ UEFI Secure Boot ในตัว (Microsoft-signed) บูตได้ทันทีไม่ต้องปิด Secure Boot — หากติดตั้งคู่ Windows แนะนำปิด Fast Startup ก่อน",
-      dl_eyebrow: "DOWNLOAD ISO",
-      dl_title: "ดาวน์โหลด UBON OS Pro 2026 — Lotus Edition",
-      dl_sub: "ฟรี 100% ตรวจสอบความถูกต้องด้วยค่า SHA256 ก่อนนำไปเขียนลงแฟลชไดรฟ์",
-      dl_btn_drive: "ดาวน์โหลดผ่าน Google Drive",
-      dl_btn_repo: "ดูคลัง APT บน GitHub",
-      copy_btn: "คัดลอก",
-      copy_num: "คัดลอกเบอร์",
-      apt_eyebrow: "OFFICIAL APT REPOSITORY",
-      apt_title: "รับอัปเดต UbonOS ต่อเนื่องผ่าน GitHub Pages",
-      apt_sub: "เครื่องที่ติดตั้งจาก ISO 2026 จะมีคลังอัปเดตนี้ฝังมาแล้ว หรือเพิ่มเองบนเครื่องเดิมได้ด้วยคำสั่งด้านล่าง",
-      apt_link_label: "ลิงก์คลังอัปเดต:",
+      hero_pill: 'Linux UBON OS Pro 1.1 "Southern Isaan" • Debian 12 Bookworm • Open Source',
+      hero_h1_top: "Linux เดสก์ท็อปสำหรับผู้ใช้ไทย",
+      hero_h1_accent: "ปรับให้คุ้นเคยแบบ Windows และเริ่มใช้งานได้ทันที",
+      hero_desc: "ต่อยอดจาก Debian 12 + XFCE 4.18 เพื่อลดความยุ่งยากของการตั้งค่า Linux เอง — มาพร้อมปุ่มตัวหนอน (~) สลับไทย-อังกฤษ, ตัวติดตั้งไฟล์ .deb และ .tar.gz แบบ GUI, ระบบแชร์และ Map ไดรฟ์ Windows (SMB/WSDD) รวมถึงรองรับโปรแกรม .exe พื้นฐานผ่าน Wine",
+      hero_cta_primary: "ดาวน์โหลด ISO (v1.1)",
+      hero_cta_secondary: "ดูตัวอย่างหน้าจอเดสก์ท็อป",
+      metric_ram: "เสถียรภาพระยะยาว (XFCE 4.18)",
+      metric_apps: "สลับไทย-อังกฤษพร้อมใช้ทันที",
+      metric_layouts: "ติดตั้งแอปผ่าน GUI + App Store",
+      metric_ota: "ใช้งานฟรี ไม่มีค่าลิขสิทธิ์",
+      hero_card_sub: "XFCE 4.18 Desktop • Calamares Installer • Thai Ready",
+      preview_eyebrow: "DESKTOP PREVIEW",
+      preview_title: "ลองสลับเลย์เอาต์แถบงานและวอลเปเปอร์ที่มีในระบบ",
+      preview_sub: "ทดลองคลิกปุ่ม Start, สลับสไตล์แถบงาน 4 แบบ, กดสลับภาษา TH/EN มุมขวาล่าง หรือเปิด Quick Settings (Win+A)",
+      preview_layout_lbl: "สไตล์แถบงาน (Layout):",
+      preview_wall_lbl: "วอลเปเปอร์:",
+      start_search_ph: "ค้นหาแอป, ไฟล์, คำนวณเลข, แปลง พ.ศ. (Alt+Space)",
+      qs_sub: "ตั้งค่าด่วน",
+      feat_eyebrow: "KEY FEATURES",
+      feat_title: "ความสามารถหลักที่ช่วยให้ใช้งานได้สะดวกขึ้น",
+      feat_sub: "โฟกัสจุดที่ผู้ใช้จาก Windows เจอบ่อยเวลาเริ่มใช้ Linux และเตรียมเครื่องมือสำเร็จรูปไว้ให้เรียบร้อย",
+      f1_title: "หน้าตาคุ้นเคย & ปุ่มตัวหนอน (~)",
+      f1_desc: "จัดแถบงานแบบ Windows 11, ดับเบิลคลิกแถบ Titlebar เพื่อย่อ/ขยายหน้าต่างได้ทันที, มี Quick Settings (Win+A), ปุ่มภาษา EN/TH เดี่ยว และเปลี่ยนภาษาด้วยปุ่ม ~ เหมือน Windows",
+      f2_title: "ลงโปรแกรมง่าย (.deb / .tar.gz / Store)",
+      f2_desc: "ติดตั้งโปรแกรมผ่าน Software Hub (Flathub + APT), GNOME Software (ปิด Autostart เพื่อไม่กิน RAM), จัดการใน Add/Remove Programs, ดับเบิลคลิกไฟล์ .deb และคลิกขวาติดตั้ง .tar.gz",
+      f3_title: "ใช้งานร่วมกับเครือข่าย Windows (SMB / WSDD)",
+      f3_desc: "เชื่อมต่อและปักหมุดโฟลเดอร์แชร์ของ Windows เข้าแถบซ้าย Thunar ในคลิกเดียว รองรับ wsdd ให้ Windows 10/11 เห็นชื่อเครื่องใน Network พร้อมส่งไฟล์ QR และ Remote Desktop (RDP)",
+      f4_title: "KrubOffice งานเอกสารไทย & โปรแกรม .exe",
+      f4_desc: "มาพร้อม KrubOffice (เขียนครับ/คิดครับ/พูดครับ, MIT/Apache-2.0) คู่กับ LibreOffice และฟอนต์ไทยมาตรฐาน จัดคำไทยแม่นยำ รวมถึงแอปเว็บ PWA และรันโปรแกรม Windows (.exe/.msi) พื้นฐานใน Wine",
+      f5_title: "ประหยัดทรัพยากร & ชุดดูแลเครื่อง",
+      f5_desc: "เปิดใช้ ZRAM, EarlyOOM, TLP, Thermald, SSD TRIM และ NTP อัตโนมัติ พร้อมแอป Disk Cleanup ล้างไฟล์ขยะ, Disks จัดการพาร์ติชัน/USB, Camera และเมนู Safe Graphics สำหรับบูต",
+      f6_title: "ความปลอดภัย & การอัปเดตระบบ",
+      f6_desc: "แยกสิทธิ์ผู้ดูแลผ่าน Polkit, มี Firewall UFW และจุดคืนค่า Timeshift รวมถึงเครื่องมือ Active Directory, CIS Hardening และ OTA APT Repository สำหรับหน่วยงาน",
+      dd_eyebrow: "INSIDE THE OS",
+      dd_title: "รายละเอียดส่วนประกอบภายในระบบ",
+      dd_tab1: "ตัวติดตั้ง & ฮาร์ดแวร์",
+      dd_tab2: "คีย์ลัด & ความคุ้นเคย Windows",
+      dd_tab3: "ความปลอดภัย & อัปเดต",
+      dd_tab4: "เครื่องมือประจำวัน",
+      dd1_title: "ติดตั้งด้วย Calamares พร้อมเช็กฮาร์ดแวร์ก่อนลง",
+      dd1_li1: "รวมแพ็กเกจเฟิร์มแวร์ Debian 12 Non-Free (Wi-Fi, เสียง Intel SOF, Microcode)",
+      dd1_li2: "มีเมนู GRUB Safe Graphics (nomodeset) และโหมด Copy-to-RAM (toram) สำหรับ Live USB",
+      dd1_li3: "แจ้งเตือนหากเครื่องเปิด Intel VMD/RST หรือเห็นดิสก์ไม่ครบก่อนเริ่มติดตั้ง",
+      dd1_li4: "ติดตั้ง GRUB ทั้ง UEFI (พร้อม fallback BOOTX64.EFI) และ Legacy BIOS อัตโนมัติ",
+      dd2_title: "คีย์ลัดและรูปแบบการใช้งานที่คุ้นเคย",
+      dd2_li1: "ปุ่ม ~ (Grave) สลับภาษาไทย-อังกฤษระดับ XKB และกดดับเบิลคลิก Titlebar เพื่อย่อ/ขยายหน้าต่าง",
+      dd2_li2: "คีย์ลัด Win+E (ไฟล์), Win+I (ตั้งค่า), Win+A (Quick Settings), Win+V (คลิปบอร์ด), Ctrl+Shift+Esc (System Monitor)",
+      dd2_li3: "Super+Shift+T (OCR อ่านข้อความไทย/อังกฤษจากหน้าจอ) และ Alt+Space (ค้นหาไฟล์/คำนวณเลข/แปลง พ.ศ.)",
+      dd2_li4: "เชื่อมเครือข่าย Windows ผ่านปุ่ม Map Windows Network Drive และส่งไฟล์ด้วย QR Bridge",
+      dd3_title: "ควบคุมสิทธิ์ชัดเจนและสำรองข้อมูลได้",
+      dd3_li1: "คำสั่งระดับแอดมินทำงานผ่าน Polkit Allowlist (ubon-helper) พร้อมบันทึก Audit Log",
+      dd3_li2: "รองรับการตั้งค่า Firewall UFW, สแกนไฟล์ ClamAV และสร้าง Snapshot ด้วย Timeshift",
+      dd3_li3: "มีโหมด Guest ชั่วคราว และ Safe Powerwash สำหรับรีเซ็ตค่าตั้งค่าผู้ใช้โดยเก็บเอกสารไว้",
+      dd3_li4: "รองรับอัปเดตแพ็กเกจความปลอดภัยจาก Debian APT และ UBON OTA Repo",
+      dd4_title: "ชุดเครื่องมือดูแลระบบและงานประจำวัน",
+      dd4_li1: "จัดการโปรแกรมครบ: Software Hub (พร้อม KrubOffice 1 คลิก), Add/Remove Programs, ตัวติดตั้ง .deb และตัวติดตั้ง .tar.gz",
+      dd4_li2: "ดูแลดิสก์และเครื่อง: Disk Cleanup, Disks (ฟอร์แมต USB / เช็ก SMART), Startup Apps และ Repair Center",
+      dd4_li3: "ใช้งานสื่อทั่วไป: กล้อง Webcam (guvcview), VLC, แปลงภาพเป็น PDF, เปิดไฟล์ RAR/ZIP/HEIC/AppImage",
+      dd4_li4: "มี USB Writer สำหรับสร้าง USB บูตจากไฟล์ .iso ภายในเครื่อง",
+      ed_eyebrow: "PRACTICAL USE CASES",
+      ed_title: "เหมาะกับการใช้งานแบบไหนบ้าง",
+      ed_sub: "ออกแบบให้ตอบโจทย์ทั้งเครื่องใช้งานทั่วไป ออฟฟิศที่ใช้เครือข่าย Windows และงานดูแลระบบ",
+      uc1_title: "ใช้งานทั่วไป & งานเอกสาร",
+      uc1_desc: "เล่นเว็บ ดูวิดีโอ พิมพ์เอกสารไทยด้วย KrubOffice (เขียนครับ/คิดครับ/พูดครับ) และ LibreOffice เปิด PDF/RAR/HEIC สลับภาษาปุ่ม ~ และลงแอปจาก Store ได้ง่าย",
+      uc2_title: "ใช้งานร่วมกับเครือข่าย Windows",
+      uc2_desc: "แชร์โฟลเดอร์ให้ Windows 10/11 มองเห็นอัตโนมัติด้วย wsdd, Map Windows Network Drive ในคลิกเดียว, ส่งไฟล์ผ่าน QR และรีโมตหน้าจอด้วย RDP",
+      uc3_title: "งานซ่อมบำรุง & สำนักงาน",
+      uc3_desc: "มีเครื่องมือสำรองข้อมูล Timeshift, ล้างขยะ Disk Cleanup, จัดการพาร์ติชัน/USB, Firewall UFW รวมถึงเครื่องมือ Join Active Directory สำหรับฝ่าย IT",
+      cmp_eyebrow: "HONEST COMPARISON",
+      cmp_title: "เปรียบเทียบตรงไปตรงมากับระบบปฏิบัติการอื่น",
+      cmp_col_feat: "หัวข้อเปรียบเทียบ",
+      cmp_col_linux: "Linux ทั่วไป",
+      cmp_r1: "เปลี่ยนภาษาด้วยปุ่ม ~ (ตัวหนอน) ทันที",
+      cmp_r2: "การใช้ RAM และความต้องการสเปก",
+      cmp_r3: "ค่า License / ลิขสิทธิ์ระบบ",
+      cmp_r4: "การรันโปรแกรม Windows (.exe / เกม)",
+      cmp_r5: "เชื่อมต่อเครือข่าย Windows (SMB / WSDD)",
+      cmp_r6: "ติดตั้ง .deb / .tar.gz และ App Store",
+      dl_eyebrow: "DOWNLOAD & INSTALL",
+      dl_title: "ดาวน์โหลด ISO และทดลองติดตั้งใน 3 ขั้นตอน",
+      dl_sub: "สามารถทดลองบูตแบบ Live USB เพื่อดูหน้าตาและการรองรับฮาร์ดแวร์ก่อนติดตั้งลงเครื่องจริงได้",
+      dl_card_desc: "ไฟล์ Hybrid ISO รองรับเครื่อง 64-bit ทั้งโหมด UEFI และ Legacy BIOS มาพร้อมโหมด Live USB ทดลองใช้งานก่อนติดตั้ง",
+      dl_count_lbl: "ดาวน์โหลดแล้ว:",
+      dl_count_unit: "ครั้ง",
+      dl_btn_release: "ดาวน์โหลด ISO (Google Drive)",
+      dl_btn_mirror: "ลิงก์สำรอง (Mirror)",
+      dl_btn_ota: "คู่มือ OTA APT Repo",
+      req_title: "สเปกแนะนำ & ขั้นตอนติดตั้ง",
+      rufus_title: "วิธีสร้าง USB สำหรับติดตั้งด้วยโปรแกรม Rufus (Windows)",
+      rufus_btn_dl: "ดาวน์โหลด Rufus (rufus.ie) ↗",
+      rufus_cfg_dev: "แฟลชไดรฟ์ USB 8 GB ขึ้นไป",
+      rufus_cfg_part: "GPT (UEFI) / MBR (Legacy BIOS)",
+      rufus_cfg_fs: "FAT32 (ค่าเริ่มต้น)",
+      rufus_cfg_mode: "ISO Image Mode (แนะนำ)",
+      rufus_s1: "1) เตรียมแฟลชไดรฟ์ USB ขนาด 8 GB ขึ้นไป (สำรองข้อมูลในแฟลชไดรฟ์ก่อน เพราะจะถูกล้างทั้งหมด) แล้วดาวน์โหลดโปรแกรม Rufus จาก rufus.ie",
+      rufus_s2: "2) เสียบแฟลชไดรฟ์เข้าเครื่อง Windows และเปิดโปรแกรม Rufus จากนั้นตรวจชื่อแฟลชไดรฟ์ในช่อง Device ให้ถูกต้อง",
+      rufus_s3: "3) คลิกปุ่ม SELECT (เลือก) แล้วเลือกไฟล์ UBON-OS-enterprise-1.1-amd64.iso ที่ดาวน์โหลดมาจาก Google Drive",
+      rufus_s4: "4) ตั้งค่า Partition scheme: เลือก GPT สำหรับคอมพิวเตอร์รุ่นใหม่ (UEFI) หรือ MBR สำหรับเครื่องรุ่นเก่า (Legacy BIOS) และตั้ง File system เป็น FAT32",
+      rufus_s5: "5) กดปุ่ม START — หากมีหน้าต่างเด้งถาม ให้เลือก Write in ISO Image mode (หรือเลือก DD Image mode หากเครื่องเป้าหมายบูตไม่ขึ้น) แล้วรอจนแถบสถานะขึ้น READY",
+      rufus_s6: "6) นำ USB ไปเสียบเครื่องที่ต้องการติดตั้ง กดปุ่ม Boot Menu ตอนเปิดเครื่อง (เช่น F12, F11, F8, F2 หรือ ESC) เพื่อบูตจาก USB แล้วเปิดตัวติดตั้งบนหน้าจอ (หากจอดำให้เลือก Safe Graphics)",
+      rufus_tip: "⚠️ คำเตือน: การเขียนด้วย Rufus จะล้างข้อมูลในแฟลชไดรฟ์ทั้งหมด กรุณาสำรองไฟล์สำคัญก่อนกด START และหากโน้ตบุ๊กบูต USB ไม่ผ่าน ให้ลองปิด Secure Boot ใน BIOS/UEFI",
+      cli_title: "สำหรับนักพัฒนาที่ต้องการ Build ไฟล์ ISO เองจากซอร์สโค้ด (Windows WSL2)",
+      copy_btn: "คัดลอกคำสั่ง",
+      gal_eyebrow: "REAL INSTALLATION SCREENSHOTS",
+      gal_title: "ภาพขั้นตอนการติดตั้งจริงบนเครื่อง (Step 1 – 8)",
+      gal_sub: "ภาพถ่ายจริงจากโน้ตบุ๊กขณะติดตั้ง Linux UBON OS Pro 1.1 พร้อมหน้าต่าง DOS Progress แบบเรียลไทม์ — คลิกที่รูปเพื่อขยาย",
+      gal_1: "หน้าแรกต้อนรับ & เลือกภาษาไทยติดตั้ง",
+      gal_2: "ตั้งค่าโซนเวลา Asia/Bangkok อัตโนมัติ",
+      gal_3: "เลือกแป้นพิมพ์ภาษาไทย & ทดสอบพิมพ์",
+      gal_4: "เลือกดิสก์ปลายทาง & จัดการพาร์ติชัน",
+      gal_5: "สร้างบัญชีผู้ใช้ & ตั้งรหัสผ่านเครื่อง",
+      gal_6: "หน้าสรุปการแบ่งพาร์ติชันก่อนเริ่มติดตั้ง",
+      gal_7: "ยืนยันการเขียนลงดิสก์อย่างปลอดภัย",
+      gal_8: "กำลังติดตั้งพร้อมเวลาคงเหลือ & DOS Log",
       sup_eyebrow: "VOLUNTARY SUPPORT",
       sup_title: "ร่วมสนับสนุนการพัฒนา (ไม่บังคับ)",
-      sup_sub: "UBON OS Pro เปิดให้ดาวน์โหลดและใช้งานฟรี 100% หากชอบและอยากเลี้ยงกาแฟผู้พัฒนา สามารถสแกน PromptPay ด้านล่างได้ตามความสมัครใจครับ",
+      sup_sub: "Linux UBON OS Pro 1.1 เปิดให้ดาวน์โหลดและใช้งานฟรี หากเพื่อน ๆ ลองใช้แล้วชอบและอยากเลี้ยงกาแฟผู้พัฒนา สามารถสแกน PromptPay ด้านล่างได้ตามความสมัครใจเลยครับ",
       sup_card_title: "สนับสนุนโปรเจกต์ UBON OS",
-      sup_card_desc: "สแกนผ่านแอปธนาคารไทยได้ทุกธนาคาร ระบุยอดเงินได้เองตามสะดวก ขอบคุณทุกกำลังใจที่ช่วยพัฒนา Linux ภาษาไทยครับ",
+      sup_card_desc: "สแกนผ่านแอปธนาคารไทยได้ทุกธนาคาร และระบุยอดเงินได้เองตามสะดวก ทุกการสนับสนุนช่วยเป็นกำลังใจและค่าเช่าเซิร์ฟเวอร์ทดสอบครับ",
+      sup_copy_btn: "คัดลอกหมายเลข",
+      sup_owner: "ผู้พัฒนา: นายวีระยุทธ ประชุมรักษ์",
+      sup_note: "• ใช้งาน OS ฟรี 100% แม้ไม่โดเนท",
+      share_hero_lbl: "แชร์ให้เพื่อน:",
+      share_card_title: "หรือช่วยแชร์หน้าเว็บ Linux UBON OS Pro 1.1 ให้เพื่อน ๆ ได้ลองใช้:",
+      share_copy_btn: "คัดลอกลิงก์",
+      share_native_btn: "แชร์...",
       faq_title: "คำถามที่พบบ่อย",
-      faq_q1: "สามารถติดตั้งคู่กับ Windows 10 / 11 (Dual-Boot) และเปิด Secure Boot ไว้ได้ไหม?",
-      faq_a1: "ได้ครับ ไฟล์ ISO รองรับ UEFI Secure Boot (Microsoft-signed Shim) บูตได้ทันทีโดยไม่ต้องปิด Secure Boot ในตัวติดตั้ง Calamares เลือก Install alongside หรือแบ่งพาร์ทิชันเองได้ แนะนำให้ปิด Fast Startup (และ BitLocker) ใน Windows ก่อนเริ่มติดตั้ง",
-      faq_q2: "ทำไมเขียนแฟลชไดรฟ์ด้วย Rufus แบบ ISO ปกติแล้วไม่ได้?",
-      faq_a2: "เพราะไฟล์ ISO มีขนาดประมาณ 6.1 GB (เกินขีดจำกัด 4 GB ของ FAT32) แนะนำให้ใช้ Ventoy หรือเลือกโหมด DD Image ใน Rufus หรือใช้โปรแกรม ubon-usb-writer / คำสั่ง dd ครับ",
-      faq_q3: "ถ้ามีการอัปเดต UBON OS ใหม่ เครื่องที่ลงไปแล้วต้องลง ISO ใหม่ไหม?",
-      faq_a3: "ไม่ต้องครับ ระบบฝังคลังอัปเดต APT Repo และตัวแจ้งเตือน ubon-update-checker มาให้แล้ว คอยแจ้งอัปเดตทั้ง APT, VS Code, Flatpak และ Mister Download Manager กดอัปเดตผ่าน Discover หรือ sudo apt full-upgrade ได้ทันที",
-      faq_q4: "เปิด LINE ครั้งแรกบนเครื่องใหม่ต้องรอนานไหม?",
-      faq_a4: "ครั้งแรกจะใช้เวลาประมาณ 20–30 วินาทีเพื่อคัดลอกสภาพแวดล้อม Wine ส่วนตัวให้ผู้ใช้นั้น (ไม่มีข้อมูลแชทของคนอื่นติดมา) ครั้งถัดไปจะเปิดได้ทันทีครับ",
-      faq_q5: "สเปกเครื่องขั้นต่ำที่แนะนำคือเท่าไร?",
-      faq_a5: "CPU 64-bit Dual-Core ขึ้นไป, RAM ขั้นต่ำ 4 GB (แนะนำ 8 GB สำหรับใช้งาน Chrome + LINE + Antigravity พร้อมกัน) และพื้นที่ดิสก์ว่างอย่างน้อย 30 GB (แนะนำ SSD)",
-      faq_q6: "ใช้งานฟรีจริงหรือมีค่าใช้จ่ายแอบแฝงไหม?",
-      faq_a6: "ฟรี 100% ครับ ไม่มีค่าลิขสิทธิ์ สามารถนำไปใช้งานส่วนตัว สำนักงาน หรือการศึกษาได้อย่างอิสระ",
-      faq_q7: "เปิดและแก้ไขไฟล์ Microsoft Office (.docx, .xlsx, .pptx) จาก Windows ได้ไหม?",
-      faq_a7: "ได้ครับ UBON OS Pro รวมทั้ง ONLYOFFICE (การจัดหน้าใกล้เคียง Microsoft Office สูงมาก), LibreOffice ที่ตั้งค่า Thai CTL + TH Sarabun New 16pt + บันทึกเป็น .docx/.xlsx/.pptx เป็นค่าเริ่มต้น และ KrubOffice พร้อมจับคู่ฟอนต์ไทย Windows (Angsana/Cordia/Tahoma) และรองรับ Microsoft 365 ผ่านเว็บ",
-      faq_q8: "ถ้าคอมพิวเตอร์มีฮาร์ดดิสก์ 2 ก้อน แยกลง OS ก้อนแรกและเก็บข้อมูลก้อนสองเหมือน Drive C:/D: ได้ไหม?",
-      faq_a8: "ได้ครับ ตอนติดตั้งครั้งแรกจะมีตัวช่วยภาษาไทยเข้าใจง่าย (ubon-install-wizard) ตรวจจำนวนฮาร์ดดิสก์ให้เลือกก้อนลง OS และก้อนเก็บข้อมูล และหลังติดตั้งยังจัดการ/เมานท์ไดรฟ์ข้อมูลเพิ่มได้ผ่านแอป ubon-drive-manager ครับ",
-      share_title: "แชร์ UBON OS Pro ให้เพื่อน:",
-      share_copy: "คัดลอกลิงก์",
-      share_more: "แชร์อื่นๆ",
-      dev_fb_btn: "ติดต่อผู้พัฒนาทาง Facebook (room316)",
-      footer_fb: "Facebook ผู้พัฒนา",
-      link_copied: "คัดลอกลิงก์เว็บไซต์แล้ว!",
-      copied: "คัดลอกเรียบร้อยแล้ว!",
+      faq1_q: "Linux UBON OS Pro 1.1 ใช้งานฟรีหรือไม่ มีค่าใช้จ่ายแอบแฝงไหม?",
+      faq1_a: "ใช้งานฟรีครับ เป็นโปรเจกต์ Open Source บนพื้นฐาน Debian 12 และเครื่องมือฝั่ง UBON (MIT) ไม่มีค่า Product Key",
+      faq2_q: "รันโปรแกรม Windows (.exe) ได้ทุกตัวเลยไหม?",
+      faq2_a: "ไม่ได้ทุกตัวครับ ตัวระบบมี Wine/EXE Manager สำหรับรันโปรแกรม Windows พื้นฐานได้ แต่โปรแกรมเฉพาะทางขนาดใหญ่ (เช่น Adobe รุ่นใหม่) หรือเกมที่มี Anti-cheat ยังควรใช้บน Windows หรือผ่านแอปทางเลือกบน Linux แทน",
+      faq3_q: "พิมพ์ภาษาไทยด้วยปุ่มตัวหนอน (~) และลงไฟล์ .deb / .tar.gz ได้เลยไหม?",
+      faq3_a: "ได้เลยครับ ระบบตั้งค่าปุ่มตัวหนอน (~) สลับภาษา ไทย-อังกฤษ มาให้ตั้งแต่ต้น สามารถดับเบิลคลิกติดตั้งไฟล์ .deb หรือคลิกขวาติดตั้งแอป .tar.gz เข้า Start Menu รวมถึงค้นหาแอปจาก Software Hub ได้",
+      faq4_q: "ใช้งานร่วมกับเครือข่าย Windows และแชร์ไฟล์ในออฟฟิศได้ไหม?",
+      faq4_a: "ได้ครับ เปิดแชร์ Samba พร้อม wsdd ให้ Windows 10/11 มองเห็นในหน้า Network และใช้ปุ่ม Map Windows Network Drive ใน UBON Connect เพื่อเชื่อมโฟลเดอร์แชร์ของ Windows เข้า Thunar ได้ทันที",
+      faq5_q: "หน้าเว็บนี้ Deploy ขึ้น GitHub Pages อย่างไร?",
+      faq5_a: "นำโค้ดขึ้น GitHub แล้วเปิด Settings -> Pages -> Source: GitHub Actions จากนั้น Workflow (.github/workflows/deploy-website.yml) จะอัปโหลดโฟลเดอร์ website ขึ้นออนไลน์ให้อัตโนมัติ",
+      footer_dev: "พัฒนาโดย นายวีระยุทธ ประชุมรักษ์ (Weerayut Prachumrak — UBON OS Project)",
+      footer_license: "Open Source Desktop OS • Debian 12 Bookworm Base",
+      footer_top: "กลับขึ้นด้านบน ↑",
+      footer_admin: "🔐 Admin",
+      adm_title: "ผู้ดูแลระบบ: จัดการลิงก์ดาวน์โหลด & ตัวนับ",
+      adm_login_note: "หน้าเว็บนี้รันบน GitHub Pages เพื่อความปลอดภัยจึงไม่ฝังรหัสผ่านตายตัวไว้ในโค้ด — ให้ล็อกอินด้วย GitHub Personal Access Token (Fine-Grained: Contents Read/Write) เพื่ออัปเดตไฟล์ config.json ให้ผู้เยี่ยมชมทุกคนเห็นตรงกัน หรือเลือกโหมดทดสอบบนเครื่องนี้",
+      adm_repo_lbl: "GitHub Repo (owner/repo)",
+      adm_path_lbl: "พาธไฟล์ config.json ใน Repo",
+      adm_token_lbl: "GitHub Fine-Grained Token (เก็บในหน่วยความจำเท่านั้น)",
+      adm_btn_login: "เข้าสู่ระบบด้วย GitHub Token",
+      adm_btn_local_mode: "แก้ไขแบบพรีวิวเฉพาะเครื่องนี้",
+      adm_btn_logout: "ออกจากระบบ",
+      adm_iso_url_lbl: "ลิงก์ดาวน์โหลดหลัก (Primary ISO / Release URL)",
+      adm_mirror_url_lbl: "ลิงก์สำรอง Mirror (Google Drive / MediaFire / ว่างถ้าไม่มี)",
+      adm_iso_name_lbl: "ชื่อไฟล์ ISO",
+      adm_iso_ver_lbl: "เวอร์ชันที่แสดง",
+      adm_iso_size_lbl: "ขนาดไฟล์",
+      adm_base_count_lbl: "ยอดตั้งต้น / ชดเชยตัวนับ (+Offset)",
+      adm_sha_lbl: "SHA256 Checksum (ถ้ามี)",
+      adm_ns_lbl: "Counter Namespace",
+      adm_btn_save_gh: "บันทึกขึ้น GitHub (Global)",
+      adm_btn_save_local: "บันทึกพรีวิวบนเครื่องนี้",
+      adm_btn_export: "ดาวน์โหลด config.json",
+      adm_btn_clear: "ล้างพรีวิว"
     },
     en: {
-      nav_highlights: "Highlights",
+      nav_preview: "Preview",
+      nav_gallery: "Install Photos",
       nav_features: "Features",
-      nav_wallpapers: "Wallpapers",
+      nav_editions: "Use Cases",
       nav_compare: "Compare",
-      nav_install: "Install",
-      nav_download: "Download",
-      nav_ota: "APT Updates",
+      nav_download: "Download & Install",
       nav_support: "Support",
       nav_faq: "FAQ",
       nav_cta: "Download ISO",
-      hero_pill: "UBON OS Pro 2026 (v1.0.5) — Lotus Edition • Debian 13 Trixie • KDE Plasma 6.3.6",
-      hero_h1: 'Thai-Ready Linux Desktop<br><span class="grad-text">Everything Ready Out of the Box</span>',
-      hero_lead: "Built on Debian 13 Trixie with Windows 11 familiarity. Ships with multi-user LINE, seamless Microsoft Office (.docx/.xlsx/.pptx) compatibility, VS Code & Antigravity IDE, Native Rust Engine, UEFI Secure Boot, Drive C:/D: Manager, Repair Center, and signed APT updates.",
-      hero_btn_dl: "Download ISO (6.1 GB)",
-      hero_btn_apt: "APT Repository",
-      hero_btn_guide: "Install Guide",
-      stat_boot: "UEFI + Legacy BIOS",
-      stat_apps: "Ready out of box",
-      stat_ota: "Fast & auto-updated",
-      zoom_hint: "Click to zoom",
-      tab_desktop: "Live Desktop",
-      tab_sunset: "City Sunset Lotus",
-      tab_dusk: "Lotus Temple Dusk",
-      tab_glass: "Resonance Glass",
-      hl_eyebrow: "SPECIAL HIGHLIGHTS • v1.0.5",
-      hl_title: "Built for LINE, Microsoft Office, and Modern Workflows",
-      hl_sub: "Designed to remove every barrier when moving from Windows to Linux — chat, Office docs, coding, and security.",
-      spot1_badge: "LINE Desktop",
-      spot1_t: "Use LINE on Linux Just Like Windows",
-      spot1_d: "Pre-tuned Wine Staging environment with Thai font and emoji support ready from first boot.",
-      spot1_l1: "Clean multi-user auto-profile with zero personal chats or logins left behind.",
-      spot1_l2: "Full Thai typing, vowel/tone rendering, image/file sharing, and drag-and-drop.",
-      spot1_l3: "Native KDE desktop notifications and easy updates via ubonos-line-helper.",
-      spot2_badge: "Microsoft Office",
-      spot2_t: "Microsoft Office (.docx/.xlsx/.pptx) Ready Without Broken Layouts",
-      spot2_d: "Open, edit, and share documents confidently with Windows users across 3 office suites and mapped Thai fonts.",
-      spot2_l1: "Includes ONLYOFFICE (high MS Office fidelity), LibreOffice, and KrubOffice with Create New templates.",
-      spot2_l2: "Automatic Windows Thai font mapping (Angsana/Cordia/Tahoma → TH Sarabun New 16pt & Noto Sans Thai).",
-      spot2_l3: "Built-in Thai word-break (hyphen-th/mythes-th), Kedmanee & Pattachote layouts, and Microsoft 365 Web support.",
-      spot3_badge: "Dev + Rust Engine",
-      spot3_t: "Developer Suite + Native Rust Engine + Fast Downloader",
-      spot3_d: "Fast, memory-safe, and modern — from coding and system diagnostics to high-speed downloads.",
-      spot3_l1: "Includes VS Code (official Microsoft APT repo) plus Google Antigravity IDE & Antigravity (New).",
-      spot3_l2: "Zero-unsafe native Rust tools (ubon-syshealth, ubon-disk-scan) + 7 Rust CLI tools (eza, btm, dust, rg, bat, fd, zoxide).",
-      spot3_l3: "Bundled Mister Download Manager + yt-dlp with automatic update notifier (APT, VS Code, Flatpak, GitHub).",
-      spot4_badge: "Secure Boot & C:/D:",
-      spot4_t: "UEFI Secure Boot • Dual-Disk C:/D: • Self-Repair Ready",
-      spot4_d: "Beginner-friendly installation and dependable day-to-day stability across modern and older hardware.",
-      spot4_l1: "Microsoft-signed Shim + Debian-signed GRUB UEFI Secure Boot and Legacy BIOS in one hybrid ISO.",
-      spot4_l2: "Friendly Thai Multi-Disk Install Wizard: OS on Disk 1 and dedicated Drive D: storage on Disk 2.",
-      spot4_l3: "Built-in UBON OS Repair Center (ubon-repair) + Timeshift auto-snapshots before upgrades.",
-      feat_eyebrow: "FEATURES & BUNDLED APPS",
-      feat_title: "Everything Thai professionals need in one OS",
-      feat_sub: "Ready to work immediately after install — no hunting for fonts, tweaks, or essential tools.",
-      f1_t: "LINE, VS Code & Work Apps",
-      f1_d: "Multi-user LINE, VS Code, Antigravity IDE & New, Google Chrome, VLC, and Mister Download Manager + yt-dlp ready out of the box.",
-      f2_t: "Microsoft Office & Thai Forms",
-      f2_d: "ONLYOFFICE, LibreOffice (Thai CTL + hyphen-th + TH Sarabun New 16pt + .docx/.xlsx/.pptx), KrubOffice, and Windows font mapping.",
-      f3_t: "Smart Context Menu",
-      f3_d: "Right-click Office-to-PDF, image resize/convert (JPG/PNG/WebP), Thai OCR for images & PDFs, PDF signing via Xournal++, and native Empty Trash.",
-      f4_t: "Thai National ID Reader",
-      f4_d: "Native PyQt6 SmartCard reader app with photo preview, Buddhist Era dates, clipboard copy, and JSON/TXT export.",
-      f5_t: "Windows 11 Feel & Drive C:/D:",
-      f5_d: "Grave key (`) toggle, Win+E / Win+V / Win+Shift+S / Ctrl+Shift+Esc shortcuts, NTFS/SMB, KDE Connect, and Dual-Disk C:/D: manager.",
-      f6_t: "Kernel Tuning & Rust Speed",
-      f6_d: "TCP BBR, smart I/O schedulers (bfq/mq-deadline/none), ZRAM + earlyoom, irqbalance, systemd-resolved, Intel VA-API, and Rust utilities.",
-      f7_t: "Repair Center & Recovery",
-      f7_d: "UBON OS Repair Center (ubon-repair), Timeshift auto-snapshot hook before apt upgrade, scheduled ClamAV, and balanced Polkit rules.",
-      f8_t: "APT Repo & Auto Update Alerts",
-      f8_d: "Ed25519-signed APT repo plus ubon-update-checker monitoring APT, VS Code, Flatpak, and Mister Download Manager automatically.",
-      wp_eyebrow: "LOTUS WALLPAPER COLLECTION",
-      wp_title: "Curated UbonOS Lotus Wallpapers",
-      wp_sub: "High-resolution lotus and Ubon Ratchathani themed wallpapers included from first boot (click to enlarge).",
-      cmp_eyebrow: "COMPARISON",
-      cmp_title: "UBON OS Pro 2026 vs Others",
-      cmp_col_feat: "Feature",
-      cmp_r1: "Price / License",
-      cmp_r2: "LINE + Microsoft Office (ONLYOFFICE/LibreOffice) + VS Code + Antigravity",
-      cmp_r3: "TH Sarabun New 16pt & Gov Templates",
-      cmp_r4: "Right-click Thai OCR / PDF Convert / Sign",
-      cmp_r5: "Grave (`) Switch & Win+E/V/Shift+S",
-      cmp_r6: "Thai National ID Card Reader (SmartCard)",
-      cmp_r7: "Timeshift Restore Point + APT Auto-Update",
-      cmp_r8: "UEFI Secure Boot + Drive C:/D: Wizard",
-      cmp_r9: "UBON OS Repair Center + Native Rust Engine",
-      gal_eyebrow: "INSTALLATION GUIDE",
-      gal_title: "Real Installation Steps (Calamares)",
-      gal_sub: "Easy guided installer supporting clean install or Dual-Boot alongside Windows 10/11 (click to enlarge).",
-      gal_1: "Welcome & Language",
-      gal_2: "Location (Asia/Bangkok)",
-      gal_3: "Thai / English Keyboard",
-      gal_4: "Partition / Dual-Boot",
-      gal_5: "User Account & Password",
-      gal_6: "Review Summary",
-      gal_7: "Confirm Installation",
-      gal_8: "Installing with Progress",
-      usb_title: "USB Flashing Tips (8 GB+ Flash Drive)",
-      tip_ventoy: "Recommended — simply copy the ISO file to a Ventoy USB drive and boot.",
-      tip_rufus: "Use DD Image mode because the ISO exceeds 4 GB (~6.1 GB, ISO-9660 Level 3).",
-      tip_sb_title: "Secure Boot & Dual-Boot",
-      tip_sb: "Supports UEFI Secure Boot natively (Microsoft-signed) — boot without disabling it. Disable Windows Fast Startup before dual-booting.",
-      dl_eyebrow: "DOWNLOAD ISO",
-      dl_title: "Download UBON OS Pro 2026 — Lotus Edition",
-      dl_sub: "100% free. Always verify the SHA256 checksum before flashing.",
-      dl_btn_drive: "Download via Google Drive",
-      dl_btn_repo: "View APT Repo on GitHub",
-      copy_btn: "Copy",
-      copy_num: "Copy Number",
-      apt_eyebrow: "OFFICIAL APT REPOSITORY",
-      apt_title: "Continuous Updates via GitHub Pages",
-      apt_sub: "Pre-configured inside the 2026 ISO — or enable manually on existing systems with the commands below.",
-      apt_link_label: "Repository URL:",
+      hero_pill: 'Linux UBON OS Pro 1.1 "Southern Isaan" • Debian 12 Bookworm • Open Source',
+      hero_h1_top: "Thai-Ready Debian Desktop",
+      hero_h1_accent: "Windows-familiar layout that works right out of the box",
+      hero_desc: "Built on Debian 12 + XFCE 4.18 to save setup time—featuring native Grave (~) EN/TH key toggling, GUI installers for .deb and .tar.gz apps, Windows SMB/WSDD network sharing, and optional Wine support for basic .exe tools.",
+      hero_cta_primary: "Download ISO (v1.1)",
+      hero_cta_secondary: "View Desktop Preview",
+      metric_ram: "Debian 12 LTS Stability (XFCE 4.18)",
+      metric_apps: "EN/TH Grave (~) Ready at Boot",
+      metric_layouts: "GUI .deb / .tar.gz / App Store",
+      metric_ota: "Free & Open Source",
+      hero_card_sub: "XFCE 4.18 Desktop • Calamares Installer • Thai Ready",
+      preview_eyebrow: "DESKTOP PREVIEW",
+      preview_title: "Switch Panel Layouts & Wallpapers Live",
+      preview_sub: "Click Start Menu, toggle 4 panel layouts, click the single TH/EN indicator, or open Quick Settings (Win+A).",
+      preview_layout_lbl: "Panel Layout:",
+      preview_wall_lbl: "Wallpaper:",
+      start_search_ph: "Search apps, files, math, Thai BE/CE & VAT (Alt+Space)",
+      qs_sub: "Quick Controls",
+      feat_eyebrow: "KEY FEATURES",
+      feat_title: "Practical Improvements Built Into the System",
+      feat_sub: "Focused on solving everyday friction when switching from Windows to a Debian desktop.",
+      f1_title: "Familiar UX & Grave (~) Language Key",
+      f1_desc: "Windows 11-style taskbar, double-click titlebar to maximize/restore, Quick Settings (Win+A), single clean EN/TH indicator, and native Grave (~) key switching.",
+      f2_title: "Easy Software Installs (.deb / .tar.gz / Store)",
+      f2_desc: "Install apps via Software Hub (Flathub + APT), GNOME Software (autostart disabled to save RAM), Add/Remove Programs, double-click .deb, and right-click .tar.gz installer.",
+      f3_title: "Windows Network Sharing (SMB / WSDD)",
+      f3_desc: "Map and pin Windows SMB shares to Thunar in 1 click, advertise your PC to Windows 10/11 Network via wsdd, share files via QR Bridge, and connect via RDP.",
+      f4_title: "KrubOffice Thai Suite & Basic .exe Support",
+      f4_desc: "Includes KrubOffice (KhianKrub/KhitKrub/PhutKrub, MIT/Apache-2.0) alongside LibreOffice, Thai fonts, PWA Web Apps, and Wine sandbox for basic .exe tools.",
+      f5_title: "Lightweight Tuning & Maintenance Tools",
+      f5_desc: "Pre-configured ZRAM, EarlyOOM, TLP, Thermald, SSD TRIM, and NTP sync, plus 1-click Disk Cleanup, Disks (SMART/USB format), Camera, and GRUB Safe Graphics.",
+      f6_title: "Security Controls & Clean Updates",
+      f6_desc: "Polkit allowlist isolation, UFW firewall, Timeshift snapshots, plus optional Active Directory, CIS hardening, and OTA APT repo support for IT admins.",
+      dd_eyebrow: "INSIDE THE OS",
+      dd_title: "What Is Included Under the Hood",
+      dd_tab1: "Installer & Hardware",
+      dd_tab2: "Shortcuts & Windows UX",
+      dd_tab3: "Security & Updates",
+      dd_tab4: "Daily Maintenance Tools",
+      dd1_title: "Calamares Installer With Hardware Pre-Checks",
+      dd1_li1: "Includes Debian 12 non-free firmware (Wi-Fi, Intel SOF audio, CPU microcode)",
+      dd1_li2: "Boot menu includes GRUB Safe Graphics (nomodeset) and Copy-to-RAM (toram)",
+      dd1_li3: "Warns about Intel VMD/RST or missing internal disks before installation starts",
+      dd1_li4: "Configures UEFI GRUB (with BOOTX64.EFI fallback) and Legacy BIOS automatically",
+      dd2_title: "Familiar Shortcuts & Desktop Behavior",
+      dd2_li1: "Native XKB Grave (~) TH/EN switch and double-click titlebar to maximize/restore",
+      dd2_li2: "Win+E (Files), Win+I (Settings), Win+A (Quick Settings), Win+V (Clipboard), Ctrl+Shift+Esc (Monitor)",
+      dd2_li3: "Super+Shift+T (Thai/English screen OCR) and Alt+Space (quick search, math & BE/CE)",
+      dd2_li4: "1-click Map Windows Network Drive (SMB) and QR Quick-Share over LAN",
+      dd3_title: "Explicit Permissions & Recovery Options",
+      dd3_li1: "Privileged actions go through an allowlisted Polkit helper with JSON audit logging",
+      dd3_li2: "UFW firewall, ClamAV scanner, and Timeshift system snapshots ready to configure",
+      dd3_li3: "Ephemeral Guest browser and Safe Powerwash profile reset that keeps user Documents",
+      dd3_li4: "Standard Debian APT security updates plus optional UBON OTA repository",
+      dd4_title: "Everyday Productivity & System Care",
+      dd4_li1: "Full software tooling: Software Hub (with 1-click KrubOffice), Add/Remove Programs, .deb & .tar.gz installers",
+      dd4_li2: "System care: Disk Cleanup, Disks (USB format / SMART health), Startup Apps & Repair Center",
+      dd4_li3: "Media & files: Camera (guvcview), VLC, image-to-PDF, RAR/ZIP/HEIC/AppImage support",
+      dd4_li4: "Built-in USB Writer for flashing .iso images to removable USB drives",
+      ed_eyebrow: "PRACTICAL USE CASES",
+      ed_title: "Who UBON OS Pro 1.1 Is Built For",
+      ed_sub: "Tailored for everyday home computing, mixed Windows office networks, and IT maintenance.",
+      uc1_title: "Everyday Desktop & Documents",
+      uc1_desc: "Web browsing, video playback, Thai documents via KrubOffice & LibreOffice, PDF/RAR/HEIC files, Grave (~) toggle, and GUI app installation.",
+      uc2_title: "Mixed Windows Office Networks",
+      uc2_desc: "Appear in Windows 10/11 Network Neighborhood via wsdd, map Windows SMB drives in 1 click, share via QR, and access desktops over RDP.",
+      uc3_title: "IT Support & Organizations",
+      uc3_desc: "Timeshift recovery snapshots, Disk Cleanup, Disks/SMART checks, UFW firewall, plus Active Directory join and OTA tooling for admins.",
+      cmp_eyebrow: "HONEST COMPARISON",
+      cmp_title: "A Straightforward Comparison",
+      cmp_col_feat: "Aspect",
+      cmp_col_linux: "Stock Linux",
+      cmp_r1: "Grave (~) EN/TH toggle out of the box",
+      cmp_r2: "Memory & hardware footprint",
+      cmp_r3: "OS licensing cost",
+      cmp_r4: "Windows (.exe / games) compatibility",
+      cmp_r5: "Windows LAN sharing (SMB / WSDD)",
+      cmp_r6: "GUI .deb / .tar.gz / App Store",
+      dl_eyebrow: "DOWNLOAD & INSTALL",
+      dl_title: "Download ISO & Try Live USB in 3 Steps",
+      dl_sub: "Boot into Live USB mode to test Wi-Fi, sound, and display before installing to disk.",
+      dl_card_desc: "64-bit Hybrid ISO supporting UEFI and Legacy BIOS with try-before-install Live mode.",
+      dl_count_lbl: "Downloads:",
+      dl_count_unit: "times",
+      dl_btn_release: "Download ISO (Google Drive)",
+      dl_btn_mirror: "Mirror Download",
+      dl_btn_ota: "View OTA APT Repo Guide",
+      req_title: "Recommended Specs & Install Steps",
+      rufus_title: "How to Create a Bootable USB Drive with Rufus (Windows)",
+      rufus_btn_dl: "Download Rufus (rufus.ie) ↗",
+      rufus_cfg_dev: "8 GB+ USB Flash Drive",
+      rufus_cfg_part: "GPT (UEFI) / MBR (Legacy BIOS)",
+      rufus_cfg_fs: "FAT32 (Default)",
+      rufus_cfg_mode: "ISO Image Mode (Recommended)",
+      rufus_s1: "1) Prepare an 8 GB+ USB flash drive (back up existing files first) and download Rufus from rufus.ie.",
+      rufus_s2: "2) Plug in your USB drive, open Rufus on Windows, and verify the correct drive in the Device dropdown.",
+      rufus_s3: "3) Click SELECT and choose the UBON-OS-enterprise-1.1-amd64.iso file downloaded from Google Drive.",
+      rufus_s4: "4) Set Partition scheme to GPT for modern UEFI PCs (or MBR for Legacy BIOS) and keep File system as FAT32.",
+      rufus_s5: "5) Click START — when prompted, select Write in ISO Image mode (or DD Image mode if a PC fails to boot) and wait until READY appears.",
+      rufus_s6: "6) Insert the USB into the target PC, press the Boot Menu key at power-on (F12, F11, F8, F2, or ESC), boot from USB, and run the Calamares installer (pick Safe Graphics on black screen).",
+      rufus_tip: "⚠️ Warning: Rufus erases all data on the selected USB drive. Back up important files before clicking START, and disable Secure Boot in BIOS/UEFI if your laptop blocks unsigned USB boot.",
+      cli_title: "Optional: Build Custom ISO From Source (Windows WSL2)",
+      copy_btn: "Copy Command",
+      gal_eyebrow: "REAL INSTALLATION SCREENSHOTS",
+      gal_title: "Real Hardware Installation Walkthrough (Step 1 – 8)",
+      gal_sub: "Actual photos taken on a laptop during Linux UBON OS Pro 1.1 setup with live DOS progress console — click any image to zoom",
+      gal_1: "Welcome Screen & Thai Language Selector",
+      gal_2: "Automatic Asia/Bangkok Timezone Setup",
+      gal_3: "Thai Keyboard Layout Selection & Test Box",
+      gal_4: "Target Disk Selection & Partitioning",
+      gal_5: "Create User Account & Password",
+      gal_6: "Partition & Install Summary",
+      gal_7: "Safe Disk Write Confirmation Prompt",
+      gal_8: "Live Installation Progress & Side DOS Console",
       sup_eyebrow: "VOLUNTARY SUPPORT",
       sup_title: "Support Development (Optional)",
-      sup_sub: "UBON OS Pro is completely free. If you enjoy it, feel free to buy the developer a coffee via PromptPay.",
-      sup_card_title: "Support the UBON OS Project",
-      sup_card_desc: "Scan with any Thai banking app and enter any amount you wish. Thank you for supporting Thai open-source Linux!",
+      sup_sub: "Linux UBON OS Pro 1.1 is completely free to download and use. If you enjoy it and would like to buy the developer a coffee, you can scan the Thai PromptPay QR below.",
+      sup_card_title: "Support UBON OS Project",
+      sup_card_desc: "Compatible with all Thai mobile banking apps—enter any voluntary amount you wish. Every contribution helps cover testing hardware and server costs.",
+      sup_copy_btn: "Copy Number",
+      sup_owner: "Developer: Weerayut Prachumrak",
+      sup_note: "• 100% Free to use without donating",
+      share_hero_lbl: "Share:",
+      share_card_title: "Or share Linux UBON OS Pro 1.1 with friends:",
+      share_copy_btn: "Copy Link",
+      share_native_btn: "Share...",
       faq_title: "Frequently Asked Questions",
-      faq_q1: "Can I dual-boot with Windows 10 / 11 with Secure Boot enabled?",
-      faq_a1: "Yes! The ISO uses a Microsoft-signed Shim so it boots cleanly with UEFI Secure Boot enabled. Choose Install alongside or manual partitioning in Calamares, and disable Fast Startup (and BitLocker) in Windows beforehand.",
-      faq_q2: "Why doesn't Rufus normal ISO mode work?",
-      faq_a2: "The ISO is ~6.1 GB (larger than FAT32's 4 GB limit). Use Ventoy (recommended), Rufus DD Image mode, ubon-usb-writer, or dd.",
-      faq_q3: "Do I need to reinstall the ISO when UBON OS releases updates?",
-      faq_a3: "No. The signed APT repo and ubon-update-checker are pre-installed to alert you for APT, VS Code, Flatpak, and Mister Download Manager updates via Discover or sudo apt full-upgrade.",
-      faq_q4: "How long does LINE take on first launch?",
-      faq_a4: "About 20–30 seconds on first launch to copy a clean personal Wine profile (no chats from other users). Subsequent launches are instant.",
-      faq_q5: "What are the recommended system specs?",
-      faq_a5: "64-bit Dual-Core CPU or better, 4 GB RAM minimum (8 GB recommended for Chrome + LINE + Antigravity), and at least 30 GB free disk space (SSD recommended).",
-      faq_q6: "Is UBON OS Pro completely free?",
-      faq_a6: "100% free with no hidden fees. Use it freely for personal, office, or educational work.",
-      faq_q7: "Can I open and edit Microsoft Office (.docx, .xlsx, .pptx) files from Windows?",
-      faq_a7: "Yes! UBON OS Pro bundles ONLYOFFICE (very high MS Office layout fidelity), LibreOffice pre-set with Thai CTL, TH Sarabun New 16pt, and .docx/.xlsx/.pptx defaults, plus KrubOffice and Windows Thai font mapping.",
-      faq_q8: "With 2 hard drives, can I install the OS on Disk 1 and use Disk 2 as Drive D:?",
-      faq_a8: "Yes! The friendly Thai first-time wizard (ubon-install-wizard) detects multiple disks so you can assign OS and Data drives easily, and ubon-drive-manager lets you manage Drive D: afterward.",
-      share_title: "Share UBON OS Pro:",
-      share_copy: "Copy Link",
-      share_more: "More",
-      dev_fb_btn: "Contact Developer on Facebook (room316)",
-      footer_fb: "Developer Facebook",
-      link_copied: "Website link copied!",
-      copied: "Copied to clipboard!",
-    },
-  };
-
-  let currentLang = "th";
-  let loadedIsoSize = "6.1 GB";
-  const applyLang = (lang) => {
-    currentLang = lang;
-    document.documentElement.lang = lang;
-    const dict = I18N[lang];
-    document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const k = el.getAttribute("data-i18n");
-      if (dict[k]) el.textContent = dict[k];
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
-      const k = el.getAttribute("data-i18n-html");
-      if (dict[k]) el.innerHTML = dict[k];
-    });
-    const heroBtn = document.getElementById("hero-dl-btn-text");
-    if (heroBtn && loadedIsoSize) {
-      heroBtn.textContent =
-        lang === "th" ? `ดาวน์โหลด ISO (${loadedIsoSize})` : `Download ISO (${loadedIsoSize})`;
+      faq1_q: "Is Linux UBON OS Pro 1.1 free to use?",
+      faq1_a: "Yes. It is free Open Source software built on Debian 12 and MIT-licensed UBON utilities with no product keys.",
+      faq2_q: "Will every Windows .exe program run on UBON OS?",
+      faq2_a: "No. Wine/EXE Manager can run many lightweight or older Windows utilities, but complex commercial suites (e.g. modern Adobe apps) or anti-cheat games still require Windows or native Linux alternatives.",
+      faq3_q: "Does Thai/English switching (~) and .deb / .tar.gz installation work via GUI?",
+      faq3_a: "Yes. Native XKB Grave (~) switching works out of the box, .deb files open in our GUI installer on double-click, and .tar.gz portable apps can be right-clicked to install to the Start Menu.",
+      faq4_q: "Can it share files and map folders on a Windows network?",
+      faq4_a: "Yes. Samba + wsdd lets Windows 10/11 PCs discover UBON OS in Network Neighborhood, and UBON Connect maps Windows SMB folders into Thunar in 1 click.",
+      faq5_q: "How is this website deployed to GitHub Pages?",
+      faq5_a: "Push the repository to GitHub and select Settings -> Pages -> Source: GitHub Actions. The included workflow publishes the website/ folder automatically.",
+      footer_dev: "Developed by Weerayut Prachumrak (UBON OS Project)",
+      footer_license: "Open Source Desktop OS • Debian 12 Bookworm Base",
+      footer_top: "Back to Top ↑",
+      footer_admin: "🔐 Admin",
+      adm_title: "Admin: Manage Download Links & Counter",
+      adm_login_note: "Since this is a static GitHub Pages site, no password is embedded in source code. Sign in with a GitHub Fine-Grained Token (Contents: Read/Write) to update config.json globally, or use Local Preview mode.",
+      adm_repo_lbl: "GitHub Repo (owner/repo)",
+      adm_path_lbl: "Path to config.json in Repo",
+      adm_token_lbl: "GitHub Fine-Grained Token (memory-only)",
+      adm_btn_login: "Sign in with GitHub Token",
+      adm_btn_local_mode: "Edit in Local Preview Mode",
+      adm_btn_logout: "Log out",
+      adm_iso_url_lbl: "Primary Download URL (ISO / Releases)",
+      adm_mirror_url_lbl: "Mirror Download URL (optional)",
+      adm_iso_name_lbl: "ISO Filename",
+      adm_iso_ver_lbl: "Displayed Version",
+      adm_iso_size_lbl: "File Size",
+      adm_base_count_lbl: "Base Download Count (+Offset)",
+      adm_sha_lbl: "SHA256 Checksum (optional)",
+      adm_ns_lbl: "Counter Namespace",
+      adm_btn_save_gh: "Publish to GitHub (Global)",
+      adm_btn_save_local: "Save Local Preview",
+      adm_btn_export: "Download config.json",
+      adm_btn_clear: "Reset Local Preview"
     }
   };
 
-  const langBtn = document.getElementById("lang-toggle-btn");
-  if (langBtn) {
-    langBtn.addEventListener("click", () => applyLang(currentLang === "th" ? "en" : "th"));
+  var currentLang = "th";
+  try {
+    var saved = window.localStorage.getItem("ubon_site_lang");
+    if (saved === "en" || saved === "th") {
+      currentLang = saved;
+    }
+  } catch (err) {
+    currentLang = "th";
   }
 
-  // Mobile nav toggle
-  const navToggle = document.getElementById("nav-toggle");
-  const navLinks = document.getElementById("nav-links");
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      navToggle.setAttribute("aria-expanded", String(open));
-    });
-    navLinks.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
-      })
-    );
-  }
-
-  // Toast helper
-  const toast = document.getElementById("toast");
-  let toastTimer = null;
-  const showToast = (msg) => {
-    if (!toast) return;
+  function showToast(msg) {
+    var toast = document.getElementById("toast");
+    if (!toast) { return; }
     toast.textContent = msg;
     toast.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
-  };
+    window.clearTimeout(showToast._timer);
+    showToast._timer = window.setTimeout(function () {
+      toast.classList.remove("show");
+    }, 2400);
+  }
 
-  // Copy buttons
-  document.querySelectorAll("[data-copy-target]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const id = btn.getAttribute("data-copy-target");
-      const target = document.getElementById(id);
-      if (!target) return;
-      const text = target.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast(I18N[currentLang].copied);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(I18N[currentLang].copied);
+  function copyTextSafe(text, toastMsg) {
+    var val = String(text || "");
+    if (!val) { return; }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(val).then(function () {
+        showToast(toastMsg);
+      }).catch(function () {
+        fallbackCopy(val, toastMsg);
+      });
+      return;
+    }
+    fallbackCopy(val, toastMsg);
+  }
+
+  function fallbackCopy(val, toastMsg) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = val;
+      ta.setAttribute("readonly", "");
+      ta.className = "sr-only";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(toastMsg);
+    } catch (err) {
+      showToast(val);
+    }
+  }
+
+  function applyLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "th";
+    document.documentElement.lang = currentLang;
+    var dict = TRANSLATIONS[currentLang];
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+        nodes[i].textContent = dict[key];
       }
-    });
-  });
-
-  // Hero showcase tabs
-  const showcaseImg = document.getElementById("showcase-img");
-  const showcaseTitle = document.getElementById("showcase-title");
-  document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const src = btn.getAttribute("data-src");
-      const caption = btn.getAttribute("data-caption") || "";
-      if (showcaseImg && src) {
-        showcaseImg.style.opacity = "0.25";
-        setTimeout(() => {
-          showcaseImg.src = src;
-          showcaseImg.alt = caption;
-          showcaseImg.style.opacity = "1";
-        }, 120);
-      }
-      if (showcaseTitle) showcaseTitle.textContent = caption;
-    });
-  });
-
-  // Lightbox
-  const lightbox = document.getElementById("lightbox");
-  const lbImg = document.getElementById("lb-img");
-  const lbCap = document.getElementById("lb-caption");
-  const lbClose = document.getElementById("lb-close");
-  const lbPrev = document.getElementById("lb-prev");
-  const lbNext = document.getElementById("lb-next");
-
-  const galleryItems = Array.from(document.querySelectorAll("[data-lightbox]")).map((el) => ({
-    src: el.getAttribute("data-lightbox"),
-    caption: el.getAttribute("data-caption") || "",
-  }));
-  let lbIndex = -1;
-
-  const openLightbox = (src, caption, idx = -1) => {
-    if (!lightbox || !lbImg) return;
-    lbImg.src = src;
-    lbImg.alt = caption;
-    if (lbCap) lbCap.textContent = caption;
-    lbIndex = idx;
-    lightbox.classList.add("open");
-    lightbox.setAttribute("aria-hidden", "false");
-    if (lbPrev) lbPrev.style.display = idx >= 0 ? "grid" : "none";
-    if (lbNext) lbNext.style.display = idx >= 0 ? "grid" : "none";
-  };
-  const closeLightbox = () => {
-    if (!lightbox) return;
-    lightbox.classList.remove("open");
-    lightbox.setAttribute("aria-hidden", "true");
-  };
-  const stepLightbox = (dir) => {
-    if (lbIndex < 0 || galleryItems.length === 0) return;
-    lbIndex = (lbIndex + dir + galleryItems.length) % galleryItems.length;
-    openLightbox(galleryItems[lbIndex].src, galleryItems[lbIndex].caption, lbIndex);
-  };
-
-  document.querySelectorAll("[data-lightbox]").forEach((el, idx) => {
-    el.addEventListener("click", () => openLightbox(galleryItems[idx].src, galleryItems[idx].caption, idx));
-  });
-
-  const showcaseTrigger = document.getElementById("showcase-trigger");
-  if (showcaseTrigger && showcaseImg) {
-    showcaseTrigger.addEventListener("click", () =>
-      openLightbox(showcaseImg.getAttribute("src"), showcaseTitle ? showcaseTitle.textContent : "", -1)
-    );
+    }
+    var btn = document.getElementById("lang-toggle-btn");
+    if (btn) {
+      btn.textContent = currentLang === "th" ? "TH / EN" : "EN / TH";
+    }
+    try {
+      window.localStorage.setItem("ubon_site_lang", currentLang);
+    } catch (err) {
+      /* ignore storage errors */
+    }
+    updateSocialShareHrefs();
   }
 
-  if (lbClose) lbClose.addEventListener("click", closeLightbox);
-  if (lbPrev) lbPrev.addEventListener("click", () => stepLightbox(-1));
-  if (lbNext) lbNext.addEventListener("click", () => stepLightbox(1));
-  if (lightbox) {
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-  document.addEventListener("keydown", (e) => {
-    if (!lightbox || !lightbox.classList.contains("open")) return;
-    if (e.key === "Escape") closeLightbox();
-    if (e.key === "ArrowLeft") stepLightbox(-1);
-    if (e.key === "ArrowRight") stepLightbox(1);
-  });
+  function wireGitHubLinks() {
+    var host = window.location.hostname || "";
+    if (!host.endsWith(".github.io")) {
+      return;
+    }
+    var owner = host.replace(/\.github\.io$/, "");
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    var repo = parts.length > 0 ? parts[0] : owner + ".github.io";
+    var repoUrl = "https://github.com/" + owner + "/" + repo;
+    var releasesUrl = repoUrl + "/releases";
 
-  // Social Share helpers
-  const SHARE_URL = "https://room316ster.github.io/ubonos/";
-  const shareCopyBtn = document.getElementById("share-copy-btn");
-  if (shareCopyBtn) {
-    shareCopyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(SHARE_URL);
-        showToast(I18N[currentLang].link_copied);
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = SHARE_URL;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast(I18N[currentLang].link_copied);
-      }
+    ["nav-github-link", "footer-github-link"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.href = repoUrl; }
     });
-  }
-  const shareNativeBtn = document.getElementById("share-native-btn");
-  if (shareNativeBtn && navigator.share) {
-    shareNativeBtn.hidden = false;
-    shareNativeBtn.addEventListener("click", () => {
-      navigator.share({
-        title: "UBON OS Pro 2026 (v1.0.5) — Lotus Edition",
-        text: "Linux ภาษาไทย พร้อม LINE, Microsoft Office (.docx/.xlsx/.pptx), VS Code, Antigravity IDE และ Rust Engine",
-        url: SHARE_URL,
-      }).catch(() => {});
-    });
+    var footerReleases = document.getElementById("footer-releases-link");
+    if (footerReleases) { footerReleases.href = releasesUrl; }
   }
 
-  // Load config.json cleanly (falls back gracefully on file://)
-  fetch("./config.json")
-    .then((r) => (r.ok ? r.json() : null))
-    .then((cfg) => {
-      if (!cfg) return;
-      const fn = document.getElementById("dl-filename");
-      const meta = document.getElementById("dl-meta");
-      const sz = document.getElementById("dl-size");
-      const heroStatSz = document.getElementById("hero-stat-size");
-      const heroBtn = document.getElementById("hero-dl-btn-text");
-      const dt = document.getElementById("dl-date");
-      const sha = document.getElementById("dl-sha");
-      const btn = document.getElementById("dl-primary-btn");
-      if (fn && cfg.iso_filename) fn.textContent = cfg.iso_filename;
-      if (meta && cfg.iso_version) meta.textContent = `${cfg.iso_version} • ${cfg.base_os || ""}`;
-      if (cfg.iso_size) {
-        loadedIsoSize = cfg.iso_size;
-        if (sz) sz.textContent = cfg.iso_size;
-        if (heroStatSz) heroStatSz.textContent = cfg.iso_size;
-        if (heroBtn) {
-          heroBtn.textContent =
-            currentLang === "th"
-              ? `ดาวน์โหลด ISO (${cfg.iso_size})`
-              : `Download ISO (${cfg.iso_size})`;
+  function initDesktopPreview() {
+    var frame = document.getElementById("desktop-frame");
+    var bgImg = document.getElementById("desktop-bg-img");
+    var startPopup = document.getElementById("start-popup");
+    var qsPopup = document.getElementById("qs-popup");
+    var startBtn = document.getElementById("mock-start-btn");
+    var qsBtn = document.getElementById("mock-qs-btn");
+    var langBtn = document.getElementById("mock-lang-btn");
+
+    var layoutBtns = document.querySelectorAll("#layout-buttons .pill-btn");
+    for (var i = 0; i < layoutBtns.length; i++) {
+      layoutBtns[i].addEventListener("click", function () {
+        var layout = this.getAttribute("data-layout");
+        frame.className = "desktop-frame layout-" + layout;
+        for (var j = 0; j < layoutBtns.length; j++) {
+          layoutBtns[j].classList.remove("active");
         }
+        this.classList.add("active");
+      });
+    }
+
+    var swatches = document.querySelectorAll("#wallpaper-swatches .swatch");
+    for (var s = 0; s < swatches.length; s++) {
+      swatches[s].addEventListener("click", function () {
+        var wall = this.getAttribute("data-wall");
+        if (bgImg && wall) { bgImg.src = wall; }
+        for (var k = 0; k < swatches.length; k++) {
+          swatches[k].classList.remove("active");
+        }
+        this.classList.add("active");
+      });
+    }
+
+    if (startBtn && startPopup) {
+      startBtn.addEventListener("click", function () {
+        startPopup.classList.toggle("hidden");
+        if (qsPopup) { qsPopup.classList.add("hidden"); }
+      });
+    }
+    if (qsBtn && qsPopup) {
+      qsBtn.addEventListener("click", function () {
+        qsPopup.classList.toggle("hidden");
+        if (startPopup) { startPopup.classList.add("hidden"); }
+      });
+    }
+    if (langBtn) {
+      langBtn.addEventListener("click", function () {
+        this.textContent = this.textContent === "TH" ? "EN" : "TH";
+      });
+    }
+
+    var qsTiles = document.querySelectorAll(".qs-tile");
+    for (var q = 0; q < qsTiles.length; q++) {
+      qsTiles[q].addEventListener("click", function () {
+        this.classList.toggle("active");
+      });
+    }
+
+    var clockEl = document.getElementById("mock-clock");
+    if (clockEl) {
+      var updateClock = function () {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mm = String(now.getMinutes()).padStart(2, "0");
+        var dd = String(now.getDate()).padStart(2, "0");
+        var mo = String(now.getMonth() + 1).padStart(2, "0");
+        var yyyy = now.getFullYear();
+        clockEl.textContent = hh + ":" + mm + " • " + dd + "/" + mo + "/" + yyyy;
+      };
+      updateClock();
+      window.setInterval(updateClock, 30000);
+    }
+  }
+
+  function initTabsAndFaq() {
+    var tabBtns = document.querySelectorAll("#deepdive-tabs .tab-btn");
+    var panels = document.querySelectorAll(".tab-panel");
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].addEventListener("click", function () {
+        var target = this.getAttribute("data-tab");
+        for (var j = 0; j < tabBtns.length; j++) { tabBtns[j].classList.remove("active"); }
+        for (var k = 0; k < panels.length; k++) {
+          panels[k].classList.toggle("active", panels[k].getAttribute("data-panel") === target);
+        }
+        this.classList.add("active");
+      });
+    }
+
+    var faqItems = document.querySelectorAll(".faq-item .faq-q");
+    for (var f = 0; f < faqItems.length; f++) {
+      faqItems[f].addEventListener("click", function () {
+        var item = this.parentElement;
+        var isOpen = item.classList.toggle("open");
+        this.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  }
+
+  function initGalleryLightbox() {
+    var cards = document.querySelectorAll("#gallery-grid .gallery-card");
+    var lb = document.getElementById("lightbox");
+    var lbImg = document.getElementById("lightbox-img");
+    var lbCap = document.getElementById("lightbox-caption");
+    var lbClose = document.getElementById("lb-close");
+    var lbPrev = document.getElementById("lb-prev");
+    var lbNext = document.getElementById("lb-next");
+    if (!cards.length || !lb || !lbImg || !lbCap) {
+      return;
+    }
+    var activeIdx = 0;
+
+    function renderAt(idx) {
+      activeIdx = (idx + cards.length) % cards.length;
+      var card = cards[activeIdx];
+      var imgEl = card.querySelector("img");
+      var capEl = card.querySelector(".gallery-caption");
+      var stepEl = card.querySelector(".gallery-step");
+      if (imgEl) {
+        lbImg.src = imgEl.getAttribute("src") || "";
+        lbImg.alt = imgEl.getAttribute("alt") || "";
       }
-      if (dt && cfg.updated_at) dt.textContent = `อัปเดต ${cfg.updated_at}`;
-      if (sha && cfg.sha256) sha.textContent = cfg.sha256;
-      if (btn && cfg.iso_download_url) btn.href = cfg.iso_download_url;
-    })
-    .catch(() => {});
+      var prefix = stepEl ? stepEl.textContent + ": " : "";
+      lbCap.textContent = prefix + (capEl ? capEl.textContent : "");
+    }
+
+    function openAt(idx) {
+      renderAt(idx);
+      lb.classList.remove("hidden");
+    }
+
+    function closeLb() {
+      lb.classList.add("hidden");
+    }
+
+    for (var i = 0; i < cards.length; i++) {
+      (function (index) {
+        cards[index].addEventListener("click", function () { openAt(index); });
+        cards[index].addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openAt(index);
+          }
+        });
+      })(i);
+    }
+
+    if (lbClose) { lbClose.addEventListener("click", closeLb); }
+    if (lbPrev) { lbPrev.addEventListener("click", function () { renderAt(activeIdx - 1); }); }
+    if (lbNext) { lbNext.addEventListener("click", function () { renderAt(activeIdx + 1); }); }
+    lb.addEventListener("click", function (ev) {
+      if (ev.target === lb) { closeLb(); }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (lb.classList.contains("hidden")) { return; }
+      if (ev.key === "Escape") { closeLb(); }
+      else if (ev.key === "ArrowLeft") { renderAt(activeIdx - 1); }
+      else if (ev.key === "ArrowRight") { renderAt(activeIdx + 1); }
+    });
+  }
+
+  function getShareContext() {
+    var proto = window.location.protocol || "";
+    var pageUrl = (proto === "http:" || proto === "https:")
+      ? (window.location.origin + window.location.pathname)
+      : "https://room316ster.github.io/ubonos/";
+    var shareText = currentLang === "th"
+      ? 'Linux UBON OS Pro 1.1 "Southern Isaan" — Linux เดสก์ท็อปบน Debian 12 ที่คุ้นเคยแบบ Windows สำหรับผู้ใช้ไทย'
+      : 'Linux UBON OS Pro 1.1 "Southern Isaan" — Thai-Ready Debian 12 Desktop familiar like Windows';
+    return { pageUrl: pageUrl, shareText: shareText };
+  }
+
+  function updateSocialShareHrefs() {
+    var ctx = getShareContext();
+    var encUrl = encodeURIComponent(ctx.pageUrl);
+    var encTxt = encodeURIComponent(ctx.shareText);
+    var anchors = document.querySelectorAll("a[data-share]");
+    for (var i = 0; i < anchors.length; i++) {
+      var kind = anchors[i].getAttribute("data-share");
+      if (kind === "facebook") {
+        anchors[i].href = "https://www.facebook.com/sharer/sharer.php?u=" + encUrl;
+      } else if (kind === "line") {
+        anchors[i].href = "https://social-plugins.line.me/lineit/share?url=" + encUrl + "&text=" + encTxt;
+      } else if (kind === "x") {
+        anchors[i].href = "https://twitter.com/intent/tweet?url=" + encUrl + "&text=" + encTxt;
+      } else if (kind === "telegram") {
+        anchors[i].href = "https://t.me/share/url?url=" + encUrl + "&text=" + encTxt;
+      }
+    }
+  }
+
+  function initSocialShare() {
+    updateSocialShareHrefs();
+    var shareBtns = document.querySelectorAll("[data-share]");
+    if (!shareBtns.length) {
+      return;
+    }
+    var hasNative = typeof navigator.share === "function";
+    for (var n = 0; n < shareBtns.length; n++) {
+      if (shareBtns[n].getAttribute("data-share") === "native" && hasNative) {
+        shareBtns[n].classList.remove("hidden");
+      }
+      if (shareBtns[n].tagName === "BUTTON") {
+        shareBtns[n].addEventListener("click", function () {
+          var kind = this.getAttribute("data-share");
+          var ctx = getShareContext();
+          if (kind === "copy") {
+            copyTextSafe(
+              ctx.pageUrl,
+              currentLang === "th" ? "คัดลอกลิงก์หน้าเว็บเรียบร้อยแล้ว" : "Website link copied"
+            );
+          } else if (kind === "native" && hasNative) {
+            navigator.share({
+              title: 'Linux UBON OS Pro 1.1 "Southern Isaan"',
+              text: ctx.shareText,
+              url: ctx.pageUrl
+            }).catch(function () {
+              /* user cancelled native share */
+            });
+          }
+        });
+      }
+    }
+  }
+
+  var CONFIG_LOCAL_KEY = "ubon_admin_preview_config_v1";
+  var COUNT_LOCAL_KEY = "ubon_dl_clicks_local_v1";
+  var DEFAULT_DOWNLOAD_CONFIG = {
+    iso_download_url: "https://drive.google.com/drive/folders/1zy2g4wcIlfMNQ9qYCQ93nKBz26yNCBeC?usp=sharing",
+    mirror_url: "",
+    iso_filename: "UBON-OS-enterprise-1.1-amd64.iso",
+    iso_version: "1.1 (Southern Isaan)",
+    iso_size: "2.70 GB",
+    sha256: "",
+    base_download_count: 0,
+    counter_namespace: "ubon-os-southern-isaan",
+    counter_key: "iso-downloads-v11",
+    updated_at: "2026-12-09"
+  };
+  var activeDownloadConfig = Object.assign({}, DEFAULT_DOWNLOAD_CONFIG);
+  var remoteCounterCount = 0;
+
+  function isSafeHttpUrl(url) {
+    if (!url || typeof url !== "string") { return false; }
+    var trimmed = url.trim();
+    if (/[\x00-\x1f\x7f\s]/.test(trimmed)) { return false; }
+    try {
+      var u = new URL(trimmed);
+      return u.protocol === "https:";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function isValidGitHubRepo(repo) {
+    return /^[A-Za-z0-9_.-]{1,100}\/[A-Za-z0-9_.-]{1,100}$/.test(repo) && repo.indexOf("..") === -1;
+  }
+
+  function isValidConfigPath(path) {
+    if (!path || path.charAt(0) === "/" || path.indexOf("..") !== -1) { return false; }
+    return /^[A-Za-z0-9_./-]{1,160}$/.test(path) && path.slice(-11) === "config.json";
+  }
+
+  function isValidSha256(val) {
+    if (!val) { return true; }
+    return /^[a-fA-F0-9]{64}$/.test(val);
+  }
+
+  function sanitizeSlug(val, fallback) {
+    var s = String(val || "").toLowerCase().replace(/[^a-z0-9._-]/g, "");
+    return s || fallback;
+  }
+
+  function formatNumber(n) {
+    var num = Math.max(0, Math.floor(Number(n) || 0));
+    try {
+      return num.toLocaleString("en-US");
+    } catch (err) {
+      return String(num);
+    }
+  }
+
+  function renderDownloadCount(rawCount) {
+    remoteCounterCount = Math.max(0, Math.floor(Number(rawCount) || 0));
+    var base = Math.max(0, Math.floor(Number(activeDownloadConfig.base_download_count) || 0));
+    var el = document.getElementById("dl-count-num");
+    if (el) {
+      el.textContent = formatNumber(base + remoteCounterCount);
+    }
+  }
+
+  function applyDownloadConfig(cfg) {
+    activeDownloadConfig = Object.assign({}, DEFAULT_DOWNLOAD_CONFIG, cfg || {});
+    var primaryBtn = document.getElementById("dl-releases-btn");
+    var mirrorBtn = document.getElementById("dl-mirror-btn");
+    var verTag = document.getElementById("dl-version-tag");
+    var fileInfo = document.getElementById("dl-file-info");
+
+    if (primaryBtn && isSafeHttpUrl(activeDownloadConfig.iso_download_url)) {
+      primaryBtn.href = activeDownloadConfig.iso_download_url.trim();
+    }
+    if (mirrorBtn) {
+      if (isSafeHttpUrl(activeDownloadConfig.mirror_url)) {
+        mirrorBtn.href = activeDownloadConfig.mirror_url.trim();
+        mirrorBtn.classList.remove("hidden");
+      } else {
+        mirrorBtn.classList.add("hidden");
+      }
+    }
+    if (verTag && activeDownloadConfig.iso_version) {
+      verTag.textContent = "RELEASE v" + activeDownloadConfig.iso_version;
+    }
+    if (fileInfo) {
+      var parts = [];
+      if (activeDownloadConfig.iso_filename) { parts.push("ISO: " + activeDownloadConfig.iso_filename); }
+      if (activeDownloadConfig.iso_size) { parts.push("Size: " + activeDownloadConfig.iso_size); }
+      if (activeDownloadConfig.sha256) {
+        parts.push("SHA256: " + String(activeDownloadConfig.sha256).slice(0, 16) + "...");
+      }
+      if (parts.length > 0) {
+        fileInfo.textContent = parts.join("  |  ");
+        fileInfo.classList.remove("hidden");
+      } else {
+        fileInfo.classList.add("hidden");
+      }
+    }
+    renderDownloadCount(remoteCounterCount);
+  }
+
+  function initDownloadCounter() {
+    var localClicks = 0;
+    try {
+      localClicks = Math.max(0, parseInt(window.localStorage.getItem(COUNT_LOCAL_KEY) || "0", 10) || 0);
+    } catch (err) {
+      localClicks = 0;
+    }
+    renderDownloadCount(localClicks);
+
+    var ns = sanitizeSlug(activeDownloadConfig.counter_namespace, "ubon-os-southern-isaan");
+    var key = sanitizeSlug(activeDownloadConfig.counter_key, "iso-downloads-v11");
+    var apiBase = "https://api.counterapi.dev/v1/" + encodeURIComponent(ns) + "/" + encodeURIComponent(key);
+
+    if (typeof window.fetch === "function" && window.location.protocol !== "file:") {
+      window.fetch(apiBase + "/", { method: "GET" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (data && typeof data.count === "number") {
+            renderDownloadCount(Math.max(data.count, localClicks));
+          }
+        })
+        .catch(function () {
+          /* offline or blocked tracker: keep localClicks fallback */
+        });
+    }
+
+    var lastDownloadClickMs = 0;
+    var trackLinks = document.querySelectorAll("[data-track-download]");
+    for (var i = 0; i < trackLinks.length; i++) {
+      trackLinks[i].addEventListener("click", function () {
+        var nowMs = Date.now();
+        if (nowMs - lastDownloadClickMs < 5000) {
+          return;
+        }
+        lastDownloadClickMs = nowMs;
+        var nextLocal = remoteCounterCount + 1;
+        renderDownloadCount(nextLocal);
+        try {
+          window.localStorage.setItem(COUNT_LOCAL_KEY, String(nextLocal));
+        } catch (err) {
+          /* ignore storage error */
+        }
+        var curNs = sanitizeSlug(activeDownloadConfig.counter_namespace, "ubon-os-southern-isaan");
+        var curKey = sanitizeSlug(activeDownloadConfig.counter_key, "iso-downloads-v11");
+        var upUrl = "https://api.counterapi.dev/v1/" + encodeURIComponent(curNs) + "/" + encodeURIComponent(curKey) + "/up";
+        if (typeof window.fetch === "function") {
+          window.fetch(upUrl, { method: "GET", keepalive: true })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (data && typeof data.count === "number") {
+                renderDownloadCount(data.count);
+              }
+            })
+            .catch(function () {
+              /* optimistic count already updated */
+            });
+        }
+      });
+    }
+  }
+
+  function loadDownloadConfig() {
+    var localPreview = null;
+    try {
+      var raw = window.localStorage.getItem(CONFIG_LOCAL_KEY);
+      if (raw) { localPreview = JSON.parse(raw); }
+    } catch (err) {
+      localPreview = null;
+    }
+
+    if (localPreview && typeof localPreview === "object") {
+      applyDownloadConfig(localPreview);
+      initDownloadCounter();
+      return;
+    }
+
+    if (typeof window.fetch !== "function" || window.location.protocol === "file:") {
+      applyDownloadConfig(DEFAULT_DOWNLOAD_CONFIG);
+      initDownloadCounter();
+      return;
+    }
+
+    window.fetch("./config.json?ts=" + Date.now(), { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : DEFAULT_DOWNLOAD_CONFIG; })
+      .then(function (cfg) {
+        applyDownloadConfig(cfg);
+        initDownloadCounter();
+      })
+      .catch(function () {
+        applyDownloadConfig(DEFAULT_DOWNLOAD_CONFIG);
+        initDownloadCounter();
+      });
+  }
+
+  function encodeUtf8Base64(str) {
+    var bytes = new TextEncoder().encode(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return window.btoa(bin);
+  }
+
+  function initAdminModal() {
+    var modal = document.getElementById("admin-modal");
+    var openBtn = document.getElementById("open-admin-btn");
+    var closeBtn = document.getElementById("adm-close-btn");
+    var loginView = document.getElementById("admin-login-view");
+    var editorView = document.getElementById("admin-editor-view");
+    var modeBadge = document.getElementById("adm-mode-badge");
+    var statusEl = document.getElementById("adm-status");
+
+    var repoInput = document.getElementById("adm-repo");
+    var pathInput = document.getElementById("adm-path");
+    var tokenInput = document.getElementById("adm-token");
+    var ghLoginBtn = document.getElementById("adm-gh-login-btn");
+    var localModeBtn = document.getElementById("adm-local-mode-btn");
+    var logoutBtn = document.getElementById("adm-logout-btn");
+
+    var isoUrlInput = document.getElementById("adm-iso-url");
+    var mirrorUrlInput = document.getElementById("adm-mirror-url");
+    var isoNameInput = document.getElementById("adm-iso-name");
+    var isoVerInput = document.getElementById("adm-iso-ver");
+    var isoSizeInput = document.getElementById("adm-iso-size");
+    var shaInput = document.getElementById("adm-sha256");
+    var baseCountInput = document.getElementById("adm-base-count");
+    var nsInput = document.getElementById("adm-counter-ns");
+
+    var saveGhBtn = document.getElementById("adm-save-github-btn");
+    var saveLocalBtn = document.getElementById("adm-save-local-btn");
+    var clearLocalBtn = document.getElementById("adm-clear-local-btn");
+    var exportBtn = document.getElementById("adm-export-json-btn");
+
+    if (!modal || !openBtn) { return; }
+
+    var sessionAuth = { repo: "", path: "UBON-OS/website/config.json", token: "", connected: false };
+    var sessionIdleTimer = null;
+
+    var host = window.location.hostname || "";
+    if (host.endsWith(".github.io") && repoInput && !repoInput.value) {
+      var owner = host.replace(/\.github\.io$/, "");
+      var segs = window.location.pathname.split("/").filter(Boolean);
+      var repoName = segs.length > 0 ? segs[0] : owner + ".github.io";
+      repoInput.value = owner + "/" + repoName;
+    }
+
+    function setAdminStatus(msg, kind) {
+      if (!statusEl) { return; }
+      if (!msg) {
+        statusEl.textContent = "";
+        statusEl.className = "admin-status hidden";
+        return;
+      }
+      statusEl.textContent = msg;
+      statusEl.className = "admin-status " + (kind || "");
+    }
+
+    function wipeAdminSession() {
+      sessionAuth.token = "";
+      sessionAuth.connected = false;
+      if (sessionIdleTimer) {
+        window.clearTimeout(sessionIdleTimer);
+        sessionIdleTimer = null;
+      }
+      if (tokenInput) { tokenInput.value = ""; }
+      if (editorView) { editorView.classList.add("hidden"); }
+      if (loginView) { loginView.classList.remove("hidden"); }
+    }
+
+    function bumpSessionIdleTimer() {
+      if (sessionIdleTimer) {
+        window.clearTimeout(sessionIdleTimer);
+        sessionIdleTimer = null;
+      }
+      if (sessionAuth.connected) {
+        sessionIdleTimer = window.setTimeout(function () {
+          wipeAdminSession();
+          setAdminStatus(
+            currentLang === "th" ? "ล้าง Token จากหน่วยความจำอัตโนมัติหลังไม่ใช้งาน 15 นาที" : "Session cleared after 15 minutes of inactivity.",
+            ""
+          );
+        }, 900000);
+      }
+    }
+
+    function populateEditorFields() {
+      if (isoUrlInput) { isoUrlInput.value = activeDownloadConfig.iso_download_url || ""; }
+      if (mirrorUrlInput) { mirrorUrlInput.value = activeDownloadConfig.mirror_url || ""; }
+      if (isoNameInput) { isoNameInput.value = activeDownloadConfig.iso_filename || ""; }
+      if (isoVerInput) { isoVerInput.value = activeDownloadConfig.iso_version || ""; }
+      if (isoSizeInput) { isoSizeInput.value = activeDownloadConfig.iso_size || ""; }
+      if (shaInput) { shaInput.value = activeDownloadConfig.sha256 || ""; }
+      if (baseCountInput) { baseCountInput.value = String(activeDownloadConfig.base_download_count || 0); }
+      if (nsInput) { nsInput.value = activeDownloadConfig.counter_namespace || "ubon-os-southern-isaan"; }
+    }
+
+    function showEditor(isGitHub) {
+      populateEditorFields();
+      if (loginView) { loginView.classList.add("hidden"); }
+      if (editorView) { editorView.classList.remove("hidden"); }
+      if (modeBadge) {
+        modeBadge.textContent = isGitHub
+          ? "GitHub API Connected (" + sessionAuth.repo + ")"
+          : "Local Preview Mode";
+      }
+      if (saveGhBtn) { saveGhBtn.disabled = !isGitHub; }
+      if (isGitHub) { bumpSessionIdleTimer(); }
+    }
+
+    function readFormConfig() {
+      var primaryUrl = isoUrlInput ? isoUrlInput.value.trim() : "";
+      var mirrorUrl = mirrorUrlInput ? mirrorUrlInput.value.trim() : "";
+      var shaVal = shaInput ? shaInput.value.trim() : "";
+      if (primaryUrl && !isSafeHttpUrl(primaryUrl)) {
+        throw new Error(currentLang === "th" ? "เพื่อความปลอดภัย ลิงก์หลักต้องเป็น HTTPS เท่านั้น" : "Primary URL must use HTTPS.");
+      }
+      if (mirrorUrl && !isSafeHttpUrl(mirrorUrl)) {
+        throw new Error(currentLang === "th" ? "เพื่อความปลอดภัย ลิงก์สำรองต้องเป็น HTTPS เท่านั้น" : "Mirror URL must use HTTPS.");
+      }
+      if (!isValidSha256(shaVal)) {
+        throw new Error(currentLang === "th" ? "SHA256 ต้องเป็นตัวอักษรฐานสิบหก 64 หลัก (หรือเว้นว่าง)" : "SHA256 must be a 64-character hex digest or empty.");
+      }
+      return {
+        iso_download_url: primaryUrl,
+        mirror_url: mirrorUrl,
+        iso_filename: isoNameInput ? isoNameInput.value.trim() : DEFAULT_DOWNLOAD_CONFIG.iso_filename,
+        iso_version: isoVerInput ? isoVerInput.value.trim() : DEFAULT_DOWNLOAD_CONFIG.iso_version,
+        iso_size: isoSizeInput ? isoSizeInput.value.trim() : DEFAULT_DOWNLOAD_CONFIG.iso_size,
+        sha256: shaVal,
+        base_download_count: Math.max(0, parseInt(baseCountInput ? baseCountInput.value : "0", 10) || 0),
+        counter_namespace: sanitizeSlug(nsInput ? nsInput.value : "", "ubon-os-southern-isaan"),
+        counter_key: activeDownloadConfig.counter_key || "iso-downloads-v11",
+        updated_at: new Date().toISOString().slice(0, 10)
+      };
+    }
+
+    window.addEventListener("pagehide", wipeAdminSession);
+    window.addEventListener("beforeunload", wipeAdminSession);
+
+    openBtn.addEventListener("click", function () {
+      setAdminStatus("", "");
+      modal.classList.remove("hidden");
+      if (sessionAuth.connected) {
+        showEditor(true);
+      } else {
+        if (loginView) { loginView.classList.remove("hidden"); }
+        if (editorView) { editorView.classList.add("hidden"); }
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () { modal.classList.add("hidden"); });
+    }
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) { modal.classList.add("hidden"); }
+    });
+
+    if (localModeBtn) {
+      localModeBtn.addEventListener("click", function () {
+        setAdminStatus("", "");
+        showEditor(false);
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", function () {
+        wipeAdminSession();
+        setAdminStatus("", "");
+      });
+    }
+
+    if (ghLoginBtn) {
+      ghLoginBtn.addEventListener("click", function () {
+        var repo = (repoInput ? repoInput.value : "").trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/+$/, "");
+        var path = (pathInput ? pathInput.value : "UBON-OS/website/config.json").trim().replace(/^\/+/, "");
+        var token = (tokenInput ? tokenInput.value : "").trim();
+        if (!isValidGitHubRepo(repo) || !isValidConfigPath(path) || !token) {
+          setAdminStatus(
+            currentLang === "th" ? "กรุณาระบุ owner/repo, พาธลงท้ายด้วย config.json และ Token ให้ถูกต้อง" : "Please enter valid owner/repo, a config.json path, and GitHub Token.",
+            "err"
+          );
+          return;
+        }
+        setAdminStatus(currentLang === "th" ? "กำลังตรวจสอบสิทธิ์กับ GitHub API..." : "Verifying permissions with GitHub API...", "");
+        window.fetch("https://api.github.com/repos/" + repo, {
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"
+          }
+        })
+          .then(function (res) {
+            if (!res.ok) { throw new Error("GitHub API HTTP " + res.status); }
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data.permissions || !data.permissions.push) {
+              throw new Error(currentLang === "th" ? "Token นี้ไม่มีสิทธิ์ Push (Contents: Read & Write) ใน Repo" : "Token lacks push access to this repository.");
+            }
+            sessionAuth = { repo: repo, path: path, token: token, connected: true };
+            if (tokenInput) { tokenInput.value = ""; }
+            setAdminStatus(currentLang === "th" ? "ยืนยันตัวตนกับ GitHub สำเร็จ!" : "GitHub authentication verified!", "ok");
+            showEditor(true);
+          })
+          .catch(function (err) {
+            if (tokenInput) { tokenInput.value = ""; }
+            setAdminStatus((currentLang === "th" ? "เข้าสู่ระบบไม่สำเร็จ: " : "Login failed: ") + err.message, "err");
+          });
+      });
+    }
+
+    if (saveLocalBtn) {
+      saveLocalBtn.addEventListener("click", function () {
+        try {
+          var cfg = readFormConfig();
+          window.localStorage.setItem(CONFIG_LOCAL_KEY, JSON.stringify(cfg, null, 2));
+          applyDownloadConfig(cfg);
+          setAdminStatus(
+            currentLang === "th" ? "บันทึกพรีวิวลงเบราว์เซอร์เครื่องนี้แล้ว (หน้าเว็บอัปเดตทันที)" : "Saved local preview in this browser.",
+            "ok"
+          );
+        } catch (err) {
+          setAdminStatus(err.message, "err");
+        }
+      });
+    }
+
+    if (clearLocalBtn) {
+      clearLocalBtn.addEventListener("click", function () {
+        try { window.localStorage.removeItem(CONFIG_LOCAL_KEY); } catch (err) { /* ignore */ }
+        loadDownloadConfig();
+        setAdminStatus(currentLang === "th" ? "ล้างค่าพรีวิวเฉพาะเครื่องแล้ว โหลดค่าจาก config.json กลับมาใช้งาน" : "Cleared local preview; restored config.json.", "ok");
+      });
+    }
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        try {
+          var cfg = readFormConfig();
+          var blob = new Blob([JSON.stringify(cfg, null, 2) + "\n"], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "config.json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          setAdminStatus(currentLang === "th" ? "ดาวน์โหลด config.json แล้ว สามารถนำไป Commit ลง GitHub ได้ทันที" : "Downloaded config.json.", "ok");
+        } catch (err) {
+          setAdminStatus(err.message, "err");
+        }
+      });
+    }
+
+    if (saveGhBtn) {
+      saveGhBtn.addEventListener("click", function () {
+        if (!sessionAuth.connected || !sessionAuth.token) {
+          setAdminStatus(currentLang === "th" ? "กรุณาล็อกอินด้วย GitHub Token ก่อนบันทึกแบบ Global" : "Please sign in with a GitHub Token first.", "err");
+          return;
+        }
+        var cfg;
+        try {
+          cfg = readFormConfig();
+        } catch (err) {
+          setAdminStatus(err.message, "err");
+          return;
+        }
+        bumpSessionIdleTimer();
+        var encodedPath = sessionAuth.path.split("/").map(encodeURIComponent).join("/");
+        var apiUrl = "https://api.github.com/repos/" + sessionAuth.repo + "/contents/" + encodedPath;
+        setAdminStatus(currentLang === "th" ? "กำลังอ่าน SHA ล่าสุดและบันทึก config.json ขึ้น GitHub..." : "Publishing config.json to GitHub...", "");
+
+        window.fetch(apiUrl, {
+          headers: {
+            "Authorization": "Bearer " + sessionAuth.token,
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"
+          }
+        })
+          .then(function (res) {
+            if (res.status === 404) { return null; }
+            if (!res.ok) { throw new Error("GET contents failed: HTTP " + res.status); }
+            return res.json();
+          })
+          .then(function (meta) {
+            var body = {
+              message: "chore(website): update download config via Admin modal",
+              content: encodeUtf8Base64(JSON.stringify(cfg, null, 2) + "\n")
+            };
+            if (meta && meta.sha) { body.sha = meta.sha; }
+            return window.fetch(apiUrl, {
+              method: "PUT",
+              headers: {
+                "Authorization": "Bearer " + sessionAuth.token,
+                "Accept": "application/vnd.github+json",
+                "X-GitHub-Api-Version": "2022-11-28",
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(body)
+            });
+          })
+          .then(function (res) {
+            if (!res.ok) { throw new Error("PUT contents failed: HTTP " + res.status); }
+            return res.json();
+          })
+          .then(function () {
+            try { window.localStorage.removeItem(CONFIG_LOCAL_KEY); } catch (err) { /* ignore */ }
+            applyDownloadConfig(cfg);
+            setAdminStatus(
+              currentLang === "th"
+                ? "บันทึกขึ้น GitHub สำเร็จ! GitHub Actions จะอัปเดตหน้าเว็บภายใน ~1 นาที"
+                : "Published to GitHub! GitHub Pages will update in ~1 minute.",
+              "ok"
+            );
+          })
+          .catch(function (err) {
+            setAdminStatus((currentLang === "th" ? "บันทึกขึ้น GitHub ไม่สำเร็จ: " : "GitHub publish failed: ") + err.message, "err");
+          });
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    applyLanguage(currentLang);
+    wireGitHubLinks();
+    loadDownloadConfig();
+    initDesktopPreview();
+    initTabsAndFaq();
+    initGalleryLightbox();
+    initSocialShare();
+    initAdminModal();
+
+    var langToggle = document.getElementById("lang-toggle-btn");
+    if (langToggle) {
+      langToggle.addEventListener("click", function () {
+        applyLanguage(currentLang === "th" ? "en" : "th");
+      });
+    }
+
+    var navToggle = document.getElementById("nav-toggle");
+    var navLinks = document.getElementById("nav-links");
+    if (navToggle && navLinks) {
+      navToggle.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+
+    var copyBtns = document.querySelectorAll(".copy-btn");
+    for (var c = 0; c < copyBtns.length; c++) {
+      copyBtns[c].addEventListener("click", function () {
+        var targetId = this.getAttribute("data-copy-target");
+        var codeEl = targetId ? document.getElementById(targetId) : null;
+        if (!codeEl) { return; }
+        copyTextSafe(
+          codeEl.textContent || "",
+          currentLang === "th" ? "คัดลอกเรียบร้อยแล้ว" : "Copied to clipboard"
+        );
+      });
+    }
+  });
 })();
